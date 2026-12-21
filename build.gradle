@@ -168,6 +168,7 @@ dependencies {
 
     // JEI API for compile time (optional integration); use plain dependency so API classes resolve
     compileOnly "mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"
+    runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
 
     // TFC
     implementation fg.deobf("curse.maven:terrafirmacraft-302973:${tfc_version}")
