@@ -1,0 +1,38 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:flat_seat_backs",
+        "key": {
+          "R": {
+            "tag": "forge:rods/wooden"
+          },
+          "S": {
+            "item": "tfc:wood/planks/acacia_slab"
+          },
+          "W": {
+            "item": "minecraft:white_wool"
+          }
+        },
+        "pattern": [
+          "RWR",
+          "RSR",
+          "R R"
+        ],
+        "result": {
+          "item": "bibliocraft:white_tfc_acacia_flat_seat_back"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

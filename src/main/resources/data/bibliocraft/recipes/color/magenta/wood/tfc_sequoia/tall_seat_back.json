@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:tall_seat_backs",
+        "key": {
+          "#": {
+            "item": "bibliocraft:magenta_tfc_sequoia_flat_seat_back"
+          },
+          "S": {
+            "item": "tfc:wood/planks/sequoia_slab"
+          }
+        },
+        "pattern": [
+          "S",
+          "#"
+        ],
+        "result": {
+          "item": "bibliocraft:magenta_tfc_sequoia_tall_seat_back"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

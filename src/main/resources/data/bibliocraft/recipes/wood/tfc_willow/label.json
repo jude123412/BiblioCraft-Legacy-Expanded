@@ -1,0 +1,31 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:labels",
+        "key": {
+          "S": {
+            "item": "tfc:wood/planks/willow_slab"
+          }
+        },
+        "pattern": [
+          "SSS",
+          "SSS"
+        ],
+        "result": {
+          "item": "bibliocraft:tfc_willow_label"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

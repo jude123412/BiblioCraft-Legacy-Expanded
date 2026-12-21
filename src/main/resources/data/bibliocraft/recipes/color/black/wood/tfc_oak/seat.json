@@ -1,0 +1,38 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:seats",
+        "key": {
+          "R": {
+            "tag": "forge:rods/wooden"
+          },
+          "S": {
+            "item": "tfc:wood/planks/oak_slab"
+          },
+          "W": {
+            "item": "minecraft:black_wool"
+          }
+        },
+        "pattern": [
+          " W ",
+          " S ",
+          "RSR"
+        ],
+        "result": {
+          "item": "bibliocraft:black_tfc_oak_seat"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

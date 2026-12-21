@@ -1,0 +1,95 @@
+{
+  "values": [
+    "bibliocraft:oak_fancy_armor_stand",
+    "bibliocraft:spruce_fancy_armor_stand",
+    "bibliocraft:birch_fancy_armor_stand",
+    "bibliocraft:jungle_fancy_armor_stand",
+    "bibliocraft:acacia_fancy_armor_stand",
+    "bibliocraft:dark_oak_fancy_armor_stand",
+    "bibliocraft:crimson_fancy_armor_stand",
+    "bibliocraft:warped_fancy_armor_stand",
+    "bibliocraft:mangrove_fancy_armor_stand",
+    "bibliocraft:bamboo_fancy_armor_stand",
+    "bibliocraft:cherry_fancy_armor_stand",
+    {
+      "id": "bibliocraft:tfc_acacia_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_ash_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_aspen_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_birch_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_blackwood_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_chestnut_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_douglas_fir_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_hickory_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_kapok_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_mangrove_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_maple_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_oak_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_palm_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_pine_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_rosewood_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sequoia_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_spruce_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sycamore_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_white_cedar_fancy_armor_stand",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_willow_fancy_armor_stand",
+      "required": false
+    }
+  ]
+}

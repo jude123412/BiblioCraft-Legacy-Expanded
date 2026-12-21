@@ -1,0 +1,95 @@
+{
+  "values": [
+    "bibliocraft:oak_bookcase",
+    "bibliocraft:spruce_bookcase",
+    "bibliocraft:birch_bookcase",
+    "bibliocraft:jungle_bookcase",
+    "bibliocraft:acacia_bookcase",
+    "bibliocraft:dark_oak_bookcase",
+    "bibliocraft:crimson_bookcase",
+    "bibliocraft:warped_bookcase",
+    "bibliocraft:mangrove_bookcase",
+    "bibliocraft:bamboo_bookcase",
+    "bibliocraft:cherry_bookcase",
+    {
+      "id": "bibliocraft:tfc_acacia_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_ash_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_aspen_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_birch_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_blackwood_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_chestnut_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_douglas_fir_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_hickory_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_kapok_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_mangrove_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_maple_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_oak_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_palm_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_pine_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_rosewood_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sequoia_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_spruce_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sycamore_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_white_cedar_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_willow_bookcase",
+      "required": false
+    }
+  ]
+}

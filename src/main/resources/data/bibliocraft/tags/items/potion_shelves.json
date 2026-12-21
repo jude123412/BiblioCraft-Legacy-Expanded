@@ -1,0 +1,95 @@
+{
+  "values": [
+    "bibliocraft:oak_potion_shelf",
+    "bibliocraft:spruce_potion_shelf",
+    "bibliocraft:birch_potion_shelf",
+    "bibliocraft:jungle_potion_shelf",
+    "bibliocraft:acacia_potion_shelf",
+    "bibliocraft:dark_oak_potion_shelf",
+    "bibliocraft:crimson_potion_shelf",
+    "bibliocraft:warped_potion_shelf",
+    "bibliocraft:mangrove_potion_shelf",
+    "bibliocraft:bamboo_potion_shelf",
+    "bibliocraft:cherry_potion_shelf",
+    {
+      "id": "bibliocraft:tfc_acacia_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_ash_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_aspen_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_birch_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_blackwood_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_chestnut_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_douglas_fir_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_hickory_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_kapok_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_mangrove_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_maple_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_oak_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_palm_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_pine_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_rosewood_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sequoia_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_spruce_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sycamore_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_white_cedar_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_willow_potion_shelf",
+      "required": false
+    }
+  ]
+}

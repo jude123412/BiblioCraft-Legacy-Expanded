@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "bibliocraft:sword_pedestal",
+  "key": {
+    "S": {
+      "item": "minecraft:smooth_stone_slab"
+    },
+    "W": {
+      "item": "minecraft:orange_wool"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SWS"
+  ],
+  "result": {
+    "item": "bibliocraft:sword_pedestal"
+  },
+  "show_notification": true
+}

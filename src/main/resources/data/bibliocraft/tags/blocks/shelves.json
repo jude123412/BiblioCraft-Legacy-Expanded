@@ -1,0 +1,95 @@
+{
+  "values": [
+    "bibliocraft:oak_shelf",
+    "bibliocraft:spruce_shelf",
+    "bibliocraft:birch_shelf",
+    "bibliocraft:jungle_shelf",
+    "bibliocraft:acacia_shelf",
+    "bibliocraft:dark_oak_shelf",
+    "bibliocraft:crimson_shelf",
+    "bibliocraft:warped_shelf",
+    "bibliocraft:mangrove_shelf",
+    "bibliocraft:bamboo_shelf",
+    "bibliocraft:cherry_shelf",
+    {
+      "id": "bibliocraft:tfc_acacia_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_ash_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_aspen_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_birch_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_blackwood_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_chestnut_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_douglas_fir_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_hickory_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_kapok_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_mangrove_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_maple_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_oak_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_palm_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_pine_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_rosewood_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sequoia_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_spruce_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sycamore_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_white_cedar_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_willow_shelf",
+      "required": false
+    }
+  ]
+}

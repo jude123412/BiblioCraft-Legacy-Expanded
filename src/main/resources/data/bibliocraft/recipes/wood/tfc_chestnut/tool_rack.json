@@ -1,0 +1,35 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:tool_racks",
+        "key": {
+          "#": {
+            "tag": "forge:ingots/iron"
+          },
+          "S": {
+            "item": "tfc:wood/planks/chestnut_slab"
+          }
+        },
+        "pattern": [
+          "SSS",
+          "S#S",
+          "SSS"
+        ],
+        "result": {
+          "item": "bibliocraft:tfc_chestnut_tool_rack"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

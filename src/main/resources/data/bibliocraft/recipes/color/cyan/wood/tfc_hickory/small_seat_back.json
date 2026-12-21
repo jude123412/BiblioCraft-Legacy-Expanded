@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:small_seat_backs",
+        "key": {
+          "S": {
+            "item": "tfc:wood/planks/hickory_slab"
+          },
+          "W": {
+            "item": "minecraft:cyan_wool"
+          }
+        },
+        "pattern": [
+          "W",
+          "S"
+        ],
+        "result": {
+          "item": "bibliocraft:cyan_tfc_hickory_small_seat_back"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

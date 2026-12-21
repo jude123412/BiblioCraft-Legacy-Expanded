@@ -1,0 +1,95 @@
+{
+  "values": [
+    "bibliocraft:oak_grandfather_clock",
+    "bibliocraft:spruce_grandfather_clock",
+    "bibliocraft:birch_grandfather_clock",
+    "bibliocraft:jungle_grandfather_clock",
+    "bibliocraft:acacia_grandfather_clock",
+    "bibliocraft:dark_oak_grandfather_clock",
+    "bibliocraft:crimson_grandfather_clock",
+    "bibliocraft:warped_grandfather_clock",
+    "bibliocraft:mangrove_grandfather_clock",
+    "bibliocraft:bamboo_grandfather_clock",
+    "bibliocraft:cherry_grandfather_clock",
+    {
+      "id": "bibliocraft:tfc_acacia_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_ash_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_aspen_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_birch_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_blackwood_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_chestnut_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_douglas_fir_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_hickory_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_kapok_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_mangrove_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_maple_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_oak_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_palm_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_pine_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_rosewood_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sequoia_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_spruce_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sycamore_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_white_cedar_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_willow_grandfather_clock",
+      "required": false
+    }
+  ]
+}

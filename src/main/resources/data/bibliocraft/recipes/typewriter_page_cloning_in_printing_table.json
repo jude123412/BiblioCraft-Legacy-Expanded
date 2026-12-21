@@ -1,0 +1,15 @@
+{
+  "type": "bibliocraft:printing_table_cloning",
+  "duration": 100,
+  "ingredients": [
+    {
+      "tag": "bibliocraft:typewriter_paper"
+    }
+  ],
+  "nbt_keys": [
+    "TypewriterPage"
+  ],
+  "result": {
+    "item": "bibliocraft:typewriter_page"
+  }
+}

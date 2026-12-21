@@ -1,0 +1,38 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:potion_shelves",
+        "key": {
+          "#": {
+            "item": "minecraft:glass_bottle"
+          },
+          "P": {
+            "item": "tfc:wood/planks/aspen"
+          },
+          "S": {
+            "item": "tfc:wood/planks/aspen_slab"
+          }
+        },
+        "pattern": [
+          "SSS",
+          "P#P",
+          "SSS"
+        ],
+        "result": {
+          "item": "bibliocraft:tfc_aspen_potion_shelf"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "values": [
+    "bibliocraft:oak_tool_rack",
+    "bibliocraft:spruce_tool_rack",
+    "bibliocraft:birch_tool_rack",
+    "bibliocraft:jungle_tool_rack",
+    "bibliocraft:acacia_tool_rack",
+    "bibliocraft:dark_oak_tool_rack",
+    "bibliocraft:crimson_tool_rack",
+    "bibliocraft:warped_tool_rack",
+    "bibliocraft:mangrove_tool_rack",
+    "bibliocraft:bamboo_tool_rack",
+    "bibliocraft:cherry_tool_rack",
+    {
+      "id": "bibliocraft:tfc_acacia_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_ash_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_aspen_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_birch_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_blackwood_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_chestnut_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_douglas_fir_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_hickory_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_kapok_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_mangrove_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_maple_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_oak_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_palm_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_pine_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_rosewood_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sequoia_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_spruce_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sycamore_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_white_cedar_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_willow_tool_rack",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:tall_seat_backs",
+        "key": {
+          "#": {
+            "item": "bibliocraft:pink_tfc_pine_flat_seat_back"
+          },
+          "S": {
+            "item": "tfc:wood/planks/pine_slab"
+          }
+        },
+        "pattern": [
+          "S",
+          "#"
+        ],
+        "result": {
+          "item": "bibliocraft:pink_tfc_pine_tall_seat_back"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

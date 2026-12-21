@@ -1,0 +1,38 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:display_cases",
+        "key": {
+          "G": {
+            "tag": "forge:glass"
+          },
+          "S": {
+            "item": "tfc:wood/planks/sequoia_slab"
+          },
+          "W": {
+            "item": "minecraft:blue_wool"
+          }
+        },
+        "pattern": [
+          "SGS",
+          "SWS",
+          "SSS"
+        ],
+        "result": {
+          "item": "bibliocraft:blue_tfc_sequoia_display_case"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

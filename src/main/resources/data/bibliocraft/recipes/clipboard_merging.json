@@ -1,0 +1,17 @@
+{
+  "type": "bibliocraft:printing_table_merging",
+  "duration": 200,
+  "ingredient": {
+    "item": "bibliocraft:clipboard"
+  },
+  "mergers": {
+    "ClipboardContent": {
+      "active": "FIRST",
+      "pages": "APPEND",
+      "title": "FIRST"
+    }
+  },
+  "result": {
+    "item": "bibliocraft:clipboard"
+  }
+}

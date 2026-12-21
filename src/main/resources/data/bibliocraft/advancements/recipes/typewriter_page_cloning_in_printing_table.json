@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "has_paper": {
+      "conditions": {},
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_the_recipe": {
+      "conditions": {},
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_paper"
+    ]
+  ],
+  "rewards": {}
+}

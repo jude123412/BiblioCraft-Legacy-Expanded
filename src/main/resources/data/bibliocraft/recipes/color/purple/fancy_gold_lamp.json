@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "bibliocraft:fancy_lamp",
+  "key": {
+    "C": {
+      "tag": "c:dyed/purple"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "I": {
+      "tag": "forge:ingots/gold"
+    },
+    "N": {
+      "tag": "forge:nuggets/gold"
+    }
+  },
+  "pattern": [
+    "CGC",
+    " I ",
+    "NIN"
+  ],
+  "result": {
+    "item": "bibliocraft:purple_fancy_gold_lamp"
+  },
+  "show_notification": true
+}

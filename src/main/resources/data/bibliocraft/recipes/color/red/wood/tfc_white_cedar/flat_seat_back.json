@@ -1,0 +1,38 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:flat_seat_backs",
+        "key": {
+          "R": {
+            "tag": "forge:rods/wooden"
+          },
+          "S": {
+            "item": "tfc:wood/planks/white_cedar_slab"
+          },
+          "W": {
+            "item": "minecraft:red_wool"
+          }
+        },
+        "pattern": [
+          "RWR",
+          "RSR",
+          "R R"
+        ],
+        "result": {
+          "item": "bibliocraft:red_tfc_white_cedar_flat_seat_back"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

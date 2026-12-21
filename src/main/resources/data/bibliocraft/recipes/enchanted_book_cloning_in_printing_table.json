@@ -1,0 +1,17 @@
+{
+  "type": "bibliocraft:printing_table_cloning_with_enchantments",
+  "duration": 600,
+  "experience_cost": {
+    "type": "bibliocraft:enchantment_levels",
+    "normal_cost": 1.0,
+    "treasure_cost": 2.0
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    }
+  ],
+  "result": {
+    "item": "minecraft:enchanted_book"
+  }
+}

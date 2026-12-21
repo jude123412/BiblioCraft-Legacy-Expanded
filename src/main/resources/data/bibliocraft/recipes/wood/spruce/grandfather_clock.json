@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "bibliocraft:grandfather_clock",
+  "ingredients": [
+    {
+      "item": "bibliocraft:spruce_fancy_clock"
+    },
+    {
+      "item": "bibliocraft:spruce_fancy_clock"
+    }
+  ],
+  "result": {
+    "item": "bibliocraft:spruce_grandfather_clock"
+  }
+}

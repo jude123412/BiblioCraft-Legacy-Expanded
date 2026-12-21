@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "tag": "bibliocraft:labels"
+    }
+  ],
+  "result": {
+    "item": "bibliocraft:slotted_book"
+  }
+}

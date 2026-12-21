@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "bibliocraft:grandfather_clock",
+  "ingredients": [
+    {
+      "item": "bibliocraft:mangrove_fancy_clock"
+    },
+    {
+      "item": "bibliocraft:mangrove_fancy_clock"
+    }
+  ],
+  "result": {
+    "item": "bibliocraft:mangrove_grandfather_clock"
+  }
+}

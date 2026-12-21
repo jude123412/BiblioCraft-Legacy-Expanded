@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "tag": "forge:ingots/gold"
+    },
+    "N": {
+      "tag": "forge:nuggets/gold"
+    }
+  },
+  "pattern": [
+    "NI",
+    "NI",
+    " I"
+  ],
+  "result": {
+    "item": "bibliocraft:lock_and_key"
+  },
+  "show_notification": true
+}

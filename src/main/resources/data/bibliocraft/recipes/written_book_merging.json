@@ -1,0 +1,18 @@
+{
+  "type": "bibliocraft:printing_table_merging",
+  "duration": 200,
+  "ingredient": {
+    "item": "minecraft:writable_book"
+  },
+  "mergers": {
+    "WrittenBook": {
+      "author": "FIRST",
+      "generation": "MIN",
+      "pages": "APPEND",
+      "title": "FIRST"
+    }
+  },
+  "result": {
+    "item": "minecraft:written_book"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:display_cases",
+        "key": {
+          "G": {
+            "tag": "forge:glass"
+          },
+          "S": {
+            "item": "tfc:wood/planks/palm_slab"
+          },
+          "W": {
+            "item": "minecraft:magenta_wool"
+          }
+        },
+        "pattern": [
+          "SGS",
+          "SWS",
+          "SSS"
+        ],
+        "result": {
+          "item": "bibliocraft:magenta_tfc_palm_display_case"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

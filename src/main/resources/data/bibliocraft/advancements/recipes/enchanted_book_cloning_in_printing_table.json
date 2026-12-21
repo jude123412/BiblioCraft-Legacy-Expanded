@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "has_enchanted_book": {
+      "conditions": {},
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_the_recipe": {
+      "conditions": {},
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_enchanted_book"
+    ]
+  ],
+  "rewards": {}
+}

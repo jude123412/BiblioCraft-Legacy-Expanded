@@ -1,0 +1,186 @@
+{
+  "values": [
+    "bibliocraft:oak_fancy_clock",
+    "bibliocraft:oak_wall_fancy_clock",
+    "bibliocraft:spruce_fancy_clock",
+    "bibliocraft:spruce_wall_fancy_clock",
+    "bibliocraft:birch_fancy_clock",
+    "bibliocraft:birch_wall_fancy_clock",
+    "bibliocraft:jungle_fancy_clock",
+    "bibliocraft:jungle_wall_fancy_clock",
+    "bibliocraft:acacia_fancy_clock",
+    "bibliocraft:acacia_wall_fancy_clock",
+    "bibliocraft:dark_oak_fancy_clock",
+    "bibliocraft:dark_oak_wall_fancy_clock",
+    "bibliocraft:crimson_fancy_clock",
+    "bibliocraft:crimson_wall_fancy_clock",
+    "bibliocraft:warped_fancy_clock",
+    "bibliocraft:warped_wall_fancy_clock",
+    "bibliocraft:mangrove_fancy_clock",
+    "bibliocraft:mangrove_wall_fancy_clock",
+    "bibliocraft:bamboo_fancy_clock",
+    "bibliocraft:bamboo_wall_fancy_clock",
+    "bibliocraft:cherry_fancy_clock",
+    "bibliocraft:cherry_wall_fancy_clock",
+    {
+      "id": "bibliocraft:tfc_acacia_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_acacia_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_ash_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_ash_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_aspen_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_aspen_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_birch_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_birch_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_blackwood_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_blackwood_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_chestnut_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_chestnut_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_douglas_fir_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_douglas_fir_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_hickory_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_hickory_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_kapok_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_kapok_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_mangrove_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_mangrove_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_maple_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_maple_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_oak_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_oak_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_palm_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_palm_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_pine_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_pine_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_rosewood_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_rosewood_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sequoia_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sequoia_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_spruce_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_spruce_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sycamore_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sycamore_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_white_cedar_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_white_cedar_wall_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_willow_fancy_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_willow_wall_fancy_clock",
+      "required": false
+    }
+  ]
+}

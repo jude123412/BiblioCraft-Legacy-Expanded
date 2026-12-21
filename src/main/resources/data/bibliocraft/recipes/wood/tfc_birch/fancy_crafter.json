@@ -1,0 +1,47 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:fancy_crafter",
+        "key": {
+          "C": {
+            "item": "minecraft:crafting_table"
+          },
+          "F": {
+            "tag": "forge:feathers"
+          },
+          "G": {
+            "tag": "forge:glass"
+          },
+          "I": {
+            "tag": "forge:dyes/black"
+          },
+          "P": {
+            "item": "tfc:wood/planks/birch"
+          },
+          "T": {
+            "item": "minecraft:crafting_table"
+          }
+        },
+        "pattern": [
+          "ITF",
+          "PGP",
+          "PCP"
+        ],
+        "result": {
+          "item": "bibliocraft:tfc_birch_fancy_crafter"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

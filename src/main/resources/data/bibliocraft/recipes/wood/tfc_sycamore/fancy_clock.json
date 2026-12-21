@@ -1,0 +1,41 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:fancy_clock",
+        "key": {
+          "C": {
+            "item": "minecraft:clock"
+          },
+          "I": {
+            "tag": "forge:ingots/copper"
+          },
+          "R": {
+            "tag": "forge:rods/wooden"
+          },
+          "S": {
+            "item": "tfc:wood/planks/sycamore_slab"
+          }
+        },
+        "pattern": [
+          "SCS",
+          "SRS",
+          "SIS"
+        ],
+        "result": {
+          "item": "bibliocraft:tfc_sycamore_fancy_clock"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

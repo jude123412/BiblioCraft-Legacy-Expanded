@@ -1,0 +1,35 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:bookcases",
+        "key": {
+          "P": {
+            "item": "tfc:wood/planks/maple"
+          },
+          "S": {
+            "item": "tfc:wood/planks/maple_slab"
+          }
+        },
+        "pattern": [
+          "PSP",
+          "PSP",
+          "PSP"
+        ],
+        "result": {
+          "item": "bibliocraft:tfc_maple_bookcase"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

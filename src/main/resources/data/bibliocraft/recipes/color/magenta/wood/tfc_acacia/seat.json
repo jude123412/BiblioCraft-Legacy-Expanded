@@ -1,0 +1,38 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:seats",
+        "key": {
+          "R": {
+            "tag": "forge:rods/wooden"
+          },
+          "S": {
+            "item": "tfc:wood/planks/acacia_slab"
+          },
+          "W": {
+            "item": "minecraft:magenta_wool"
+          }
+        },
+        "pattern": [
+          " W ",
+          " S ",
+          "RSR"
+        ],
+        "result": {
+          "item": "bibliocraft:magenta_tfc_acacia_seat"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

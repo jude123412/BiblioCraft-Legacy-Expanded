@@ -1,0 +1,15 @@
+{
+  "type": "bibliocraft:printing_table_merging",
+  "duration": 200,
+  "ingredient": {
+    "item": "minecraft:writable_book"
+  },
+  "mergers": {
+    "pages": {
+      "pages": "APPEND"
+    }
+  },
+  "result": {
+    "item": "minecraft:writable_book"
+  }
+}

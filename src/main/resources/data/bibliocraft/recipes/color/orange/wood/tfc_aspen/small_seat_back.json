@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:small_seat_backs",
+        "key": {
+          "S": {
+            "item": "tfc:wood/planks/aspen_slab"
+          },
+          "W": {
+            "item": "minecraft:orange_wool"
+          }
+        },
+        "pattern": [
+          "W",
+          "S"
+        ],
+        "result": {
+          "item": "bibliocraft:orange_tfc_aspen_small_seat_back"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

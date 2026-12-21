@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "has_leather": {
+      "conditions": {},
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_the_recipe": {
+      "conditions": {},
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_leather"
+    ]
+  ],
+  "rewards": {}
+}

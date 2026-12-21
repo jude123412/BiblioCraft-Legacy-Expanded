@@ -1,0 +1,38 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:seats",
+        "key": {
+          "R": {
+            "tag": "forge:rods/wooden"
+          },
+          "S": {
+            "item": "tfc:wood/planks/spruce_slab"
+          },
+          "W": {
+            "item": "minecraft:blue_wool"
+          }
+        },
+        "pattern": [
+          " W ",
+          " S ",
+          "RSR"
+        ],
+        "result": {
+          "item": "bibliocraft:blue_tfc_spruce_seat"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

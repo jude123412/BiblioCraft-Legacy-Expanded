@@ -1,0 +1,36 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "buzzier_bees"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:fancy_lantern",
+        "key": {
+          "C": [],
+          "G": {
+            "item": "minecraft:glass_pane"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          }
+        },
+        "pattern": [
+          "GIG",
+          "ICI",
+          "GIG"
+        ],
+        "result": {
+          "item": "bibliocraft:soul_fancy_iron_lantern"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

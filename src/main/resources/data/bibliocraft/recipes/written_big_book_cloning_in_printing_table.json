@@ -1,0 +1,15 @@
+{
+  "type": "bibliocraft:printing_table_cloning",
+  "duration": 100,
+  "ingredients": [
+    {
+      "item": "bibliocraft:big_book"
+    }
+  ],
+  "nbt_keys": [
+    "WrittenBigBookContent"
+  ],
+  "result": {
+    "item": "bibliocraft:written_big_book"
+  }
+}

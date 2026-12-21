@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#minecraft:music_discs",
+    {
+      "id": "#computercraft:disks",
+      "required": false
+    }
+  ]
+}

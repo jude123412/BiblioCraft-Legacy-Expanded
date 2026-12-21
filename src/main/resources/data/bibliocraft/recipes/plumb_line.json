@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "tag": "forge:ingots/gold"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "S S",
+    "I S"
+  ],
+  "result": {
+    "item": "bibliocraft:plumb_line"
+  },
+  "show_notification": true
+}

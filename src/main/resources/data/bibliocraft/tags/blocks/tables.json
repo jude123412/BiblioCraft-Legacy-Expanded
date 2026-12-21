@@ -1,0 +1,95 @@
+{
+  "values": [
+    "bibliocraft:oak_table",
+    "bibliocraft:spruce_table",
+    "bibliocraft:birch_table",
+    "bibliocraft:jungle_table",
+    "bibliocraft:acacia_table",
+    "bibliocraft:dark_oak_table",
+    "bibliocraft:crimson_table",
+    "bibliocraft:warped_table",
+    "bibliocraft:mangrove_table",
+    "bibliocraft:bamboo_table",
+    "bibliocraft:cherry_table",
+    {
+      "id": "bibliocraft:tfc_acacia_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_ash_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_aspen_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_birch_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_blackwood_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_chestnut_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_douglas_fir_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_hickory_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_kapok_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_mangrove_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_maple_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_oak_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_palm_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_pine_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_rosewood_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sequoia_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_spruce_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_sycamore_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_white_cedar_table",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:tfc_willow_table",
+      "required": false
+    }
+  ]
+}

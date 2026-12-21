@@ -1,0 +1,29 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "group": "bibliocraft:grandfather_clock",
+        "ingredients": [
+          {
+            "item": "bibliocraft:tfc_hickory_fancy_clock"
+          },
+          {
+            "item": "bibliocraft:tfc_hickory_fancy_clock"
+          }
+        ],
+        "result": {
+          "item": "bibliocraft:tfc_hickory_grandfather_clock"
+        }
+      }
+    }
+  ]
+}

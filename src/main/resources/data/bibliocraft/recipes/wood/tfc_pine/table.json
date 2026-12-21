@@ -1,0 +1,35 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "tfc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:tables",
+        "key": {
+          "P": {
+            "item": "tfc:wood/planks/pine"
+          },
+          "S": {
+            "item": "tfc:wood/planks/pine_slab"
+          }
+        },
+        "pattern": [
+          "SSS",
+          " P ",
+          " P "
+        ],
+        "result": {
+          "item": "bibliocraft:tfc_pine_table"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}
