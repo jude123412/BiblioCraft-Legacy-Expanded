@@ -18,6 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.RandomSequence;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.RandomSupport;
+import net.minecraft.world.level.storage.loot.LootDataType;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraftforge.common.crafting.conditions.ICondition;
@@ -49,42 +50,9 @@ public abstract class BlockLootTableProvider implements DataProvider {
     private final PackOutput output;
     private final Map<ResourceKey<LootTable>, WithConditionsBuilder<LootTable.Builder>> map = new HashMap<>();
 
-    @SuppressWarnings("unchecked")
-    private static JsonElement encodeLootTableWithReflection(RegistryOps ops, LootTable table) {
-        Codec<LootTable> codec;
-        try {
-            Field codecField = LootTable.class.getDeclaredField("CODEC");
-            codecField.setAccessible(true);
-            codec = (Codec<LootTable>) codecField.get(null);
-        } catch (NoSuchFieldException e) {
-            try {
-                Field mapCodecField = LootTable.class.getDeclaredField("MAP_CODEC");
-                mapCodecField.setAccessible(true);
-                Object mapCodec = mapCodecField.get(null);
-                codec = ((com.mojang.serialization.MapCodec<LootTable>) mapCodec).codec();
-            } catch (ReflectiveOperationException e2) {
-                throw new IllegalStateException("Could not get LootTable codec", e2);
-            }
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException("Could not get LootTable codec", e);
-        }
-        return (JsonElement) codec.encodeStart(ops, table).getOrThrow(false, msg -> {
-            throw new IllegalStateException("Loot table encoding failed: " + msg);
-        });
-    }
 
-    private static String getModLoadedModid(net.minecraftforge.common.crafting.conditions.ModLoadedCondition c) {
-        try {
-            try {
-                Method m = c.getClass().getMethod("getModid");
-                return (String) m.invoke(c);
-            } catch (NoSuchMethodException e) {
-                Method m = c.getClass().getMethod("getModId");
-                return (String) m.invoke(c);
-            }
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException("Could not get modid from ModLoadedCondition", e);
-        }
+    private static JsonElement encodeLootTable(LootTable table) {
+        return LootDataType.TABLE.parser().toJsonTree(table);
     }
 
     /**
@@ -123,7 +91,7 @@ public abstract class BlockLootTableProvider implements DataProvider {
             WithConditions<LootTable> conditional = entry.getValue()
                     .map(builder -> builder.setRandomSequence(location).setParamSet(LootContextParamSets.BLOCK).build())
                     .build();
-            JsonElement json = encodeLootTableWithReflection(RegistryOps.create(JsonOps.INSTANCE, provider), conditional.carrier());
+            JsonElement json = encodeLootTable(conditional.carrier());
             JsonObject root = json.getAsJsonObject();
             if (!conditional.conditions().isEmpty()) {
                 JsonArray conditionsArray = new JsonArray();
@@ -131,8 +99,7 @@ public abstract class BlockLootTableProvider implements DataProvider {
                     JsonObject condObj = new JsonObject();
                     condObj.addProperty("type", c.getID().toString());
                     if (c instanceof net.minecraftforge.common.crafting.conditions.ModLoadedCondition modLoaded) {
-                        String modid = getModLoadedModid(modLoaded);
-                        condObj.addProperty("modid", modid);
+                        net.minecraftforge.common.crafting.conditions.ModLoadedCondition.Serializer.INSTANCE.write(condObj, modLoaded);
                     } else {
                         throw new UnsupportedOperationException("BlockLootTableProvider condition type not supported: " + c.getID());
                     }

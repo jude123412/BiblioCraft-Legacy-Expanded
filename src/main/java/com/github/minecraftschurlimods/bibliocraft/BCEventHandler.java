@@ -27,6 +27,8 @@ import com.github.minecraftschurlimods.bibliocraft.util.lectern.LecternUtil;
 import com.github.minecraftschurlimods.bibliocraft.util.lectern.OpenBookInLecternPacket;
 import com.github.minecraftschurlimods.bibliocraft.util.lectern.TakeLecternBookPacket;
 import com.github.minecraftschurlimods.bibliocraft.util.slot.ToggleableSlotSyncPacket;
+import net.dries007.tfc.common.blocks.TFCBlocks;
+import net.dries007.tfc.common.blocks.wood.Wood;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.data.BlockFamilies;
@@ -41,6 +43,7 @@ import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -137,8 +140,30 @@ public final class BCEventHandler {
         registerVanilla(event, WoodType.MANGROVE, Blocks.MANGROVE_PLANKS, BlockFamilies.MANGROVE_PLANKS);
         registerVanilla(event, WoodType.BAMBOO,   Blocks.BAMBOO_PLANKS,   BlockFamilies.BAMBOO_PLANKS);
         registerVanilla(event, WoodType.CHERRY,   Blocks.CHERRY_PLANKS,   BlockFamilies.CHERRY_PLANKS);
+
+        for (Wood wood : Wood.values()) {
+            registerModdedWood(
+                    event,
+                    "tfc",
+                    wood.getSerializedName(),
+                    BCUtil.modLoc("tfc", "block/wood/planks/" + wood.getSerializedName()),
+                    TFCBlocks.WOODS.get(wood).get(Wood.BlockType.PLANKS),
+                    TFCBlocks.WOODS.get(wood).get(Wood.BlockType.SLAB)
+            );
+        }
     }
     // @formatter:on
+
+    public static void registerModdedWood(RegisterBibliocraftWoodTypesEvent event, String modId, String woodName, ResourceLocation textureLocation, Supplier<Block> plank, Supplier<Block> slab) {
+        BlockSetType setType = BlockSetType.register(new BlockSetType(woodName));
+        WoodType woodType = WoodType.register(new WoodType(woodName, setType));
+
+        Supplier<BlockFamily> family = () -> new BlockFamily.Builder(plank.get()).slab(slab.get()).getFamily();
+
+        Supplier<BlockBehaviour.Properties> properties = () -> BlockBehaviour.Properties.copy(plank.get());
+
+        event.register(BCUtil.modLoc(modId, woodName), woodType, properties, textureLocation, family);
+    }
 
     /**
      * Private helper for registering the vanilla variants.

@@ -24,3 +24,11 @@ showAsResourcePack=false
   versionRange="${minecraft_version_range}"
   ordering="NONE"
   side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="tfc"
+    mandatory=true
+    versionRange="${tfc_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+

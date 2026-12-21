@@ -233,7 +233,7 @@ public final class DatagenUtil {
      * @return A standard loot table that drops the block with BlockEntityTag.
      */
     public static LootTable.Builder createCopyNbtBlockEntityTable(Block block) {
-        return createStandardTable(LootItem.lootTableItem(block).apply(CopyNbtFunction.copyData(ContextNbtProvider.BLOCK_ENTITY).copy(".", "BlockEntityTag")));
+        return createStandardTable(LootItem.lootTableItem(block).apply(CopyNbtFunction.copyData(ContextNbtProvider.BLOCK_ENTITY).copy("{}", "BlockEntityTag")));
     }
 
     /**

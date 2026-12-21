@@ -12,6 +12,10 @@ base {
     archivesName = mod_id
 }
 
+sourceSets.main.resources {
+    srcDir 'src/main/generated'
+}
+
 // Mojang ships Java 17 to end users in 1.18+, so your mod should target Java 17.
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
@@ -60,6 +64,9 @@ minecraft {
     runs {
         // applies to all the run configs below
         configureEach {
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+
             workingDirectory project.file('run')
 
             // Recommended logging data for a userdev environment
@@ -103,7 +110,7 @@ minecraft {
             workingDirectory project.file('run-data')
 
             // Output to src/main/generated so recipes and loot tables are in the same folder that gets packaged into the JAR.
-            args '--mod', mod_id, '--all', '--output', file('src/main/generated/'), '--existing', file('src/main/resources/'), '--existing', file('src/main/generated/')
+            args '--mod', mod_id, '--all', '--output', file('src/main/generated/'), '--existing', file('src/main/resources/'), '--existing', file('src/main/generated/'), '--existing', file('datagen-resources/')
         }
     }
 }
@@ -143,6 +150,12 @@ repositories {
     // flatDir {
     //     dir 'libs'
     // }
+    maven {
+        url 'https://www.cursemaven.com'
+        content {
+            includeGroup "curse.maven"
+        }
+    }
 }
 
 dependencies {
@@ -155,6 +168,12 @@ dependencies {
 
     // JEI API for compile time (optional integration); use plain dependency so API classes resolve
     compileOnly "mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"
+
+    // TFC
+    implementation fg.deobf("curse.maven:terrafirmacraft-302973:${tfc_version}")
+
+    // Patchouli
+    runtimeOnly fg.deobf("curse.maven:patchouli-306770:${patchouli_version}")
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
@@ -180,6 +199,7 @@ tasks.named('processResources', ProcessResources).configure {
             loader_version_range: loader_version_range,
             mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
             mod_authors: mod_authors, mod_description: mod_description,
+            tfc_version_range: tfc_version_range,
     ]
     inputs.properties replaceProperties
 

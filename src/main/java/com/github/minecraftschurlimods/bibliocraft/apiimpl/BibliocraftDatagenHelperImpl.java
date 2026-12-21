@@ -121,12 +121,6 @@ public final class BibliocraftDatagenHelperImpl implements BibliocraftDatagenHel
                 return super.getName() + " (Bibliocraft datagen helper for wood type " + woodType.id() + ")";
             }
         });
-        generator.addProvider(event.includeServer(), new RecipeProvider(output) {
-            @Override
-            protected void buildRecipes(Consumer<FinishedRecipe> consumer) {
-                generateRecipesFor(consumer, woodType, modId);
-            }
-        });
         generateBlockTagsFor(((com.github.minecraftschurlimods.bibliocraft.api.datagen.NonClearingBlockTagsProvider) blockTagsProvider)::getTagAppender, woodType);
         generateItemTagsFor(((com.github.minecraftschurlimods.bibliocraft.api.datagen.NonClearingItemTagsProvider) itemTagsProvider)::getTagAppender, woodType);
     }

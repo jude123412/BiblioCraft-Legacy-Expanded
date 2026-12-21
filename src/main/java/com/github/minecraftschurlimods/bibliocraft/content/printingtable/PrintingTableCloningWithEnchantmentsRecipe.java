@@ -3,6 +3,8 @@ package com.github.minecraftschurlimods.bibliocraft.content.printingtable;
 import com.github.minecraftschurlimods.bibliocraft.init.BCRecipes;
 import com.github.minecraftschurlimods.bibliocraft.init.BCTags;
 import com.github.minecraftschurlimods.bibliocraft.util.CodecUtil;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
@@ -17,19 +19,24 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import com.github.minecraftschurlimods.bibliocraft.content.printingtable.EnchantmentLevelsNumberProvider;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
+import net.minecraft.world.level.storage.loot.providers.number.NumberProviders;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+
 @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
 public class PrintingTableCloningWithEnchantmentsRecipe extends PrintingTableCloningRecipe {
     private static final String STORED_ENCHANTMENTS_KEY = "StoredEnchantments";
 
     private final Optional<NumberProvider> experienceCost;
+
+    private static final Gson NUMBER_PROVIDER_GSON = new GsonBuilder()
+            .registerTypeHierarchyAdapter(NumberProvider.class, NumberProviders.createGsonAdapter())
+            .create();
 
     public PrintingTableCloningWithEnchantmentsRecipe(ResourceLocation id, List<Ingredient> ingredients, ItemStack result, int duration, Optional<NumberProvider> experienceCost) {
         super(id, List.of(STORED_ENCHANTMENTS_KEY), ingredients, result, duration);
@@ -75,7 +82,7 @@ public class PrintingTableCloningWithEnchantmentsRecipe extends PrintingTableClo
             ItemStack result = net.minecraftforge.common.crafting.CraftingHelper.getItemStack(json.getAsJsonObject("result"), true);
             int duration = json.getAsJsonPrimitive("duration").getAsInt();
             Optional<NumberProvider> experienceCost = json.has("experience_cost")
-                    ? Optional.of(CodecUtil.decodeJson(EnchantmentLevelsNumberProvider.NUMBER_PROVIDER_CODEC, json.get("experience_cost")))
+                    ? Optional.of(NUMBER_PROVIDER_GSON.fromJson(json.get("experience_cost"), NumberProvider.class))
                     : Optional.empty();
             return new PrintingTableCloningWithEnchantmentsRecipe(id, ingredients, result, duration, experienceCost);
         }
@@ -112,7 +119,7 @@ public class PrintingTableCloningWithEnchantmentsRecipe extends PrintingTableClo
             if (r.result.hasTag()) resultObj.addProperty("nbt", r.result.getTag().toString());
             json.add("result", resultObj);
             json.addProperty("duration", r.duration);
-            r.experienceCost.ifPresent(p -> json.add("experience_cost", CodecUtil.encodeJson(EnchantmentLevelsNumberProvider.NUMBER_PROVIDER_CODEC, p)));
+            r.experienceCost.ifPresent(p -> json.add("experience_cost", NUMBER_PROVIDER_GSON.toJsonTree(p, NumberProvider.class)));
         }
     }
 

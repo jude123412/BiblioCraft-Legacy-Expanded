@@ -1,5 +1,6 @@
 package com.github.minecraftschurlimods.bibliocraft.datagen.data;
 
+import com.github.minecraftschurlimods.bibliocraft.api.BibliocraftApi;
 import com.github.minecraftschurlimods.bibliocraft.content.bigbook.BigBookContent;
 import com.github.minecraftschurlimods.bibliocraft.content.bigbook.BigBookCloningRecipe;
 import com.github.minecraftschurlimods.bibliocraft.content.bigbook.WrittenBigBookContent;
@@ -410,5 +411,7 @@ public final class BCRecipeProvider extends RecipeProvider {
         new PrintingTableBindingTypewriterPagesRecipe.Builder(Ingredient.of(Tags.Items.LEATHER), 200)
                 .unlockedBy("has_leather", has(Tags.Items.LEATHER))
                 .save(output, BCUtil.bcLoc("typewriter_pages_binding"));
+
+        BibliocraftApi.getDatagenHelper().generateRecipes(output, BibliocraftApi.MOD_ID);
     }
 }
