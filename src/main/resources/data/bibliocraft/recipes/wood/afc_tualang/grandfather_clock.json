@@ -1,0 +1,29 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "afc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "group": "bibliocraft:grandfather_clock",
+        "ingredients": [
+          {
+            "item": "bibliocraft:afc_tualang_fancy_clock"
+          },
+          {
+            "item": "bibliocraft:afc_tualang_fancy_clock"
+          }
+        ],
+        "result": {
+          "item": "bibliocraft:afc_tualang_grandfather_clock"
+        }
+      }
+    }
+  ]
+}

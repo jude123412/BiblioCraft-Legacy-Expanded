@@ -90,6 +90,46 @@
     {
       "id": "bibliocraft:tfc_willow_potion_shelf",
       "required": false
+    },
+    {
+      "id": "bibliocraft:afc_baobab_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_eucalyptus_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_mahogany_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_hevea_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_tualang_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_teak_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_cypress_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_fig_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_ironwood_potion_shelf",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_ipe_potion_shelf",
+      "required": false
     }
   ]
 }

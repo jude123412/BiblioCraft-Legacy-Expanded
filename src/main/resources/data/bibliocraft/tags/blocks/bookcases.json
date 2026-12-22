@@ -90,6 +90,46 @@
     {
       "id": "bibliocraft:tfc_willow_bookcase",
       "required": false
+    },
+    {
+      "id": "bibliocraft:afc_baobab_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_eucalyptus_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_mahogany_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_hevea_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_tualang_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_teak_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_cypress_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_fig_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_ironwood_bookcase",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_ipe_bookcase",
+      "required": false
     }
   ]
 }

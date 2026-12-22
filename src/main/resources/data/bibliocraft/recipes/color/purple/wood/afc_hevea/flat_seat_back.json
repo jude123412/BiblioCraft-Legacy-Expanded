@@ -1,0 +1,38 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "afc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:flat_seat_backs",
+        "key": {
+          "R": {
+            "tag": "forge:rods/wooden"
+          },
+          "S": {
+            "item": "afc:wood/planks/hevea_slab"
+          },
+          "W": {
+            "item": "minecraft:purple_wool"
+          }
+        },
+        "pattern": [
+          "RWR",
+          "RSR",
+          "R R"
+        ],
+        "result": {
+          "item": "bibliocraft:purple_afc_hevea_flat_seat_back"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "afc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:small_seat_backs",
+        "key": {
+          "S": {
+            "item": "afc:wood/planks/mahogany_slab"
+          },
+          "W": {
+            "item": "minecraft:white_wool"
+          }
+        },
+        "pattern": [
+          "W",
+          "S"
+        ],
+        "result": {
+          "item": "bibliocraft:white_afc_mahogany_small_seat_back"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

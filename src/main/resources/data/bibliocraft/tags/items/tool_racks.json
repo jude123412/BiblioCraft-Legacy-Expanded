@@ -90,6 +90,46 @@
     {
       "id": "bibliocraft:tfc_willow_tool_rack",
       "required": false
+    },
+    {
+      "id": "bibliocraft:afc_baobab_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_eucalyptus_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_mahogany_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_hevea_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_tualang_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_teak_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_cypress_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_fig_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_ironwood_tool_rack",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_ipe_tool_rack",
+      "required": false
     }
   ]
 }

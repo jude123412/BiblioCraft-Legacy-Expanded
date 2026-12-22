@@ -173,6 +173,9 @@ dependencies {
     // TFC
     implementation fg.deobf("curse.maven:terrafirmacraft-302973:${tfc_version}")
 
+    // AFC
+    implementation fg.deobf("curse.maven:arborfirmacraft-877545:${afc_version}")
+
     // Patchouli
     runtimeOnly fg.deobf("curse.maven:patchouli-306770:${patchouli_version}")
 
@@ -201,6 +204,7 @@ tasks.named('processResources', ProcessResources).configure {
             mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
             mod_authors: mod_authors, mod_description: mod_description,
             tfc_version_range: tfc_version_range,
+            afc_version_range: afc_version_range,
     ]
     inputs.properties replaceProperties
 

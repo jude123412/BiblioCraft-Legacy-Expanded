@@ -90,6 +90,46 @@
     {
       "id": "bibliocraft:tfc_willow_grandfather_clock",
       "required": false
+    },
+    {
+      "id": "bibliocraft:afc_baobab_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_eucalyptus_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_mahogany_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_hevea_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_tualang_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_teak_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_cypress_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_fig_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_ironwood_grandfather_clock",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_ipe_grandfather_clock",
+      "required": false
     }
   ]
 }

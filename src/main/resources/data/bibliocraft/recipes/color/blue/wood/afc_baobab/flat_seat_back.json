@@ -1,0 +1,38 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "afc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:flat_seat_backs",
+        "key": {
+          "R": {
+            "tag": "forge:rods/wooden"
+          },
+          "S": {
+            "item": "afc:wood/planks/baobab_slab"
+          },
+          "W": {
+            "item": "minecraft:blue_wool"
+          }
+        },
+        "pattern": [
+          "RWR",
+          "RSR",
+          "R R"
+        ],
+        "result": {
+          "item": "bibliocraft:blue_afc_baobab_flat_seat_back"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

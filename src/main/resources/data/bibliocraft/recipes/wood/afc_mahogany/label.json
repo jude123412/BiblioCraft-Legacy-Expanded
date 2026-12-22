@@ -1,0 +1,31 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "afc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:labels",
+        "key": {
+          "S": {
+            "item": "afc:wood/planks/mahogany_slab"
+          }
+        },
+        "pattern": [
+          "SSS",
+          "SSS"
+        ],
+        "result": {
+          "item": "bibliocraft:afc_mahogany_label"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

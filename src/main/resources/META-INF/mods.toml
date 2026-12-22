@@ -32,3 +32,10 @@ showAsResourcePack=false
     ordering="AFTER"
     side="BOTH"
 
+[[dependencies.${mod_id}]]
+    modId="afc"
+    mandatory=true
+    versionRange="${afc_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+

@@ -1,0 +1,35 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "afc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:bookcases",
+        "key": {
+          "P": {
+            "item": "afc:wood/planks/teak"
+          },
+          "S": {
+            "item": "afc:wood/planks/teak_slab"
+          }
+        },
+        "pattern": [
+          "PSP",
+          "PSP",
+          "PSP"
+        ],
+        "result": {
+          "item": "bibliocraft:afc_teak_bookcase"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

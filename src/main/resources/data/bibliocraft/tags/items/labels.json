@@ -90,6 +90,46 @@
     {
       "id": "bibliocraft:tfc_willow_label",
       "required": false
+    },
+    {
+      "id": "bibliocraft:afc_baobab_label",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_eucalyptus_label",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_mahogany_label",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_hevea_label",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_tualang_label",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_teak_label",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_cypress_label",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_fig_label",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_ironwood_label",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:afc_ipe_label",
+      "required": false
     }
   ]
 }

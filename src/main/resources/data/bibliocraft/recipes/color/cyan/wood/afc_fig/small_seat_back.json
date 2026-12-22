@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "afc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:small_seat_backs",
+        "key": {
+          "S": {
+            "item": "afc:wood/planks/fig_slab"
+          },
+          "W": {
+            "item": "minecraft:cyan_wool"
+          }
+        },
+        "pattern": [
+          "W",
+          "S"
+        ],
+        "result": {
+          "item": "bibliocraft:cyan_afc_fig_small_seat_back"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

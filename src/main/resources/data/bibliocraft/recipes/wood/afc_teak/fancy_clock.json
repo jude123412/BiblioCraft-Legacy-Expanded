@@ -1,0 +1,41 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "afc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:fancy_clock",
+        "key": {
+          "C": {
+            "item": "minecraft:clock"
+          },
+          "I": {
+            "tag": "forge:ingots/copper"
+          },
+          "R": {
+            "tag": "forge:rods/wooden"
+          },
+          "S": {
+            "item": "afc:wood/planks/teak_slab"
+          }
+        },
+        "pattern": [
+          "SCS",
+          "SRS",
+          "SIS"
+        ],
+        "result": {
+          "item": "bibliocraft:afc_teak_fancy_clock"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

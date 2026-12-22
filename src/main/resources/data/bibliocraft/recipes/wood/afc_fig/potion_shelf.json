@@ -1,0 +1,38 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "afc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:potion_shelves",
+        "key": {
+          "#": {
+            "item": "minecraft:glass_bottle"
+          },
+          "P": {
+            "item": "afc:wood/planks/fig"
+          },
+          "S": {
+            "item": "afc:wood/planks/fig_slab"
+          }
+        },
+        "pattern": [
+          "SSS",
+          "P#P",
+          "SSS"
+        ],
+        "result": {
+          "item": "bibliocraft:afc_fig_potion_shelf"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

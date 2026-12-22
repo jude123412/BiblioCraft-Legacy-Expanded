@@ -1,0 +1,33 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "afc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:fancy_seat_backs",
+        "key": {
+          "#": {
+            "item": "bibliocraft:red_afc_mahogany_flat_seat_back"
+          },
+          "S": {
+            "item": "afc:wood/planks/mahogany_slab"
+          }
+        },
+        "pattern": [
+          "S#S"
+        ],
+        "result": {
+          "item": "bibliocraft:red_afc_mahogany_fancy_seat_back"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

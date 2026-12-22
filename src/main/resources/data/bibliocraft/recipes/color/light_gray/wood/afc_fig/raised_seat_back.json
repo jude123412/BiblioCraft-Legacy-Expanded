@@ -1,0 +1,38 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "afc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:raised_seat_backs",
+        "key": {
+          "R": {
+            "tag": "forge:rods/wooden"
+          },
+          "S": {
+            "item": "afc:wood/planks/fig_slab"
+          },
+          "W": {
+            "item": "minecraft:light_gray_wool"
+          }
+        },
+        "pattern": [
+          " W ",
+          " S ",
+          "R R"
+        ],
+        "result": {
+          "item": "bibliocraft:light_gray_afc_fig_raised_seat_back"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

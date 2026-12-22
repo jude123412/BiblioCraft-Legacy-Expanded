@@ -1455,6 +1455,646 @@
     {
       "id": "bibliocraft:black_tfc_willow_seat_back",
       "required": false
+    },
+    {
+      "id": "bibliocraft:white_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:orange_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:magenta_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_blue_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:yellow_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:lime_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:pink_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:gray_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_gray_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:cyan_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:purple_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:blue_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:brown_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:green_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:red_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:black_afc_baobab_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:white_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:orange_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:magenta_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_blue_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:yellow_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:lime_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:pink_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:gray_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_gray_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:cyan_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:purple_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:blue_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:brown_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:green_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:red_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:black_afc_eucalyptus_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:white_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:orange_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:magenta_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_blue_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:yellow_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:lime_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:pink_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:gray_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_gray_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:cyan_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:purple_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:blue_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:brown_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:green_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:red_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:black_afc_mahogany_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:white_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:orange_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:magenta_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_blue_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:yellow_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:lime_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:pink_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:gray_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_gray_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:cyan_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:purple_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:blue_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:brown_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:green_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:red_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:black_afc_hevea_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:white_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:orange_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:magenta_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_blue_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:yellow_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:lime_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:pink_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:gray_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_gray_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:cyan_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:purple_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:blue_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:brown_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:green_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:red_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:black_afc_tualang_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:white_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:orange_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:magenta_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_blue_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:yellow_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:lime_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:pink_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:gray_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_gray_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:cyan_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:purple_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:blue_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:brown_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:green_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:red_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:black_afc_teak_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:white_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:orange_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:magenta_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_blue_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:yellow_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:lime_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:pink_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:gray_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_gray_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:cyan_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:purple_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:blue_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:brown_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:green_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:red_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:black_afc_cypress_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:white_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:orange_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:magenta_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_blue_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:yellow_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:lime_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:pink_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:gray_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_gray_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:cyan_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:purple_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:blue_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:brown_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:green_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:red_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:black_afc_fig_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:white_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:orange_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:magenta_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_blue_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:yellow_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:lime_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:pink_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:gray_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_gray_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:cyan_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:purple_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:blue_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:brown_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:green_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:red_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:black_afc_ironwood_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:white_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:orange_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:magenta_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_blue_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:yellow_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:lime_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:pink_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:gray_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:light_gray_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:cyan_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:purple_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:blue_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:brown_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:green_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:red_afc_ipe_seat_back",
+      "required": false
+    },
+    {
+      "id": "bibliocraft:black_afc_ipe_seat_back",
+      "required": false
     }
   ]
 }

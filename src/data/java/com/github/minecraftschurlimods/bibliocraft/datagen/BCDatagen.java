@@ -44,7 +44,8 @@ public final class BCDatagen {
         BibliocraftDatagenHelper helper = BibliocraftApi.getDatagenHelper();
         helper.addWoodTypesToGenerateByModid("minecraft");
         helper.addWoodTypesToGenerateByModid("tfc");
-        
+        helper.addWoodTypesToGenerateByModid("afc");
+
         helper.generateAll(BibliocraftApi.MOD_ID, event, language, blockTags, itemTags);
     }
 }

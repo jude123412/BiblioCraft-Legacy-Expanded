@@ -27,6 +27,8 @@ import com.github.minecraftschurlimods.bibliocraft.util.lectern.LecternUtil;
 import com.github.minecraftschurlimods.bibliocraft.util.lectern.OpenBookInLecternPacket;
 import com.github.minecraftschurlimods.bibliocraft.util.lectern.TakeLecternBookPacket;
 import com.github.minecraftschurlimods.bibliocraft.util.slot.ToggleableSlotSyncPacket;
+import com.therighthon.afc.common.blocks.AFCBlocks;
+import com.therighthon.afc.common.blocks.AFCWood;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.wood.Wood;
 import net.minecraft.core.BlockPos;
@@ -149,6 +151,17 @@ public final class BCEventHandler {
                     BCUtil.modLoc("tfc", "block/wood/planks/" + wood.getSerializedName()),
                     TFCBlocks.WOODS.get(wood).get(Wood.BlockType.PLANKS),
                     TFCBlocks.WOODS.get(wood).get(Wood.BlockType.SLAB)
+            );
+        }
+
+        for (AFCWood wood : AFCWood.values()) {
+            registerModdedWood(
+                    event,
+                    "afc",
+                    wood.getSerializedName(),
+                    BCUtil.modLoc("afc", "block/wood/planks/" + wood.getSerializedName()),
+                    AFCBlocks.WOODS.get(wood).get(Wood.BlockType.PLANKS),
+                    AFCBlocks.WOODS.get(wood).get(Wood.BlockType.SLAB)
             );
         }
     }

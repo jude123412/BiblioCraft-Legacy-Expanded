@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "afc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:tall_seat_backs",
+        "key": {
+          "#": {
+            "item": "bibliocraft:white_afc_hevea_flat_seat_back"
+          },
+          "S": {
+            "item": "afc:wood/planks/hevea_slab"
+          }
+        },
+        "pattern": [
+          "S",
+          "#"
+        ],
+        "result": {
+          "item": "bibliocraft:white_afc_hevea_tall_seat_back"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

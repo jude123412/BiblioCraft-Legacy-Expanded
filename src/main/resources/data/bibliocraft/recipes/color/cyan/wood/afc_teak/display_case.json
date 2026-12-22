@@ -1,0 +1,38 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "afc"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "bibliocraft:display_cases",
+        "key": {
+          "G": {
+            "tag": "forge:glass"
+          },
+          "S": {
+            "item": "afc:wood/planks/teak_slab"
+          },
+          "W": {
+            "item": "minecraft:cyan_wool"
+          }
+        },
+        "pattern": [
+          "SGS",
+          "SWS",
+          "SSS"
+        ],
+        "result": {
+          "item": "bibliocraft:cyan_afc_teak_display_case"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}
