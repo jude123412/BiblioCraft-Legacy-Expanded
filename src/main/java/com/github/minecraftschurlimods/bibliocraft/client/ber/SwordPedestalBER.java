@@ -7,9 +7,11 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 
-public class SwordPedestalBER implements BlockEntityRenderer<SwordPedestalBlockEntity> {
+public class SwordPedestalBER implements BlockEntityRenderer<SwordPedestalBlockEntity>
+{
     @Override
-    public void render(SwordPedestalBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
+    public void render(SwordPedestalBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay)
+    {
         stack.pushPose();
         ClientUtil.setupCenteredBER(stack, blockEntity);
         stack.mulPose(Axis.YP.rotationDegrees(180));

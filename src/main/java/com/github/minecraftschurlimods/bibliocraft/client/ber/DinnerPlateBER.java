@@ -7,9 +7,11 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 
-public class DinnerPlateBER implements BlockEntityRenderer<DinnerPlateBlockEntity> {
+public class DinnerPlateBER implements BlockEntityRenderer<DinnerPlateBlockEntity>
+{
     @Override
-    public void render(DinnerPlateBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
+    public void render(DinnerPlateBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay)
+    {
         stack.pushPose();
         stack.translate(0.5, 0.0625, 0.5);
         stack.mulPose(Axis.XP.rotationDegrees(90));

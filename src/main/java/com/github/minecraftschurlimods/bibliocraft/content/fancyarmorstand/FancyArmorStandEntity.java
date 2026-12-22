@@ -9,39 +9,49 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
- * Helper entity for rendering the contents of a {@link FancyArmorStandBlockEntity}. Defers item querying and rotations to the block entity.
+ * Helper entity for rendering the contents of a
+ * {@link FancyArmorStandBlockEntity}. Defers item querying and rotations to the
+ * block entity.
  */
-public class FancyArmorStandEntity extends ArmorStand {
+public class FancyArmorStandEntity extends ArmorStand
+{
     private FancyArmorStandBlockEntity blockEntity;
 
-    public FancyArmorStandEntity(EntityType<? extends ArmorStand> entityType, Level level) {
+    public FancyArmorStandEntity(EntityType<? extends ArmorStand> entityType, Level level)
+    {
         super(entityType, level);
     }
 
-    public FancyArmorStandEntity(Level level, FancyArmorStandBlockEntity blockEntity) {
+    public FancyArmorStandEntity(Level level, FancyArmorStandBlockEntity blockEntity)
+    {
         this(BCEntities.FANCY_ARMOR_STAND.get(), level);
         this.blockEntity = blockEntity;
     }
 
     @Override
-    public boolean isInvisible() {
+    public boolean isInvisible()
+    {
         return true;
     }
 
     @Override
-    protected boolean shouldDropLoot() {
+    protected boolean shouldDropLoot()
+    {
         return false;
     }
 
     @Override
-    public float getYHeadRot() {
-        if (blockEntity == null) return super.getYHeadRot();
+    public float getYHeadRot()
+    {
+        if (blockEntity == null)
+            return super.getYHeadRot();
         Direction facing = blockEntity.getBlockState().getValue(FancyArmorStandBlock.FACING);
         return facing.getAxis() == Direction.Axis.Z ? facing.getOpposite().toYRot() : facing.toYRot();
     }
 
     @Override
-    public ItemStack getItemBySlot(EquipmentSlot slot) {
+    public ItemStack getItemBySlot(EquipmentSlot slot)
+    {
         return slot.isArmor() && blockEntity != null ? blockEntity.getItem(3 - slot.getIndex()) : super.getItemBySlot(slot);
     }
 }

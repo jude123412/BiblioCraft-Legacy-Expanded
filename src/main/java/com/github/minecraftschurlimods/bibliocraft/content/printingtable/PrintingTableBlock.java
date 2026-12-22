@@ -25,50 +25,57 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class PrintingTableBlock extends BCFacingEntityBlock {
-    private static final VoxelShape Z_SHAPE = ShapeUtil.combine(
-            Shapes.box(0, 0, 0, 1, 0.9375, 1),
-            Shapes.box(0, 0.9375, 0, 0.0625, 1, 1),
-            Shapes.box(0.1875, 0.9375, 0, 0.25, 1, 1),
-            Shapes.box(0.75, 0.9375, 0, 0.8125, 1, 1),
-            Shapes.box(0.9375, 0.9375, 0, 1, 1, 1));
+public class PrintingTableBlock extends BCFacingEntityBlock
+{
+    private static final VoxelShape Z_SHAPE = ShapeUtil.combine(Shapes.box(0, 0, 0, 1, 0.9375, 1), Shapes.box(0, 0.9375, 0, 0.0625, 1, 1),
+            Shapes.box(0.1875, 0.9375, 0, 0.25, 1, 1), Shapes.box(0.75, 0.9375, 0, 0.8125, 1, 1), Shapes.box(0.9375, 0.9375, 0, 1, 1, 1));
     private static final VoxelShape X_SHAPE = ShapeUtil.rotate(Z_SHAPE, Rotation.CLOCKWISE_90);
 
-    public PrintingTableBlock(Properties properties) {
+    public PrintingTableBlock(Properties properties)
+    {
         super(properties);
     }
 
     @Override
     @Nullable
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state)
+    {
         return new PrintingTableBlockEntity(pos, state);
     }
 
     @Override
     @Nullable
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (type != BCBlockEntities.PRINTING_TABLE.get()) return null;
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type)
+    {
+        if (type != BCBlockEntities.PRINTING_TABLE.get())
+            return null;
         return (l, p, s, b) -> PrintingTableBlockEntity.tick(l, p, s, (PrintingTableBlockEntity) b);
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    {
         return state.getValue(FACING).getAxis() == Direction.Axis.X ? X_SHAPE : Z_SHAPE;
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
-        if (level.getBlockEntity(pos) instanceof PrintingTableBlockEntity be && player instanceof ServerPlayer sp) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit)
+    {
+        if (level.getBlockEntity(pos) instanceof PrintingTableBlockEntity be && player instanceof ServerPlayer sp)
+        {
             be.setPlayerName(sp.getName());
         }
         return super.use(state, level, pos, player, hand, hit);
     }
 
     @Override
-    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
-        if (level.getBlockEntity(pos) instanceof PrintingTableBlockEntity blockEntity && level instanceof ServerLevel serverLevel) {
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid)
+    {
+        if (level.getBlockEntity(pos) instanceof PrintingTableBlockEntity blockEntity && level instanceof ServerLevel serverLevel)
+        {
             int experience = blockEntity.getExperience();
-            if (experience > 0) {
+            if (experience > 0)
+            {
                 ExperienceOrb.award(serverLevel, Vec3.atBottomCenterOf(pos), experience);
             }
         }

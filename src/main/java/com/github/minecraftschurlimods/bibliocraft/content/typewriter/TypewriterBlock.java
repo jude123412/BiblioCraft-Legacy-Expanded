@@ -26,40 +26,36 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class TypewriterBlock extends BCFacingEntityBlock {
-    private static final VoxelShape NORTH_SHAPE = ShapeUtil.combine(
-            Shapes.box(0.125, 0, 0.125, 0.875, 0.125, 0.875),
-            Shapes.box(0.125, 0.125, 0.21875, 0.875, 0.15625, 0.875),
-            Shapes.box(0.125, 0.15625, 0.3125, 0.875, 0.1875, 0.875),
-            Shapes.box(0.125, 0.1875, 0.40625, 0.875, 0.21875, 0.875),
-            Shapes.box(0.125, 0.21875, 0.5, 0.25, 0.375, 0.6875),
-            Shapes.box(0.75, 0.21875, 0.5, 0.875, 0.375, 0.6875),
-            Shapes.box(0.125, 0.21875, 0.6875, 0.875, 0.375, 0.875),
-            Shapes.box(0.125, 0.375, 0.6875, 0.25, 0.5625, 0.875),
-            Shapes.box(0.75, 0.375, 0.6875, 0.875, 0.5625, 0.875),
-            Shapes.box(0.25, 0.375, 0.84375, 0.75, 0.5625, 0.875),
-            Shapes.box(0.0625, 0.40625, 0.71875, 0.9375, 0.53125, 0.84375));
+public class TypewriterBlock extends BCFacingEntityBlock
+{
+    private static final VoxelShape NORTH_SHAPE = ShapeUtil.combine(Shapes.box(0.125, 0, 0.125, 0.875, 0.125, 0.875),
+            Shapes.box(0.125, 0.125, 0.21875, 0.875, 0.15625, 0.875), Shapes.box(0.125, 0.15625, 0.3125, 0.875, 0.1875, 0.875),
+            Shapes.box(0.125, 0.1875, 0.40625, 0.875, 0.21875, 0.875), Shapes.box(0.125, 0.21875, 0.5, 0.25, 0.375, 0.6875),
+            Shapes.box(0.75, 0.21875, 0.5, 0.875, 0.375, 0.6875), Shapes.box(0.125, 0.21875, 0.6875, 0.875, 0.375, 0.875),
+            Shapes.box(0.125, 0.375, 0.6875, 0.25, 0.5625, 0.875), Shapes.box(0.75, 0.375, 0.6875, 0.875, 0.5625, 0.875),
+            Shapes.box(0.25, 0.375, 0.84375, 0.75, 0.5625, 0.875), Shapes.box(0.0625, 0.40625, 0.71875, 0.9375, 0.53125, 0.84375));
     private static final VoxelShape EAST_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.CLOCKWISE_90);
     private static final VoxelShape SOUTH_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.CLOCKWISE_180);
     private static final VoxelShape WEST_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.COUNTERCLOCKWISE_90);
-    private static final VoxelShape NORTH_COLLISION_SHAPE = ShapeUtil.combine(
-            Shapes.box(0.125, 0, 0.125, 0.875, 0.15625, 0.875),
-            Shapes.box(0.125, 0.15625, 0.3125, 0.875, 0.21875, 0.875),
-            Shapes.box(0.125, 0.21875, 0.5, 0.875, 0.375, 0.875),
+    private static final VoxelShape NORTH_COLLISION_SHAPE = ShapeUtil.combine(Shapes.box(0.125, 0, 0.125, 0.875, 0.15625, 0.875),
+            Shapes.box(0.125, 0.15625, 0.3125, 0.875, 0.21875, 0.875), Shapes.box(0.125, 0.21875, 0.5, 0.875, 0.375, 0.875),
             Shapes.box(0.0625, 0.375, 0.6875, 0.9375, 0.5625, 0.875));
     private static final VoxelShape EAST_COLLISION_SHAPE = ShapeUtil.rotate(NORTH_COLLISION_SHAPE, Rotation.CLOCKWISE_90);
     private static final VoxelShape SOUTH_COLLISION_SHAPE = ShapeUtil.rotate(NORTH_COLLISION_SHAPE, Rotation.CLOCKWISE_180);
     private static final VoxelShape WEST_COLLISION_SHAPE = ShapeUtil.rotate(NORTH_COLLISION_SHAPE, Rotation.COUNTERCLOCKWISE_90);
     public static final IntegerProperty PAPER = IntegerProperty.create("paper", 0, 7);
 
-    public TypewriterBlock(Properties properties) {
+    public TypewriterBlock(Properties properties)
+    {
         super(properties);
         registerDefaultState(getStateDefinition().any().setValue(PAPER, 0).setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return switch (state.getValue(FACING)) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    {
+        return switch (state.getValue(FACING))
+        {
             default -> NORTH_SHAPE;
             case EAST -> EAST_SHAPE;
             case SOUTH -> SOUTH_SHAPE;
@@ -68,8 +64,10 @@ public class TypewriterBlock extends BCFacingEntityBlock {
     }
 
     @Override
-    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return switch (state.getValue(FACING)) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    {
+        return switch (state.getValue(FACING))
+        {
             default -> NORTH_COLLISION_SHAPE;
             case EAST -> EAST_COLLISION_SHAPE;
             case SOUTH -> SOUTH_COLLISION_SHAPE;
@@ -78,28 +76,35 @@ public class TypewriterBlock extends BCFacingEntityBlock {
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
+    {
         super.createBlockStateDefinition(builder);
         builder.add(PAPER);
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (level.getBlockEntity(pos) instanceof TypewriterBlockEntity typewriter) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
+    {
+        if (level.getBlockEntity(pos) instanceof TypewriterBlockEntity typewriter)
+        {
             ItemStack held = player.getItemInHand(hand);
-            if (held.is(BCTags.Items.TYPEWRITER_PAPER) || held.is(Items.PAPER)) {
+            if (held.is(BCTags.Items.TYPEWRITER_PAPER) || held.is(Items.PAPER))
+            {
                 return typewriter.insertPaper(held) ? InteractionResult.sidedSuccess(level.isClientSide()) : InteractionResult.FAIL;
             }
             ItemStack item = typewriter.getItem(TypewriterBlockEntity.OUTPUT);
-            if (!item.isEmpty()) {
+            if (!item.isEmpty())
+            {
                 player.addItem(typewriter.takeOutput());
                 return InteractionResult.SUCCESS;
             }
-            if (typewriter.getItem(TypewriterBlockEntity.INPUT).isEmpty()) {
+            if (typewriter.getItem(TypewriterBlockEntity.INPUT).isEmpty())
+            {
                 player.displayClientMessage(Translations.TYPEWRITER_NO_PAPER, true);
                 return InteractionResult.SUCCESS;
             }
-            if (level.isClientSide()) {
+            if (level.isClientSide())
+            {
                 ClientUtil.openTypewriterScreen(pos);
                 return InteractionResult.SUCCESS;
             }
@@ -109,7 +114,8 @@ public class TypewriterBlock extends BCFacingEntityBlock {
 
     @Override
     @Nullable
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state)
+    {
         return new TypewriterBlockEntity(pos, state);
     }
 }

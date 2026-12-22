@@ -10,14 +10,17 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-public class DisplayCaseItem extends ColoredWoodTypeBlockItem {
-    public DisplayCaseItem(BibliocraftWoodType woodType, DyeColor color) {
+public class DisplayCaseItem extends ColoredWoodTypeBlockItem
+{
+    public DisplayCaseItem(BibliocraftWoodType woodType, DyeColor color)
+    {
         super(BCBlocks.DISPLAY_CASE, woodType, color);
     }
 
     @Override
     @Nullable
-    protected BlockState getPlacementState(BlockPlaceContext context) {
+    protected BlockState getPlacementState(BlockPlaceContext context)
+    {
         Block block = context.getClickedFace() == Direction.UP ? BCBlocks.DISPLAY_CASE.get(woodType, color) : BCBlocks.WALL_DISPLAY_CASE.get(woodType, color);
         BlockState state = block.defaultBlockState().setValue(AbstractDisplayCaseBlock.FACING, context.getHorizontalDirection().getOpposite());
         return canPlace(context, state) ? state : null;

@@ -18,18 +18,21 @@ import com.github.minecraftschurlimods.bibliocraft.util.DatagenUtil;
 import com.github.minecraftschurlimods.bibliocraft.util.holder.ColoredWoodTypeDeferredHolder;
 import com.github.minecraftschurlimods.bibliocraft.util.holder.WoodTypeDeferredHolder;
 import com.google.gson.JsonObject;
-import net.minecraft.advancements.CriteriaTriggers;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
+import java.util.function.Function;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
-import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.FinishedRecipe;
-import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
@@ -58,75 +61,83 @@ import net.minecraftforge.common.data.LanguageProvider;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.registries.RegistryObject;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.Consumer;
-import java.util.function.Function;
-
 @SuppressWarnings({"UnusedReturnValue", "SameParameterValue"})
-public final class BibliocraftDatagenHelperImpl implements BibliocraftDatagenHelper {
+public final class BibliocraftDatagenHelperImpl implements BibliocraftDatagenHelper
+{
     private final List<BibliocraftWoodType> WOOD_TYPES = new ArrayList<>();
 
     @Override
-    public synchronized void addWoodTypeToGenerate(BibliocraftWoodType woodType) {
+    public synchronized void addWoodTypeToGenerate(BibliocraftWoodType woodType)
+    {
         WOOD_TYPES.add(woodType);
     }
 
     @Override
-    public List<BibliocraftWoodType> getWoodTypesToGenerate() {
+    public List<BibliocraftWoodType> getWoodTypesToGenerate()
+    {
         return Collections.unmodifiableList(WOOD_TYPES);
     }
 
     @Override
-    public void generateAllFor(BibliocraftWoodType woodType, String modId, GatherDataEvent event, LanguageProvider englishLanguageProvider, BlockTagsProvider blockTagsProvider, ItemTagsProvider itemTagsProvider) {
+    public void generateAllFor(BibliocraftWoodType woodType, String modId, GatherDataEvent event, LanguageProvider englishLanguageProvider,
+            BlockTagsProvider blockTagsProvider, ItemTagsProvider itemTagsProvider)
+    {
         DataGenerator generator = event.getGenerator();
         PackOutput output = generator.getPackOutput();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
         generateEnglishTranslationsFor(englishLanguageProvider, woodType);
-        generator.addProvider(event.includeClient(), new BlockStateProvider(output, BibliocraftApi.MOD_ID, existingFileHelper) {
+        generator.addProvider(event.includeClient(), new BlockStateProvider(output, BibliocraftApi.MOD_ID, existingFileHelper)
+        {
             @Override
-            protected void registerStatesAndModels() {
+            protected void registerStatesAndModels()
+            {
                 generateBlockStatesFor(this, woodType);
             }
 
             @Override
-            public String getName() {
+            public String getName()
+            {
                 return super.getName() + " (Bibliocraft datagen helper for wood type " + woodType.id() + ")";
             }
         });
-        generator.addProvider(event.includeClient(), new ItemModelProvider(output, BibliocraftApi.MOD_ID, existingFileHelper) {
+        generator.addProvider(event.includeClient(), new ItemModelProvider(output, BibliocraftApi.MOD_ID, existingFileHelper)
+        {
             @Override
-            protected void registerModels() {
+            protected void registerModels()
+            {
                 generateItemModelsFor(this, woodType);
             }
 
             @Override
-            public String getName() {
+            public String getName()
+            {
                 return super.getName() + " (Bibliocraft datagen helper for wood type " + woodType.id() + ")";
             }
         });
-        generator.addProvider(event.includeServer(), new BlockLootTableProvider(output, lookupProvider) {
+        generator.addProvider(event.includeServer(), new BlockLootTableProvider(output, lookupProvider)
+        {
             @Override
-            protected void generate() {
+            protected void generate()
+            {
                 generateLootTablesFor(this, woodType);
             }
 
             @Override
-            public String getName() {
+            public String getName()
+            {
                 return super.getName() + " (Bibliocraft datagen helper for wood type " + woodType.id() + ")";
             }
         });
-        generateBlockTagsFor(((com.github.minecraftschurlimods.bibliocraft.api.datagen.NonClearingBlockTagsProvider) blockTagsProvider)::getTagAppender, woodType);
+        generateBlockTagsFor(((com.github.minecraftschurlimods.bibliocraft.api.datagen.NonClearingBlockTagsProvider) blockTagsProvider)::getTagAppender,
+                woodType);
         generateItemTagsFor(((com.github.minecraftschurlimods.bibliocraft.api.datagen.NonClearingItemTagsProvider) itemTagsProvider)::getTagAppender, woodType);
     }
 
     @Override
-    public void generateEnglishTranslationsFor(LanguageProvider provider, BibliocraftWoodType woodType) {
+    public void generateEnglishTranslationsFor(LanguageProvider provider, BibliocraftWoodType woodType)
+    {
         woodenBlockTranslation(provider, woodType, BCBlocks.BOOKCASE, "Bookcase");
         woodenBlockTranslation(provider, woodType, BCBlocks.FANCY_ARMOR_STAND, "Fancy Armor Stand");
         woodenBlockTranslation(provider, woodType, BCBlocks.FANCY_CLOCK, "Fancy Clock");
@@ -140,7 +151,8 @@ public final class BibliocraftDatagenHelperImpl implements BibliocraftDatagenHel
         woodenBlockTranslation(provider, woodType, BCBlocks.SHELF, "Shelf");
         woodenBlockTranslation(provider, woodType, BCBlocks.TABLE, "Table");
         woodenBlockTranslation(provider, woodType, BCBlocks.TOOL_RACK, "Tool Rack");
-        for (DyeColor color : DyeColor.values()) {
+        for (DyeColor color : DyeColor.values())
+        {
             coloredWoodenBlockTranslation(provider, woodType, color, BCBlocks.DISPLAY_CASE, "Display Case");
             coloredWoodenBlockTranslation(provider, woodType, color, BCBlocks.WALL_DISPLAY_CASE, "Display Case");
             coloredWoodenBlockTranslation(provider, woodType, color, BCBlocks.SEAT, "Seat");
@@ -154,55 +166,42 @@ public final class BibliocraftDatagenHelperImpl implements BibliocraftDatagenHel
     }
 
     @Override
-    public void generateBlockStatesFor(BlockStateProvider provider, BibliocraftWoodType woodType) {
+    public void generateBlockStatesFor(BlockStateProvider provider, BibliocraftWoodType woodType)
+    {
         BlockModelProvider models = provider.models();
         ResourceLocation woodTexture = woodType.texture();
         String prefix = "block/wood/" + woodType.getRegistrationPrefix() + "/";
-        DatagenUtil.horizontalBlockModel(provider, BCBlocks.BOOKCASE.holder(woodType),
-                prefix + "bookcase",
-                bcLoc("block/template/bookcase/bookcase"),
+        DatagenUtil.horizontalBlockModel(provider, BCBlocks.BOOKCASE.holder(woodType), prefix + "bookcase", bcLoc("block/template/bookcase/bookcase"),
                 woodTexture);
         DatagenUtil.doubleHighHorizontalBlockModel(provider, BCBlocks.FANCY_ARMOR_STAND.holder(woodType),
-                models.withExistingParent(prefix + "fancy_armor_stand_bottom", bcLoc("block/template/fancy_armor_stand/bottom")).texture("texture", woodTexture),
+                models.withExistingParent(prefix + "fancy_armor_stand_bottom", bcLoc("block/template/fancy_armor_stand/bottom")).texture("texture",
+                        woodTexture),
                 models.withExistingParent(prefix + "fancy_armor_stand_top", bcLoc("block/template/fancy_armor_stand/top")).texture("texture", woodTexture),
                 true);
-        DatagenUtil.horizontalBlockModel(provider, BCBlocks.FANCY_CLOCK.holder(woodType),
-                prefix + "fancy_clock",
-                bcLoc("block/template/clock/fancy"),
+        DatagenUtil.horizontalBlockModel(provider, BCBlocks.FANCY_CLOCK.holder(woodType), prefix + "fancy_clock", bcLoc("block/template/clock/fancy"),
                 woodTexture);
-        DatagenUtil.horizontalBlockModel(provider, BCBlocks.WALL_FANCY_CLOCK.holder(woodType),
-                prefix + "wall_fancy_clock",
-                bcLoc("block/template/clock/wall_fancy"),
+        DatagenUtil.horizontalBlockModel(provider, BCBlocks.WALL_FANCY_CLOCK.holder(woodType), prefix + "wall_fancy_clock",
+                bcLoc("block/template/clock/wall_fancy"), woodTexture);
+        DatagenUtil.horizontalBlockModel(provider, BCBlocks.FANCY_CRAFTER.holder(woodType), prefix + "fancy_crafter", bcLoc("block/template/fancy_crafter"),
                 woodTexture);
-        DatagenUtil.horizontalBlockModel(provider, BCBlocks.FANCY_CRAFTER.holder(woodType),
-                prefix + "fancy_crafter",
-                bcLoc("block/template/fancy_crafter"),
-                woodTexture);
-        DatagenUtil.horizontalBlockModel(provider, BCBlocks.FANCY_SIGN.holder(woodType), state -> state.getValue(FancySignBlock.HANGING)
-                ? models.withExistingParent(prefix + "fancy_sign_hanging", bcLoc("block/template/fancy_sign/hanging")).texture("texture", woodTexture)
-                : models.withExistingParent(prefix + "fancy_sign", bcLoc("block/template/fancy_sign/standing")).texture("texture", woodTexture));
-        DatagenUtil.horizontalBlockModel(provider, BCBlocks.WALL_FANCY_SIGN.holder(woodType),
-                prefix + "wall_fancy_sign",
-                bcLoc("block/template/fancy_sign/wall"),
-                woodTexture);
+        DatagenUtil.horizontalBlockModel(provider, BCBlocks.FANCY_SIGN.holder(woodType),
+                state -> state.getValue(FancySignBlock.HANGING)
+                        ? models.withExistingParent(prefix + "fancy_sign_hanging", bcLoc("block/template/fancy_sign/hanging")).texture("texture", woodTexture)
+                        : models.withExistingParent(prefix + "fancy_sign", bcLoc("block/template/fancy_sign/standing")).texture("texture", woodTexture));
+        DatagenUtil.horizontalBlockModel(provider, BCBlocks.WALL_FANCY_SIGN.holder(woodType), prefix + "wall_fancy_sign",
+                bcLoc("block/template/fancy_sign/wall"), woodTexture);
         DatagenUtil.doubleHighHorizontalBlockModel(provider, BCBlocks.GRANDFATHER_CLOCK.holder(woodType),
-                models.withExistingParent(prefix + "grandfather_clock_bottom", bcLoc("block/template/clock/grandfather_bottom")).texture("texture", woodTexture),
+                models.withExistingParent(prefix + "grandfather_clock_bottom", bcLoc("block/template/clock/grandfather_bottom")).texture("texture",
+                        woodTexture),
                 models.withExistingParent(prefix + "grandfather_clock_top", bcLoc("block/template/clock/grandfather_top")).texture("texture", woodTexture),
                 true);
-        DatagenUtil.horizontalBlockModel(provider, BCBlocks.LABEL.holder(woodType),
-                prefix + "label",
-                bcLoc("block/template/label"),
+        DatagenUtil.horizontalBlockModel(provider, BCBlocks.LABEL.holder(woodType), prefix + "label", bcLoc("block/template/label"), woodTexture);
+        DatagenUtil.horizontalBlockModel(provider, BCBlocks.POTION_SHELF.holder(woodType), prefix + "potion_shelf", bcLoc("block/template/potion_shelf"),
                 woodTexture);
-        DatagenUtil.horizontalBlockModel(provider, BCBlocks.POTION_SHELF.holder(woodType),
-                prefix + "potion_shelf",
-                bcLoc("block/template/potion_shelf"),
-                woodTexture);
-        DatagenUtil.horizontalBlockModel(provider, BCBlocks.SHELF.holder(woodType),
-                prefix + "shelf",
-                bcLoc("block/template/shelf"),
-                woodTexture);
+        DatagenUtil.horizontalBlockModel(provider, BCBlocks.SHELF.holder(woodType), prefix + "shelf", bcLoc("block/template/shelf"), woodTexture);
         TableModel.Builder tableBuilder = models.getBuilder(prefix + "table").customLoader(TableModel.Builder::new).withParticle(woodTexture);
-        for (TableBlock.Type type : TableBlock.Type.values()) {
+        for (TableBlock.Type type : TableBlock.Type.values())
+        {
             String name = type.getSerializedName();
             JsonObject model = new JsonObject();
             model.addProperty("parent", bcLoc("block/template/table/" + name).toString());
@@ -213,37 +212,41 @@ public final class BibliocraftDatagenHelperImpl implements BibliocraftDatagenHel
         }
         models.withExistingParent(prefix + "table_inventory", bcLoc("block/template/table/none")).texture("texture", woodTexture);
         DatagenUtil.horizontalBlockModel(provider, BCBlocks.TABLE.holder(woodType), state -> models.getExistingFile(provider.modLoc(prefix + "table")));
-        DatagenUtil.horizontalBlockModel(provider, BCBlocks.TOOL_RACK.holder(woodType),
-                prefix + "tool_rack",
-                bcLoc("block/template/tool_rack"),
-                woodTexture);
-        for (DyeColor color : DyeColor.values()) {
+        DatagenUtil.horizontalBlockModel(provider, BCBlocks.TOOL_RACK.holder(woodType), prefix + "tool_rack", bcLoc("block/template/tool_rack"), woodTexture);
+        for (DyeColor color : DyeColor.values())
+        {
             ResourceLocation wool = DatagenUtil.WOOL_TEXTURES.get(color);
             RegistryObject<? extends Block> holder = BCBlocks.DISPLAY_CASE.holder(woodType, color);
             String colorPrefix = "block/color/" + color.getSerializedName() + "/wood/" + woodType.getRegistrationPrefix() + "/";
             final String finalColorPrefix = colorPrefix; // I love Java
             DatagenUtil.openClosedHorizontalBlockModel(provider, holder,
-                    models.withExistingParent(colorPrefix + "display_case_open", bcLoc("block/template/display_case/open")).texture("texture", woodTexture).texture("color", wool),
-                    models.withExistingParent(colorPrefix + "display_case_closed", bcLoc("block/template/display_case/closed")).texture("texture", woodTexture).texture("color", wool),
+                    models.withExistingParent(colorPrefix + "display_case_open", bcLoc("block/template/display_case/open")).texture("texture", woodTexture)
+                            .texture("color", wool),
+                    models.withExistingParent(colorPrefix + "display_case_closed", bcLoc("block/template/display_case/closed")).texture("texture", woodTexture)
+                            .texture("color", wool),
                     false);
             holder = BCBlocks.WALL_DISPLAY_CASE.holder(woodType, color);
             DatagenUtil.openClosedHorizontalBlockModel(provider, holder,
-                    models.withExistingParent(colorPrefix + "wall_display_case_open", bcLoc("block/template/display_case/wall_open")).texture("texture", woodTexture).texture("color", wool),
-                    models.withExistingParent(colorPrefix + "wall_display_case_closed", bcLoc("block/template/display_case/wall_closed")).texture("texture", woodTexture).texture("color", wool),
+                    models.withExistingParent(colorPrefix + "wall_display_case_open", bcLoc("block/template/display_case/wall_open"))
+                            .texture("texture", woodTexture).texture("color", wool),
+                    models.withExistingParent(colorPrefix + "wall_display_case_closed", bcLoc("block/template/display_case/wall_closed"))
+                            .texture("texture", woodTexture).texture("color", wool),
                     true);
             holder = BCBlocks.SEAT.holder(woodType, color);
-            provider.getVariantBuilder(holder.get()).forAllStates(state -> ConfiguredModel.builder()
-                    .modelFile(models.withExistingParent(finalColorPrefix + "seat", bcLoc("block/template/seat/seat")).texture("texture", woodTexture).texture("color", DatagenUtil.WOOL_TEXTURES.get(color)))
-                    .build());
+            provider.getVariantBuilder(holder.get()).forAllStates(
+                    state -> ConfiguredModel.builder().modelFile(models.withExistingParent(finalColorPrefix + "seat", bcLoc("block/template/seat/seat"))
+                            .texture("texture", woodTexture).texture("color", DatagenUtil.WOOL_TEXTURES.get(color))).build());
             DatagenUtil.horizontalBlockModel(provider, BCBlocks.SEAT_BACK.holder(woodType, color), state -> {
                 String suffix = state.getValue(SeatBackBlock.TYPE).getSerializedName() + "_seat_back";
-                return models.withExistingParent(finalColorPrefix + suffix, BCUtil.bcLoc("block/template/seat/" + suffix)).texture("texture", woodTexture).texture("color", DatagenUtil.WOOL_TEXTURES.get(color));
+                return models.withExistingParent(finalColorPrefix + suffix, BCUtil.bcLoc("block/template/seat/" + suffix)).texture("texture", woodTexture)
+                        .texture("color", DatagenUtil.WOOL_TEXTURES.get(color));
             }, true);
         }
     }
 
     @Override
-    public void generateItemModelsFor(ItemModelProvider provider, BibliocraftWoodType woodType) {
+    public void generateItemModelsFor(ItemModelProvider provider, BibliocraftWoodType woodType)
+    {
         // @formatter:off
         String prefix = woodType.getRegistrationPrefix();
         provider.withExistingParent(prefix + "_bookcase",          bcLoc("block/wood/" + prefix + "/bookcase"));
@@ -270,7 +273,8 @@ public final class BibliocraftDatagenHelperImpl implements BibliocraftDatagenHel
     }
 
     @Override
-    public void generateBlockTagsFor(Function<TagKey<Block>, IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block>> tagAccessor, BibliocraftWoodType woodType) {
+    public void generateBlockTagsFor(Function<TagKey<Block>, IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block>> tagAccessor, BibliocraftWoodType woodType)
+    {
         // @formatter:off
         if (woodType.getNamespace().equals("minecraft")) {
             tagAccessor.apply(BCTags.Blocks.BOOKCASES)              .add(BCBlocks.BOOKCASE.get(woodType));
@@ -313,7 +317,8 @@ public final class BibliocraftDatagenHelperImpl implements BibliocraftDatagenHel
     }
 
     @Override
-    public void generateItemTagsFor(Function<TagKey<Item>, IntrinsicHolderTagsProvider.IntrinsicTagAppender<Item>> tagAccessor, BibliocraftWoodType woodType) {
+    public void generateItemTagsFor(Function<TagKey<Item>, IntrinsicHolderTagsProvider.IntrinsicTagAppender<Item>> tagAccessor, BibliocraftWoodType woodType)
+    {
         // @formatter:off
         if (woodType.getNamespace().equals("minecraft")) {
             tagAccessor.apply(BCTags.Items.BOOKCASES)              .add(BCItems.BOOKCASE.get(woodType));
@@ -358,7 +363,8 @@ public final class BibliocraftDatagenHelperImpl implements BibliocraftDatagenHel
     }
 
     @Override
-    public void generateLootTablesFor(BlockLootTableProvider provider, BibliocraftWoodType woodType) {
+    public void generateLootTablesFor(BlockLootTableProvider provider, BibliocraftWoodType woodType)
+    {
         // @formatter:off
         loot(provider, BCBlocks.BOOKCASE.get(woodType),          woodType, DatagenUtil::createNameableTable);
         loot(provider, BCBlocks.FANCY_ARMOR_STAND.get(woodType), woodType, DatagenUtil::createFancyArmorStandTable);
@@ -388,219 +394,165 @@ public final class BibliocraftDatagenHelperImpl implements BibliocraftDatagenHel
     }
 
     @Override
-    public void generateRecipesFor(Consumer<FinishedRecipe> output, BibliocraftWoodType woodType, String modId) {
+    public void generateRecipesFor(Consumer<FinishedRecipe> output, BibliocraftWoodType woodType, String modId)
+    {
         Consumer<FinishedRecipe> recipeConsumer = output;
-        if (!woodType.getNamespace().equals("minecraft")) {
-            recipeConsumer = r -> net.minecraftforge.common.crafting.ConditionalRecipe.builder()
-                    .addCondition(new ModLoadedCondition(woodType.getNamespace()))
-                    .addRecipe(r)
-                    .build(output, r.getId());
+        if (!woodType.getNamespace().equals("minecraft"))
+        {
+            recipeConsumer = r -> net.minecraftforge.common.crafting.ConditionalRecipe.builder().addCondition(new ModLoadedCondition(woodType.getNamespace()))
+                    .addRecipe(r).build(output, r.getId());
         }
         String prefix = "wood/" + woodType.getRegistrationPrefix() + "/";
         Block planks = woodType.family().get().getBaseBlock();
         Block slab = woodType.family().get().get(BlockFamily.Variant.SLAB);
         TagKey<Item> stick = Tags.Items.RODS_WOODEN;
-        shapedRecipe(BCItems.BOOKCASE.get(woodType), woodType, "bookcases")
-                .pattern("PSP")
-                .pattern("PSP")
-                .pattern("PSP")
-                .define('P', planks)
-                .define('S', slab)
+        shapedRecipe(BCItems.BOOKCASE.get(woodType), woodType, "bookcases").pattern("PSP").pattern("PSP").pattern("PSP").define('P', planks).define('S', slab)
                 .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "bookcase"));
-        shapedRecipe(BCItems.FANCY_ARMOR_STAND.get(woodType), woodType, "fancy_armor_stands")
-                .pattern(" R ")
-                .pattern(" R ")
-                .pattern("SSS")
-                .define('S', slab)
-                .define('R', Tags.Items.RODS_WOODEN)
-                .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "fancy_armor_stand"));
-        shapedRecipe(BCItems.FANCY_CLOCK.get(woodType), woodType, "fancy_clock")
-                .pattern("SCS")
-                .pattern("SRS")
-                .pattern("SIS")
-                .define('S', slab)
-                .define('C', Items.CLOCK)
-                .define('R', Tags.Items.RODS_WOODEN)
-                .define('I', Tags.Items.INGOTS_COPPER)
+        shapedRecipe(BCItems.FANCY_ARMOR_STAND.get(woodType), woodType, "fancy_armor_stands").pattern(" R ").pattern(" R ").pattern("SSS").define('S', slab)
+                .define('R', Tags.Items.RODS_WOODEN).save(recipeConsumer, BCUtil.modLoc(modId, prefix + "fancy_armor_stand"));
+        shapedRecipe(BCItems.FANCY_CLOCK.get(woodType), woodType, "fancy_clock").pattern("SCS").pattern("SRS").pattern("SIS").define('S', slab)
+                .define('C', Items.CLOCK).define('R', Tags.Items.RODS_WOODEN).define('I', Tags.Items.INGOTS_COPPER)
                 .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "fancy_clock"));
-        shapedRecipe(BCItems.FANCY_CRAFTER.get(woodType), woodType, "fancy_crafter")
-                .pattern("ITF")
-                .pattern("PGP")
-                .pattern("PCP")
-                .define('P', planks)
-                .define('I', Tags.Items.DYES_BLACK)
-                .define('T', Items.CRAFTING_TABLE)
-                .define('F', Tags.Items.FEATHERS)
-                .define('G', Tags.Items.GLASS)
-                .define('C', Items.CRAFTING_TABLE)
-                .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "fancy_crafter"));
-        shapedRecipe(BCItems.FANCY_SIGN.get(woodType), woodType, "fancy_sign")
-                .pattern("P#P")
-                .pattern("P#P")
-                .pattern(" R ")
-                .define('P', planks)
-                .define('#', Items.PAPER)
-                .define('R', Tags.Items.RODS_WOODEN)
-                .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "fancy_sign"));
-        shapelessRecipe(BCItems.GRANDFATHER_CLOCK.get(woodType), woodType, "grandfather_clock")
-                .requires(BCItems.FANCY_CLOCK.get(woodType))
-                .requires(BCItems.FANCY_CLOCK.get(woodType))
-                .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "grandfather_clock"));
-        shapedRecipe(BCItems.LABEL.get(woodType), woodType, "labels")
-                .pattern("SSS")
-                .pattern("SSS")
-                .define('S', slab)
-                .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "label"));
-        shapedRecipe(BCItems.POTION_SHELF.get(woodType), woodType, "potion_shelves")
-                .pattern("SSS")
-                .pattern("P#P")
-                .pattern("SSS")
-                .define('P', planks)
-                .define('S', slab)
-                .define('#', Items.GLASS_BOTTLE)
-                .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "potion_shelf"));
-        shapedRecipe(BCItems.SHELF.get(woodType), woodType, "shelves")
-                .pattern("SSS")
-                .pattern(" P ")
-                .pattern("SSS")
-                .define('P', planks)
-                .define('S', slab)
+        shapedRecipe(BCItems.FANCY_CRAFTER.get(woodType), woodType, "fancy_crafter").pattern("ITF").pattern("PGP").pattern("PCP").define('P', planks)
+                .define('I', Tags.Items.DYES_BLACK).define('T', Items.CRAFTING_TABLE).define('F', Tags.Items.FEATHERS).define('G', Tags.Items.GLASS)
+                .define('C', Items.CRAFTING_TABLE).save(recipeConsumer, BCUtil.modLoc(modId, prefix + "fancy_crafter"));
+        shapedRecipe(BCItems.FANCY_SIGN.get(woodType), woodType, "fancy_sign").pattern("P#P").pattern("P#P").pattern(" R ").define('P', planks)
+                .define('#', Items.PAPER).define('R', Tags.Items.RODS_WOODEN).save(recipeConsumer, BCUtil.modLoc(modId, prefix + "fancy_sign"));
+        shapelessRecipe(BCItems.GRANDFATHER_CLOCK.get(woodType), woodType, "grandfather_clock").requires(BCItems.FANCY_CLOCK.get(woodType))
+                .requires(BCItems.FANCY_CLOCK.get(woodType)).save(recipeConsumer, BCUtil.modLoc(modId, prefix + "grandfather_clock"));
+        shapedRecipe(BCItems.LABEL.get(woodType), woodType, "labels").pattern("SSS").pattern("SSS").define('S', slab).save(recipeConsumer,
+                BCUtil.modLoc(modId, prefix + "label"));
+        shapedRecipe(BCItems.POTION_SHELF.get(woodType), woodType, "potion_shelves").pattern("SSS").pattern("P#P").pattern("SSS").define('P', planks)
+                .define('S', slab).define('#', Items.GLASS_BOTTLE).save(recipeConsumer, BCUtil.modLoc(modId, prefix + "potion_shelf"));
+        shapedRecipe(BCItems.SHELF.get(woodType), woodType, "shelves").pattern("SSS").pattern(" P ").pattern("SSS").define('P', planks).define('S', slab)
                 .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "shelf"));
-        shapedRecipe(BCItems.TABLE.get(woodType), woodType, "tables")
-                .pattern("SSS")
-                .pattern(" P ")
-                .pattern(" P ")
-                .define('P', planks)
-                .define('S', slab)
+        shapedRecipe(BCItems.TABLE.get(woodType), woodType, "tables").pattern("SSS").pattern(" P ").pattern(" P ").define('P', planks).define('S', slab)
                 .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "table"));
-        shapedRecipe(BCItems.TOOL_RACK.get(woodType), woodType, "tool_racks")
-                .pattern("SSS")
-                .pattern("S#S")
-                .pattern("SSS")
-                .define('S', slab)
-                .define('#', Tags.Items.INGOTS_IRON)
-                .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "tool_rack"));
-        for (DyeColor color : DyeColor.values()) {
+        shapedRecipe(BCItems.TOOL_RACK.get(woodType), woodType, "tool_racks").pattern("SSS").pattern("S#S").pattern("SSS").define('S', slab)
+                .define('#', Tags.Items.INGOTS_IRON).save(recipeConsumer, BCUtil.modLoc(modId, prefix + "tool_rack"));
+        for (DyeColor color : DyeColor.values())
+        {
             Item wool = BuiltInRegistries.ITEM.get(BCUtil.mcLoc(color.getName() + "_wool"));
             prefix = "color/" + color.getSerializedName() + "/wood/" + woodType.getRegistrationPrefix() + "/";
-            shapedRecipe(BCItems.DISPLAY_CASE.get(woodType, color), woodType, "display_cases")
-                    .pattern("SGS")
-                    .pattern("SWS")
-                    .pattern("SSS")
-                    .define('S', slab)
-                    .define('W', wool)
-                    .define('G', Tags.Items.GLASS)
-                    .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "display_case"));
-            shapedRecipe(BCItems.SEAT.get(woodType, color), woodType, "seats")
-                    .pattern(" W ")
-                    .pattern(" S ")
-                    .pattern("RSR")
-                    .define('S', slab)
-                    .define('R', stick)
-                    .define('W', wool)
-                    .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "seat"));
-            shapedRecipe(BCItems.SMALL_SEAT_BACK.get(woodType, color), woodType, "small_seat_backs")
-                    .pattern("W")
-                    .pattern("S")
-                    .define('S', slab)
-                    .define('W', wool)
-                    .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "small_seat_back"));
-            shapedRecipe(BCItems.RAISED_SEAT_BACK.get(woodType, color), woodType, "raised_seat_backs")
-                    .pattern(" W ")
-                    .pattern(" S ")
-                    .pattern("R R")
-                    .define('S', slab)
-                    .define('R', stick)
-                    .define('W', wool)
-                    .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "raised_seat_back"));
-            shapedRecipe(BCItems.FLAT_SEAT_BACK.get(woodType, color), woodType, "flat_seat_backs")
-                    .pattern("RWR")
-                    .pattern("RSR")
-                    .pattern("R R")
-                    .define('S', slab)
-                    .define('R', stick)
-                    .define('W', wool)
-                    .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "flat_seat_back"));
-            shapedRecipe(BCItems.TALL_SEAT_BACK.get(woodType, color), woodType, "tall_seat_backs")
-                    .pattern("S")
-                    .pattern("#")
-                    .define('S', slab)
-                    .define('#', BCItems.FLAT_SEAT_BACK.get(woodType, color))
-                    .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "tall_seat_back"));
-            shapedRecipe(BCItems.FANCY_SEAT_BACK.get(woodType, color), woodType, "fancy_seat_backs")
-                    .pattern("S#S")
-                    .define('S', slab)
-                    .define('#', BCItems.FLAT_SEAT_BACK.get(woodType, color))
-                    .save(recipeConsumer, BCUtil.modLoc(modId, prefix + "fancy_seat_back"));
+            shapedRecipe(BCItems.DISPLAY_CASE.get(woodType, color), woodType, "display_cases").pattern("SGS").pattern("SWS").pattern("SSS").define('S', slab)
+                    .define('W', wool).define('G', Tags.Items.GLASS).save(recipeConsumer, BCUtil.modLoc(modId, prefix + "display_case"));
+            shapedRecipe(BCItems.SEAT.get(woodType, color), woodType, "seats").pattern(" W ").pattern(" S ").pattern("RSR").define('S', slab).define('R', stick)
+                    .define('W', wool).save(recipeConsumer, BCUtil.modLoc(modId, prefix + "seat"));
+            shapedRecipe(BCItems.SMALL_SEAT_BACK.get(woodType, color), woodType, "small_seat_backs").pattern("W").pattern("S").define('S', slab)
+                    .define('W', wool).save(recipeConsumer, BCUtil.modLoc(modId, prefix + "small_seat_back"));
+            shapedRecipe(BCItems.RAISED_SEAT_BACK.get(woodType, color), woodType, "raised_seat_backs").pattern(" W ").pattern(" S ").pattern("R R")
+                    .define('S', slab).define('R', stick).define('W', wool).save(recipeConsumer, BCUtil.modLoc(modId, prefix + "raised_seat_back"));
+            shapedRecipe(BCItems.FLAT_SEAT_BACK.get(woodType, color), woodType, "flat_seat_backs").pattern("RWR").pattern("RSR").pattern("R R")
+                    .define('S', slab).define('R', stick).define('W', wool).save(recipeConsumer, BCUtil.modLoc(modId, prefix + "flat_seat_back"));
+            shapedRecipe(BCItems.TALL_SEAT_BACK.get(woodType, color), woodType, "tall_seat_backs").pattern("S").pattern("#").define('S', slab)
+                    .define('#', BCItems.FLAT_SEAT_BACK.get(woodType, color)).save(recipeConsumer, BCUtil.modLoc(modId, prefix + "tall_seat_back"));
+            shapedRecipe(BCItems.FANCY_SEAT_BACK.get(woodType, color), woodType, "fancy_seat_backs").pattern("S#S").define('S', slab)
+                    .define('#', BCItems.FLAT_SEAT_BACK.get(woodType, color)).save(recipeConsumer, BCUtil.modLoc(modId, prefix + "fancy_seat_back"));
         }
     }
 
     /**
-     * @param path The path of the {@link ResourceLocation}.
-     * @return A new {@link ResourceLocation} with Bibliocraft's namespace and the given path.
+     * @param path
+     *            The path of the {@link ResourceLocation}.
+     * @return A new {@link ResourceLocation} with Bibliocraft's namespace and the
+     *         given path.
      */
-    private static ResourceLocation bcLoc(String path) {
+    private static ResourceLocation bcLoc(String path)
+    {
         return BCUtil.bcLoc(path);
     }
 
     /**
      * Adds an English (en_us) translation to the given {@link LanguageProvider}.
      *
-     * @param provider The {@link LanguageProvider} to add the translation to.
-     * @param woodType The {@link BibliocraftWoodType} that is currently being processed.
-     * @param holder   The {@link WoodTypeDeferredHolder} to add the translation for.
-     * @param suffix   The suffix of the translation.
+     * @param provider
+     *            The {@link LanguageProvider} to add the translation to.
+     * @param woodType
+     *            The {@link BibliocraftWoodType} that is currently being processed.
+     * @param holder
+     *            The {@link WoodTypeDeferredHolder} to add the translation for.
+     * @param suffix
+     *            The suffix of the translation.
      */
-    private static void woodenBlockTranslation(LanguageProvider provider, BibliocraftWoodType woodType, WoodTypeDeferredHolder<Block, ?> holder, String suffix) {
+    private static void woodenBlockTranslation(LanguageProvider provider, BibliocraftWoodType woodType, WoodTypeDeferredHolder<Block, ?> holder, String suffix)
+    {
         provider.add(holder.get(woodType), DatagenUtil.toTranslation(woodType.getPath()) + " " + suffix);
     }
 
     /**
      * Adds an English (en_us) translation to the given {@link LanguageProvider}.
      *
-     * @param provider The {@link LanguageProvider} to add the translation to.
-     * @param woodType The {@link BibliocraftWoodType} that is currently being processed.
-     * @param color    The {@link DyeColor} that is currently being processed.
-     * @param holder   The {@link WoodTypeDeferredHolder} to add the translation for.
-     * @param suffix   The suffix of the translation.
+     * @param provider
+     *            The {@link LanguageProvider} to add the translation to.
+     * @param woodType
+     *            The {@link BibliocraftWoodType} that is currently being processed.
+     * @param color
+     *            The {@link DyeColor} that is currently being processed.
+     * @param holder
+     *            The {@link WoodTypeDeferredHolder} to add the translation for.
+     * @param suffix
+     *            The suffix of the translation.
      */
-    private static void coloredWoodenBlockTranslation(LanguageProvider provider, BibliocraftWoodType woodType, DyeColor color, ColoredWoodTypeDeferredHolder<Block, ?> holder, String suffix) {
-        provider.add(holder.get(woodType, color), DatagenUtil.toTranslation(color.getName()) + " " + DatagenUtil.toTranslation(woodType.getPath()) + " " + suffix);
+    private static void coloredWoodenBlockTranslation(LanguageProvider provider, BibliocraftWoodType woodType, DyeColor color,
+            ColoredWoodTypeDeferredHolder<Block, ?> holder, String suffix)
+    {
+        provider.add(holder.get(woodType, color),
+                DatagenUtil.toTranslation(color.getName()) + " " + DatagenUtil.toTranslation(woodType.getPath()) + " " + suffix);
     }
 
     /**
      * Adds an English (en_us) translation to the given {@link LanguageProvider}.
      *
-     * @param provider The {@link LanguageProvider} to add the translation to.
-     * @param woodType The {@link BibliocraftWoodType} that is currently being processed.
-     * @param color    The {@link DyeColor} that is currently being processed.
-     * @param holder   The {@link WoodTypeDeferredHolder} to add the translation for.
-     * @param suffix   The suffix of the translation.
+     * @param provider
+     *            The {@link LanguageProvider} to add the translation to.
+     * @param woodType
+     *            The {@link BibliocraftWoodType} that is currently being processed.
+     * @param color
+     *            The {@link DyeColor} that is currently being processed.
+     * @param holder
+     *            The {@link WoodTypeDeferredHolder} to add the translation for.
+     * @param suffix
+     *            The suffix of the translation.
      */
-    private static void coloredWoodenItemTranslation(LanguageProvider provider, BibliocraftWoodType woodType, DyeColor color, ColoredWoodTypeDeferredHolder<Item, ?> holder, String suffix) {
-        provider.add(holder.get(woodType, color), DatagenUtil.toTranslation(color.getName()) + " " + DatagenUtil.toTranslation(woodType.getPath()) + " " + suffix);
+    private static void coloredWoodenItemTranslation(LanguageProvider provider, BibliocraftWoodType woodType, DyeColor color,
+            ColoredWoodTypeDeferredHolder<Item, ?> holder, String suffix)
+    {
+        provider.add(holder.get(woodType, color),
+                DatagenUtil.toTranslation(color.getName()) + " " + DatagenUtil.toTranslation(woodType.getPath()) + " " + suffix);
     }
 
     /**
      * Generates an item with a seat back model.
      *
-     * @param provider Your mod's {@link ItemModelProvider}.
-     * @param item     The item to generate the models for.
+     * @param provider
+     *            Your mod's {@link ItemModelProvider}.
+     * @param item
+     *            The item to generate the models for.
      */
-    private static void seatBackItemModel(ItemModelProvider provider, SeatBackItem item) {
-        provider.withExistingParent(item.getColor().getName() + "_" + item.getWoodType().getRegistrationPrefix() + "_" + item.type.getSerializedName() + "_seat_back", bcLoc("block/color/" + item.getColor().getName() + "/wood/" + item.getWoodType().getRegistrationPrefix() + "/" + item.type.getSerializedName() + "_seat_back"));
+    private static void seatBackItemModel(ItemModelProvider provider, SeatBackItem item)
+    {
+        provider.withExistingParent(
+                item.getColor().getName() + "_" + item.getWoodType().getRegistrationPrefix() + "_" + item.type.getSerializedName() + "_seat_back",
+                bcLoc("block/color/" + item.getColor().getName() + "/wood/" + item.getWoodType().getRegistrationPrefix() + "/" + item.type.getSerializedName()
+                        + "_seat_back"));
     }
 
     /**
      * Adds a loot table for a block.
      *
-     * @param provider The loot table provider.
-     * @param block    The block.
-     * @param factory  A function that returns a {@link LootTable.Builder} for a given block.
+     * @param provider
+     *            The loot table provider.
+     * @param block
+     *            The block.
+     * @param factory
+     *            A function that returns a {@link LootTable.Builder} for a given
+     *            block.
      */
-    private static void loot(BlockLootTableProvider provider, Block block, BibliocraftWoodType woodType, Function<Block, LootTable.Builder> factory) {
+    private static void loot(BlockLootTableProvider provider, Block block, BibliocraftWoodType woodType, Function<Block, LootTable.Builder> factory)
+    {
         BlockLootTableProvider.WithConditionsBuilder<LootTable.Builder> builder = BlockLootTableProvider.wrapLootTable(factory.apply(block));
-        if (!woodType.getNamespace().equals("minecraft")) {
+        if (!woodType.getNamespace().equals("minecraft"))
+        {
             builder.addCondition(new ModLoadedCondition(woodType.getNamespace()));
         }
         provider.add(block, builder);
@@ -609,26 +561,30 @@ public final class BibliocraftDatagenHelperImpl implements BibliocraftDatagenHel
     /**
      * Adds a shaped recipe for an item.
      *
-     * @param item     The item.
-     * @param woodType The {@link BibliocraftWoodType}.
+     * @param item
+     *            The item.
+     * @param woodType
+     *            The {@link BibliocraftWoodType}.
      * @return A {@link ShapedRecipeBuilder} with the
      */
-    private static ShapedRecipeBuilder shapedRecipe(Item item, BibliocraftWoodType woodType, String group) {
-        return ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, item)
-                .group(BibliocraftApi.MOD_ID + ":" + group)
-                .unlockedBy("has_planks", InventoryChangeTrigger.TriggerInstance.hasItems(woodType.family().get().getBaseBlock()));
+    private static ShapedRecipeBuilder shapedRecipe(Item item, BibliocraftWoodType woodType, String group)
+    {
+        return ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, item).group(BibliocraftApi.MOD_ID + ":" + group).unlockedBy("has_planks",
+                InventoryChangeTrigger.TriggerInstance.hasItems(woodType.family().get().getBaseBlock()));
     }
 
     /**
      * Adds a shapeless recipe for an item.
      *
-     * @param item     The item.
-     * @param woodType The {@link BibliocraftWoodType}.
+     * @param item
+     *            The item.
+     * @param woodType
+     *            The {@link BibliocraftWoodType}.
      * @return A {@link ShapelessRecipeBuilder} with the
      */
-    private static ShapelessRecipeBuilder shapelessRecipe(Item item, BibliocraftWoodType woodType, String group) {
-        return ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, item)
-                .group(BibliocraftApi.MOD_ID + ":" + group)
-                .unlockedBy("has_planks", InventoryChangeTrigger.TriggerInstance.hasItems(woodType.family().get().getBaseBlock()));
+    private static ShapelessRecipeBuilder shapelessRecipe(Item item, BibliocraftWoodType woodType, String group)
+    {
+        return ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, item).group(BibliocraftApi.MOD_ID + ":" + group).unlockedBy("has_planks",
+                InventoryChangeTrigger.TriggerInstance.hasItems(woodType.family().get().getBaseBlock()));
     }
 }

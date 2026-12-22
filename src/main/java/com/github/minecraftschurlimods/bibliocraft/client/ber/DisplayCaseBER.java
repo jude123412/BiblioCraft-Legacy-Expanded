@@ -10,15 +10,19 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.world.level.block.Block;
 
-public class DisplayCaseBER implements BlockEntityRenderer<DisplayCaseBlockEntity> {
+public class DisplayCaseBER implements BlockEntityRenderer<DisplayCaseBlockEntity>
+{
     @Override
-    public void render(DisplayCaseBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
+    public void render(DisplayCaseBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay)
+    {
         stack.pushPose();
         ClientUtil.setupCenteredBER(stack, blockEntity);
         Block block = blockEntity.getBlockState().getBlock();
-        if (block instanceof WallDisplayCaseBlock) {
+        if (block instanceof WallDisplayCaseBlock)
+        {
             stack.mulPose(Axis.YP.rotationDegrees(180));
-        } else if (block instanceof DisplayCaseBlock) {
+        } else if (block instanceof DisplayCaseBlock)
+        {
             stack.mulPose(Axis.XP.rotationDegrees(90));
             stack.mulPose(Axis.ZP.rotationDegrees(180));
         }

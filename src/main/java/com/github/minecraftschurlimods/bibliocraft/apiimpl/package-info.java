@@ -2,6 +2,5 @@
 @MethodsReturnNonnullByDefault
 package com.github.minecraftschurlimods.bibliocraft.apiimpl;
 
-import net.minecraft.MethodsReturnNonnullByDefault;
-
 import javax.annotation.ParametersAreNonnullByDefault;
+import net.minecraft.MethodsReturnNonnullByDefault;

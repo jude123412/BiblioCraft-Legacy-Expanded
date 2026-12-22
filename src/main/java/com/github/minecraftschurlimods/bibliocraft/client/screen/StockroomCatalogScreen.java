@@ -1,5 +1,6 @@
 package com.github.minecraftschurlimods.bibliocraft.client.screen;
 
+import com.github.minecraftschurlimods.bibliocraft.BCEventHandler;
 import com.github.minecraftschurlimods.bibliocraft.client.widget.SpriteButton;
 import com.github.minecraftschurlimods.bibliocraft.content.stockroomcatalog.StockroomCatalogContent;
 import com.github.minecraftschurlimods.bibliocraft.content.stockroomcatalog.StockroomCatalogItemEntry;
@@ -13,6 +14,11 @@ import com.github.minecraftschurlimods.bibliocraft.util.Translations;
 import com.github.minecraftschurlimods.bibliocraft.util.lectern.LecternUtil;
 import com.github.minecraftschurlimods.bibliocraft.util.lectern.TakeLecternBookPacket;
 import com.mojang.datafixers.util.Either;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.UnaryOperator;
+import java.util.stream.IntStream;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -32,16 +38,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import com.github.minecraftschurlimods.bibliocraft.BCEventHandler;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.function.UnaryOperator;
-import java.util.stream.IntStream;
-
-public class StockroomCatalogScreen extends Screen {
+public class StockroomCatalogScreen extends Screen
+{
     private static final ResourceLocation BACKGROUND = BCUtil.bcLoc("textures/gui/stockroom_catalog.png");
     private static final ResourceLocation LOCATE_ICON = BCUtil.bcLoc("locate");
     private static final ResourceLocation LOCATE_ICON_HIGHLIGHTED = BCUtil.bcLoc("locate_highlighted");
@@ -69,15 +69,18 @@ public class StockroomCatalogScreen extends Screen {
     private StockroomCatalogSorting.Container containerSorting = StockroomCatalogSorting.Container.ALPHABETICAL_ASC;
     private StockroomCatalogSorting.Item itemSorting = StockroomCatalogSorting.Item.ALPHABETICAL_ASC;
 
-    public StockroomCatalogScreen(ItemStack stack, Player player, InteractionHand hand) {
+    public StockroomCatalogScreen(ItemStack stack, Player player, InteractionHand hand)
+    {
         this(stack, player, hand, null);
     }
 
-    public StockroomCatalogScreen(ItemStack stack, Player player, BlockPos lectern) {
+    public StockroomCatalogScreen(ItemStack stack, Player player, BlockPos lectern)
+    {
         this(stack, player, null, lectern);
     }
 
-    private StockroomCatalogScreen(ItemStack stack, Player player, InteractionHand hand, BlockPos lectern) {
+    private StockroomCatalogScreen(ItemStack stack, Player player, InteractionHand hand, BlockPos lectern)
+    {
         super(stack.getHoverName());
         this.stack = stack;
         this.player = player;
@@ -88,14 +91,17 @@ public class StockroomCatalogScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    {
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         int x = (width - 256) / 2;
         int y = mouseY - 29;
         int i = 0;
-        if (showContainerList) {
-            for (BlockPos pos : visibleContainers) {
+        if (showContainerList)
+        {
+            for (BlockPos pos : visibleContainers)
+            {
                 ItemStack blockItem = new ItemStack(ClientUtil.getLevel().getBlockState(pos).getBlock().asItem());
                 graphics.renderItem(blockItem, x + 34, i * 19 + 29);
                 graphics.renderItemDecorations(font, blockItem, x + 34, i * 19 + 29);
@@ -103,25 +109,35 @@ public class StockroomCatalogScreen extends Screen {
                 graphics.drawString(font, itemText, x + 51, i * 19 + 33, 0, false);
                 i++;
             }
-            if (mouseX >= x + 34 && mouseX < x + 50) {
-                if (y > 0 && y % 19 < 16 && y / 19 < visibleContainers.size()) {
+            if (mouseX >= x + 34 && mouseX < x + 50)
+            {
+                if (y > 0 && y % 19 < 16 && y / 19 < visibleContainers.size())
+                {
                     BlockPos container = visibleContainers.get(y / 19);
-                    int distance = (int) (lectern != null ? Math.sqrt(lectern.distSqr(container)) : ClientUtil.getPlayer().position().distanceTo(BCUtil.toVec3(container)));
+                    int distance = (int) (lectern != null
+                            ? Math.sqrt(lectern.distSqr(container))
+                            : ClientUtil.getPlayer().position().distanceTo(BCUtil.toVec3(container)));
                     graphics.renderTooltip(font, Component.translatable(Translations.STOCKROOM_CATALOG_DISTANCE_KEY, distance), mouseX, mouseY);
                 }
             }
-            if (mouseX >= x + 189 && mouseX < x + 205) {
-                if (y > 0 && y % 19 < 16 && y / 19 < visibleContainers.size()) {
+            if (mouseX >= x + 189 && mouseX < x + 205)
+            {
+                if (y > 0 && y % 19 < 16 && y / 19 < visibleContainers.size())
+                {
                     graphics.renderTooltip(font, Translations.STOCKROOM_CATALOG_REMOVE, mouseX, mouseY);
                 }
             }
-            if (mouseX >= x + 206 && mouseX < x + 222) {
-                if (y > 0 && y % 19 < 16 && y / 19 < visibleContainers.size()) {
+            if (mouseX >= x + 206 && mouseX < x + 222)
+            {
+                if (y > 0 && y % 19 < 16 && y / 19 < visibleContainers.size())
+                {
                     graphics.renderTooltip(font, Translations.STOCKROOM_CATALOG_LOCATE, mouseX, mouseY);
                 }
             }
-        } else {
-            for (StockroomCatalogItemEntry entry : visibleItems) {
+        } else
+        {
+            for (StockroomCatalogItemEntry entry : visibleItems)
+            {
                 graphics.renderItem(entry.item(), x + 34, i * 19 + 29);
                 graphics.renderItemDecorations(font, entry.item(), x + 34, i * 19 + 29);
                 String countText = Component.translatable(Translations.STOCKROOM_CATALOG_COUNT_KEY, entry.count()).getString();
@@ -131,14 +147,18 @@ public class StockroomCatalogScreen extends Screen {
                 graphics.drawString(font, itemText, x + 51, i * 19 + 33, 0, false);
                 i++;
             }
-            if (mouseX >= x + 34 && mouseX < x + 50) {
-                if (y > 0 && y % 19 < 16 && y / 19 < visibleItems.size()) {
+            if (mouseX >= x + 34 && mouseX < x + 50)
+            {
+                if (y > 0 && y % 19 < 16 && y / 19 < visibleItems.size())
+                {
                     ItemStack item = visibleItems.get(y / 19).item();
                     graphics.renderTooltip(font, getTooltipFromItem(getMinecraft(), item), item.getTooltipImage(), item, mouseX, mouseY);
                 }
             }
-            if (mouseX >= x + 206 && mouseX < x + 222) {
-                if (y > 0 && y % 19 < 16 && y / 19 < visibleItems.size()) {
+            if (mouseX >= x + 206 && mouseX < x + 222)
+            {
+                if (y > 0 && y % 19 < 16 && y / 19 < visibleItems.size())
+                {
                     graphics.renderTooltip(font, Translations.STOCKROOM_CATALOG_LOCATE, mouseX, mouseY);
                 }
             }
@@ -146,24 +166,28 @@ public class StockroomCatalogScreen extends Screen {
     }
 
     @Override
-    public boolean isPauseScreen() {
+    public boolean isPauseScreen()
+    {
         return lectern == null;
     }
 
     @Override
-    public void onClose() {
+    public void onClose()
+    {
         super.onClose();
         setDataOnStack();
     }
 
     @SuppressWarnings("unchecked")
     @Override
-    protected void init() {
+    protected void init()
+    {
         locateButtons.clear();
         removeButtons.clear();
         int x = (width - 256) / 2;
         Component switchComponent = showContainerList ? Translations.STOCKROOM_CATALOG_SHOW_ITEMS : Translations.STOCKROOM_CATALOG_SHOW_CONTAINERS;
-        if (lectern != null) {
+        if (lectern != null)
+        {
             addRenderableWidget(Button.builder(Translations.VANILLA_TAKE_BOOK, $ -> {
                 LecternUtil.takeLecternBook(player, player.level(), lectern);
                 BCEventHandler.getChannel().sendToServer(new TakeLecternBookPacket(lectern));
@@ -171,7 +195,8 @@ public class StockroomCatalogScreen extends Screen {
             }).bounds(width / 2 - 151, 260, 98, 20).build());
             addRenderableWidget(Button.builder(switchComponent, $ -> toggleMode()).bounds(width / 2 - 49, 260, 98, 20).build());
             addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, $ -> onClose()).bounds(width / 2 + 53, 260, 98, 20).build());
-        } else {
+        } else
+        {
             addRenderableWidget(Button.builder(switchComponent, $ -> toggleMode()).bounds(width / 2 - 100, 260, 98, 20).build());
             addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, $ -> onClose()).bounds(width / 2 + 2, 260, 98, 20).build());
         }
@@ -192,10 +217,12 @@ public class StockroomCatalogScreen extends Screen {
             page--;
             updateContents();
         }, false));
-        if (showContainerList) {
+        if (showContainerList)
+        {
             addRenderableWidget(new SortButton<>(StockroomCatalogSorting.Container.ALPHABETICAL_ASC, x + 172, 11, 52, 14, b -> {
                 SortButton<StockroomCatalogSorting.Container> button = (SortButton<StockroomCatalogSorting.Container>) b;
-                button.setValue(switch (button.getValue()) {
+                button.setValue(switch (button.getValue())
+                {
                     case ALPHABETICAL_ASC -> StockroomCatalogSorting.Container.ALPHABETICAL_DESC;
                     case ALPHABETICAL_DESC -> StockroomCatalogSorting.Container.DISTANCE_ASC;
                     case DISTANCE_ASC -> StockroomCatalogSorting.Container.DISTANCE_DESC;
@@ -205,20 +232,25 @@ public class StockroomCatalogScreen extends Screen {
                 requestPacket();
                 updateContents();
             }));
-            for (int i = 0; i < ROWS_PER_PAGE; i++) {
+            for (int i = 0; i < ROWS_PER_PAGE; i++)
+            {
                 final int j = i; // I love Java
-                removeButtons.add(addRenderableWidget(new SpriteButton.RegularAndHighlightSprite(REMOVE_ICON, REMOVE_ICON_HIGHLIGHTED, x + 189, i * 19 + 29, 16, 16, p -> {
-                    updateData(data -> data.remove(GlobalPos.of(ClientUtil.getLevel().dimension(), visibleContainers.get(j))));
-                    setDataOnStack();
-                    requestPacket();
-                    updateContents();
-                })));
-                locateButtons.add(addRenderableWidget(new SpriteButton.RegularAndHighlightSprite(LOCATE_ICON, LOCATE_ICON_HIGHLIGHTED, x + 206, i * 19 + 29, 16, 16, p -> addParticles(visibleContainers.get(j)))));
+                removeButtons.add(addRenderableWidget(
+                        new SpriteButton.RegularAndHighlightSprite(REMOVE_ICON, REMOVE_ICON_HIGHLIGHTED, x + 189, i * 19 + 29, 16, 16, p -> {
+                            updateData(data -> data.remove(GlobalPos.of(ClientUtil.getLevel().dimension(), visibleContainers.get(j))));
+                            setDataOnStack();
+                            requestPacket();
+                            updateContents();
+                        })));
+                locateButtons.add(addRenderableWidget(new SpriteButton.RegularAndHighlightSprite(LOCATE_ICON, LOCATE_ICON_HIGHLIGHTED, x + 206, i * 19 + 29, 16,
+                        16, p -> addParticles(visibleContainers.get(j)))));
             }
-        } else {
+        } else
+        {
             addRenderableWidget(new SortButton<>(StockroomCatalogSorting.Item.ALPHABETICAL_ASC, x + 172, 11, 52, 14, b -> {
                 SortButton<StockroomCatalogSorting.Item> button = (SortButton<StockroomCatalogSorting.Item>) b;
-                button.setValue(switch (button.getValue()) {
+                button.setValue(switch (button.getValue())
+                {
                     case ALPHABETICAL_ASC -> StockroomCatalogSorting.Item.ALPHABETICAL_DESC;
                     case ALPHABETICAL_DESC -> StockroomCatalogSorting.Item.COUNT_ASC;
                     case COUNT_ASC -> StockroomCatalogSorting.Item.COUNT_DESC;
@@ -228,42 +260,57 @@ public class StockroomCatalogScreen extends Screen {
                 requestPacket();
                 updateContents();
             }));
-            for (int i = 0; i < ROWS_PER_PAGE; i++) {
+            for (int i = 0; i < ROWS_PER_PAGE; i++)
+            {
                 final int j = i; // I love Java
-                locateButtons.add(addRenderableWidget(new SpriteButton.RegularAndHighlightSprite(LOCATE_ICON, LOCATE_ICON_HIGHLIGHTED, x + 206, i * 19 + 29, 16, 16, p -> addParticles(visibleItems.get(j)))));
+                locateButtons.add(addRenderableWidget(new SpriteButton.RegularAndHighlightSprite(LOCATE_ICON, LOCATE_ICON_HIGHLIGHTED, x + 206, i * 19 + 29, 16,
+                        16, p -> addParticles(visibleItems.get(j)))));
             }
         }
         updateContents();
     }
 
-    /** 1.20.1: EditBox.setTextShadow not available; use reflection to set shadow field. */
-    private static void setEditBoxTextShadow(EditBox editBox) {
-        try {
+    /**
+     * 1.20.1: EditBox.setTextShadow not available; use reflection to set shadow
+     * field.
+     */
+    private static void setEditBoxTextShadow(EditBox editBox)
+    {
+        try
+        {
             java.lang.reflect.Field shadow = editBox.getClass().getDeclaredField("f_94117_");
             shadow.setAccessible(true);
             shadow.setBoolean(editBox, false);
-        } catch (Exception e) {
-            try {
+        } catch (Exception e)
+        {
+            try
+            {
                 java.lang.reflect.Field shadow = editBox.getClass().getDeclaredField("shadow");
                 shadow.setAccessible(true);
                 shadow.setBoolean(editBox, false);
-            } catch (Exception ignored) { /* obf name may vary */ }
+            } catch (Exception ignored)
+            {
+                /* obf name may vary */ }
         }
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics) {
+    public void renderBackground(GuiGraphics graphics)
+    {
         super.renderBackground(graphics);
         graphics.blit(BACKGROUND, (width - 256) / 2 + 18, 2, 0, 0, 256, 256);
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollAmount) {
-        if (scrollAmount < 0 && forwardButton.visible) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollAmount)
+    {
+        if (scrollAmount < 0 && forwardButton.visible)
+        {
             forwardButton.onPress();
             return true;
         }
-        if (scrollAmount > 0 && backButton.visible) {
+        if (scrollAmount > 0 && backButton.visible)
+        {
             backButton.onPress();
             return true;
         }
@@ -271,14 +318,19 @@ public class StockroomCatalogScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (super.keyPressed(keyCode, scanCode, modifiers)) return true;
-        return switch (keyCode) {
-            case GLFW.GLFW_KEY_PAGE_UP -> {
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers)
+    {
+        if (super.keyPressed(keyCode, scanCode, modifiers))
+            return true;
+        return switch (keyCode)
+        {
+            case GLFW.GLFW_KEY_PAGE_UP ->
+            {
                 backButton.onPress();
                 yield true;
             }
-            case GLFW.GLFW_KEY_PAGE_DOWN -> {
+            case GLFW.GLFW_KEY_PAGE_DOWN ->
+            {
                 forwardButton.onPress();
                 yield true;
             }
@@ -286,34 +338,41 @@ public class StockroomCatalogScreen extends Screen {
         };
     }
 
-    public void setFromPacket(StockroomCatalogListPacket packet) {
+    public void setFromPacket(StockroomCatalogListPacket packet)
+    {
         Level level = ClientUtil.getLevel();
-        containers = packet.containers()
-                .stream()
+        containers = packet.containers().stream()
                 .filter(e -> level.getBlockEntity(e) != null && level.getBlockEntity(e).getCapability(ForgeCapabilities.ITEM_HANDLER, null).isPresent())
                 .toList();
         items = packet.items();
         updateContents();
     }
 
-    private void requestPacket() {
-        if (hand != null) {
+    private void requestPacket()
+    {
+        if (hand != null)
+        {
             BCEventHandler.getChannel().sendToServer(new StockroomCatalogRequestListPacket(containerSorting, itemSorting, Either.left(hand)));
-        } else if (lectern != null) {
+        } else if (lectern != null)
+        {
             BCEventHandler.getChannel().sendToServer(new StockroomCatalogRequestListPacket(containerSorting, itemSorting, Either.right(lectern)));
         }
     }
 
-    private void setDataOnStack() {
+    private void setDataOnStack()
+    {
         StockroomCatalogContent.setOnStack(stack, data);
-        if (hand != null) {
+        if (hand != null)
+        {
             BCEventHandler.getChannel().sendToServer(new StockroomCatalogSyncPacket(data, Either.left(hand)));
-        } else if (lectern != null) {
+        } else if (lectern != null)
+        {
             BCEventHandler.getChannel().sendToServer(new StockroomCatalogSyncPacket(data, Either.right(lectern)));
         }
     }
 
-    private void toggleMode() {
+    private void toggleMode()
+    {
         showContainerList = !showContainerList;
         page = 0;
         search = "";
@@ -321,83 +380,97 @@ public class StockroomCatalogScreen extends Screen {
         updateContents();
     }
 
-    private void updateData(UnaryOperator<StockroomCatalogContent> operator) {
+    private void updateData(UnaryOperator<StockroomCatalogContent> operator)
+    {
         data = operator.apply(data);
     }
 
-    private void updateContents() {
+    private void updateContents()
+    {
         buildVisibleCache();
         forwardButton.visible = page < (showContainerList ? containers.size() - 1 : items.size() - 1) / ROWS_PER_PAGE;
         backButton.visible = page > 0;
         removeButtons.forEach(e -> e.visible = true);
         locateButtons.forEach(e -> e.visible = true);
-        if (showContainerList && visibleContainers.size() < ROWS_PER_PAGE) {
+        if (showContainerList && visibleContainers.size() < ROWS_PER_PAGE)
+        {
             IntStream.range(visibleContainers.size(), ROWS_PER_PAGE).forEach(i -> removeButtons.get(i).visible = false);
             IntStream.range(visibleContainers.size(), ROWS_PER_PAGE).forEach(i -> locateButtons.get(i).visible = false);
         }
-        if (!showContainerList && visibleItems.size() < ROWS_PER_PAGE) {
+        if (!showContainerList && visibleItems.size() < ROWS_PER_PAGE)
+        {
             IntStream.range(visibleItems.size(), ROWS_PER_PAGE).forEach(i -> locateButtons.get(i).visible = false);
         }
     }
 
-    private void buildVisibleCache() {
-        if (showContainerList) {
+    private void buildVisibleCache()
+    {
+        if (showContainerList)
+        {
             buildVisibleContainersCache();
-        } else {
+        } else
+        {
             buildVisibleItemsCache();
         }
     }
 
-    private void buildVisibleContainersCache() {
-        visibleContainers = containers.stream()
-                .filter(e -> BCUtil.getNameAtPos(ClientUtil.getLevel(), e).getString().toLowerCase(Locale.ROOT).contains(search))
-                .skip((long) page * ROWS_PER_PAGE)
-                .limit(ROWS_PER_PAGE)
-                .toList();
+    private void buildVisibleContainersCache()
+    {
+        visibleContainers = containers.stream().filter(e -> BCUtil.getNameAtPos(ClientUtil.getLevel(), e).getString().toLowerCase(Locale.ROOT).contains(search))
+                .skip((long) page * ROWS_PER_PAGE).limit(ROWS_PER_PAGE).toList();
     }
 
-    private void buildVisibleItemsCache() {
-        visibleItems = items.stream()
-                .filter(e -> e.item().getHoverName().getString().toLowerCase(Locale.ROOT).contains(search))
-                .skip((long) page * ROWS_PER_PAGE)
-                .limit(ROWS_PER_PAGE)
-                .toList();
+    private void buildVisibleItemsCache()
+    {
+        visibleItems = items.stream().filter(e -> e.item().getHoverName().getString().toLowerCase(Locale.ROOT).contains(search))
+                .skip((long) page * ROWS_PER_PAGE).limit(ROWS_PER_PAGE).toList();
     }
 
-    private void addParticles(StockroomCatalogItemEntry entry) {
-        for (BlockPos pos : entry.containers()) {
+    private void addParticles(StockroomCatalogItemEntry entry)
+    {
+        for (BlockPos pos : entry.containers())
+        {
             addParticles(pos);
         }
     }
 
-    private void addParticles(BlockPos pos) {
+    private void addParticles(BlockPos pos)
+    {
         ParticleEngine particles = ClientUtil.getMc().particleEngine;
-        for (int i = 0; i < PARTICLE_COUNT; i++) {
-            Particle particle = particles.createParticle(ParticleTypes.POOF, pos.getX() + random.nextDouble(), pos.getY() + random.nextDouble(), pos.getZ() + random.nextDouble(), 0, 0, 0);
-            if (particle != null) {
+        for (int i = 0; i < PARTICLE_COUNT; i++)
+        {
+            Particle particle = particles.createParticle(ParticleTypes.POOF, pos.getX() + random.nextDouble(), pos.getY() + random.nextDouble(),
+                    pos.getZ() + random.nextDouble(), 0, 0, 0);
+            if (particle != null)
+            {
                 particle.setLifetime((int) (random.nextDouble() * 20) + 60);
             }
         }
     }
 
-    private static class SortButton<E extends Enum<E> & StockroomCatalogSorting> extends Button {
+    private static class SortButton<E extends Enum<E> & StockroomCatalogSorting> extends Button
+    {
         private E value;
 
-        public SortButton(E initialValue, int x, int y, int width, int height, OnPress onPress) {
+        public SortButton(E initialValue, int x, int y, int width, int height, OnPress onPress)
+        {
             super(new Builder(message(initialValue), onPress).bounds(x, y, width, height));
             value = initialValue;
         }
 
-        public E getValue() {
+        public E getValue()
+        {
             return value;
         }
 
-        public void setValue(E value) {
+        public void setValue(E value)
+        {
             this.value = value;
             setMessage(message(value));
         }
 
-        private static <T extends StockroomCatalogSorting> Component message(T t) {
+        private static <T extends StockroomCatalogSorting> Component message(T t)
+        {
             return Component.translatable(Translations.STOCKROOM_CATALOG_SORT_KEY, Component.translatable(t.getTranslationKey()));
         }
     }

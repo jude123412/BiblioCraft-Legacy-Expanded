@@ -7,9 +7,11 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 
-public class LabelBER implements BlockEntityRenderer<LabelBlockEntity> {
+public class LabelBER implements BlockEntityRenderer<LabelBlockEntity>
+{
     @Override
-    public void render(LabelBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
+    public void render(LabelBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay)
+    {
         stack.pushPose();
         ClientUtil.setupCenteredBER(stack, blockEntity);
         stack.mulPose(Axis.YP.rotationDegrees(180));

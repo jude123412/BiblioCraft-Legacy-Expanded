@@ -9,11 +9,14 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.world.phys.AABB;
 
-public class FancyArmorStandBER implements BlockEntityRenderer<FancyArmorStandBlockEntity> {
+public class FancyArmorStandBER implements BlockEntityRenderer<FancyArmorStandBlockEntity>
+{
     @Override
-    public void render(FancyArmorStandBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
+    public void render(FancyArmorStandBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay)
+    {
         FancyArmorStandEntity entity = blockEntity.getDisplayEntity();
-        if (entity != null) {
+        if (entity != null)
+        {
             stack.pushPose();
             stack.translate(0.5, 0.0625, 0.5);
             stack.mulPose(Axis.YP.rotationDegrees(entity.getYHeadRot()));
@@ -22,7 +25,8 @@ public class FancyArmorStandBER implements BlockEntityRenderer<FancyArmorStandBl
         }
     }
 
-    public AABB getRenderBoundingBox(FancyArmorStandBlockEntity blockEntity) {
+    public AABB getRenderBoundingBox(FancyArmorStandBlockEntity blockEntity)
+    {
         return new AABB(blockEntity.getBlockPos()).expandTowards(0, 1, 0);
     }
 }

@@ -22,29 +22,37 @@ import org.jetbrains.annotations.Nullable;
  * Abstract superclass for non-rotatable entity blocks in this mod.
  */
 @SuppressWarnings({"DuplicatedCode"})
-public abstract class BCEntityBlock extends BCWaterloggedBlock implements EntityBlock {
-    public BCEntityBlock(Properties properties) {
+public abstract class BCEntityBlock extends BCWaterloggedBlock implements EntityBlock
+{
+    public BCEntityBlock(Properties properties)
+    {
         super(properties);
     }
 
     @Override
-    public PushReaction getPistonPushReaction(BlockState state) {
+    public PushReaction getPistonPushReaction(BlockState state)
+    {
         return PushReaction.BLOCK;
     }
 
     @Override
-    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity entity, ItemStack stack) {
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity entity, ItemStack stack)
+    {
         super.setPlacedBy(level, pos, state, entity, stack);
-        if (level.getBlockEntity(pos) instanceof BCMenuBlockEntity blockEntity && stack.hasCustomHoverName()) {
+        if (level.getBlockEntity(pos) instanceof BCMenuBlockEntity blockEntity && stack.hasCustomHoverName())
+        {
             blockEntity.setCustomName(stack.getHoverName());
         }
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean flag) {
-        if (!state.is(newState.getBlock())) {
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean flag)
+    {
+        if (!state.is(newState.getBlock()))
+        {
             BlockEntity blockentity = level.getBlockEntity(pos);
-            if (blockentity instanceof Container container) {
+            if (blockentity instanceof Container container)
+            {
                 Containers.dropContents(level, pos, container);
                 level.updateNeighbourForOutputSignal(pos, this);
             }
@@ -53,14 +61,17 @@ public abstract class BCEntityBlock extends BCWaterloggedBlock implements Entity
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (player.isSecondaryUseActive()) return InteractionResult.PASS;
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
+    {
+        if (player.isSecondaryUseActive())
+            return InteractionResult.PASS;
         BCUtil.openBEMenu(player, level, pos);
         return InteractionResult.SUCCESS;
     }
 
     @Override
-    public boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
+    public boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param)
+    {
         super.triggerEvent(state, level, pos, id, param);
         BlockEntity blockentity = level.getBlockEntity(pos);
         return blockentity != null && blockentity.triggerEvent(id, param);
@@ -68,7 +79,8 @@ public abstract class BCEntityBlock extends BCWaterloggedBlock implements Entity
 
     @Override
     @Nullable
-    public MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
+    public MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos)
+    {
         BlockEntity blockentity = level.getBlockEntity(pos);
         return blockentity instanceof MenuProvider ? (MenuProvider) blockentity : null;
     }

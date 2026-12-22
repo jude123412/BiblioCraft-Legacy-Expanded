@@ -15,7 +15,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
-public class ClockTriggerEditScreen extends Screen {
+public class ClockTriggerEditScreen extends Screen
+{
     private static final ResourceLocation BACKGROUND = BCUtil.bcLoc("textures/gui/clock_edit.png");
     private static final int WIDTH = 144;
     private static final int HEIGHT = 72;
@@ -35,7 +36,8 @@ public class ClockTriggerEditScreen extends Screen {
     private Checkbox redstone;
     private Checkbox sound;
 
-    public ClockTriggerEditScreen(ClockScreen parent, @Nullable ClockTrigger old) {
+    public ClockTriggerEditScreen(ClockScreen parent, @Nullable ClockTrigger old)
+    {
         super(Translations.CLOCK_TITLE);
         this.parent = parent;
         this.old = old;
@@ -47,7 +49,8 @@ public class ClockTriggerEditScreen extends Screen {
     }
 
     @Override
-    protected void init() {
+    protected void init()
+    {
         leftPos = (width - WIDTH) / 2;
         topPos = (height - HEIGHT) / 2;
         contentLeftPos = (width - Math.min(WIDTH - 12, BCUtil.max(timeWidth + separatorWidth + 90, redstoneWidth + 19, soundWidth + 19))) / 2;
@@ -56,43 +59,53 @@ public class ClockTriggerEditScreen extends Screen {
         hours = addRenderableWidget(new EditBox(font, contentLeftPos + timeWidth + 2, contentTopPos, 40, 20, Translations.CLOCK_HOURS));
         hours.setHint(Translations.CLOCK_HOURS_HINT);
         hours.setFilter(s -> {
-            try {
+            try
+            {
                 int i = Integer.parseInt(s);
                 return i >= 0 && i < 24;
-            } catch (NumberFormatException e) {
+            } catch (NumberFormatException e)
+            {
                 return s.isEmpty();
             }
         });
         minutes = addRenderableWidget(new EditBox(font, contentLeftPos + timeWidth + separatorWidth + 44, contentTopPos, 40, 20, Translations.CLOCK_MINUTES));
         minutes.setHint(Translations.CLOCK_MINUTES_HINT);
         minutes.setFilter(s -> {
-            try {
+            try
+            {
                 int i = Integer.parseInt(s);
                 return i >= 0 && i < 60;
-            } catch (NumberFormatException e) {
+            } catch (NumberFormatException e)
+            {
                 return s.isEmpty();
             }
         });
         redstone = addRenderableWidget(new Checkbox(contentLeftPos, contentTopPos + 22, 20, 20, Component.empty(), old != null && old.redstone()));
         sound = addRenderableWidget(new Checkbox(contentLeftPos, contentTopPos + 41, 20, 20, Component.empty(), old != null && old.sound()));
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, $ -> {
-            try {
-                if (old != null) {
+            try
+            {
+                if (old != null)
+                {
                     parent.removeTrigger(old);
                 }
-                parent.addTrigger(new ClockTrigger(Integer.parseInt(hours.getValue()), Integer.parseInt(minutes.getValue()), redstone.selected(), sound.selected()));
-            } catch (NumberFormatException ignored) {
+                parent.addTrigger(
+                        new ClockTrigger(Integer.parseInt(hours.getValue()), Integer.parseInt(minutes.getValue()), redstone.selected(), sound.selected()));
+            } catch (NumberFormatException ignored)
+            {
             }
             onClose();
         }).bounds(leftPos, topPos + HEIGHT + 4, WIDTH, 20).build());
-        if (old != null) {
+        if (old != null)
+        {
             hours.setValue(String.valueOf(old.hour()));
             minutes.setValue(String.valueOf(old.minute()));
         }
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    {
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.drawString(ClientUtil.getFont(), Translations.CLOCK_TIME, contentLeftPos, contentTopPos + 6, 0x404040, false);
@@ -102,7 +115,8 @@ public class ClockTriggerEditScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics) {
+    public void renderBackground(GuiGraphics graphics)
+    {
         super.renderBackground(graphics);
         graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, WIDTH, HEIGHT);
     }

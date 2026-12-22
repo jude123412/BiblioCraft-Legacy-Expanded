@@ -17,7 +17,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class WallDisplayCaseBlock extends AbstractDisplayCaseBlock {
+public class WallDisplayCaseBlock extends AbstractDisplayCaseBlock
+{
     private static final VoxelShape NORTH_SHAPE = Shapes.box(0.0625, 0, 0.5, 0.9375, 1, 1);
     private static final VoxelShape EAST_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.CLOCKWISE_90);
     private static final VoxelShape SOUTH_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.CLOCKWISE_180);
@@ -25,24 +26,29 @@ public class WallDisplayCaseBlock extends AbstractDisplayCaseBlock {
     private final BibliocraftWoodType woodType;
     private final DyeColor color;
 
-    public WallDisplayCaseBlock(Properties properties) {
+    public WallDisplayCaseBlock(Properties properties)
+    {
         this(properties, null, null);
     }
 
-    public WallDisplayCaseBlock(Properties properties, @Nullable BibliocraftWoodType woodType, @Nullable DyeColor color) {
+    public WallDisplayCaseBlock(Properties properties, @Nullable BibliocraftWoodType woodType, @Nullable DyeColor color)
+    {
         super(properties);
         this.woodType = woodType;
         this.color = color;
     }
 
     @Override
-    protected boolean canAccessFromDirection(BlockState state, Direction direction) {
+    protected boolean canAccessFromDirection(BlockState state, Direction direction)
+    {
         return state.getValue(FACING) == direction;
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return switch (state.getValue(FACING)) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    {
+        return switch (state.getValue(FACING))
+        {
             default -> NORTH_SHAPE;
             case EAST -> EAST_SHAPE;
             case SOUTH -> SOUTH_SHAPE;
@@ -51,7 +57,10 @@ public class WallDisplayCaseBlock extends AbstractDisplayCaseBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
-        return woodType != null && color != null ? new ItemStack(BCItems.DISPLAY_CASE.get(woodType, color)) : super.getCloneItemStack(state, target, level, pos, player);
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player)
+    {
+        return woodType != null && color != null
+                ? new ItemStack(BCItems.DISPLAY_CASE.get(woodType, color))
+                : super.getCloneItemStack(state, target, level, pos, player);
     }
 }

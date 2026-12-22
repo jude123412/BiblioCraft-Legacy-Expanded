@@ -14,37 +14,49 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * Abstract superclass for rotatable entity blocks that have in-world interactions.
+ * Abstract superclass for rotatable entity blocks that have in-world
+ * interactions.
  */
-public abstract class BCFacingInteractibleBlock extends BCFacingEntityBlock {
-    public BCFacingInteractibleBlock(Properties properties) {
+public abstract class BCFacingInteractibleBlock extends BCFacingEntityBlock
+{
+    public BCFacingInteractibleBlock(Properties properties)
+    {
         super(properties);
     }
 
     /**
      * Determines what slot a player is currently considered to be looking at.
      *
-     * @param state The state of the block.
-     * @param hit   The hit result of the player looking at the block.
-     * @return The slot the player is currently looking at, or -1 if they are not looking at a slot.
+     * @param state
+     *            The state of the block.
+     * @param hit
+     *            The hit result of the player looking at the block.
+     * @return The slot the player is currently looking at, or -1 if they are not
+     *         looking at a slot.
      */
     public abstract int lookingAtSlot(BlockState state, BlockHitResult hit);
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
-        if (player.isSecondaryUseActive()) return InteractionResult.PASS;
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
+    {
+        if (hand != InteractionHand.MAIN_HAND)
+            return InteractionResult.PASS;
+        if (player.isSecondaryUseActive())
+            return InteractionResult.PASS;
         if (!canAccessFromDirection(state, hit.getDirection()))
             return super.use(state, level, pos, player, hand, hit);
         int slot = lookingAtSlot(state, hit);
-        if (slot != -1) {
+        if (slot != -1)
+        {
             BlockEntity blockEntity = level.getBlockEntity(pos);
-            if (blockEntity instanceof BCBlockEntity bcbe) {
+            if (blockEntity instanceof BCBlockEntity bcbe)
+            {
                 ItemStack stack = player.getItemInHand(InteractionHand.MAIN_HAND);
                 if (bcbe.getLockKey() != null && !BaseContainerBlockEntity.canUnlock(player, bcbe.getLockKey(), BCUtil.getNameAtPos(level, pos)))
                     return InteractionResult.CONSUME;
                 ItemStack slotStack = bcbe.getItem(slot);
-                if (stack.isEmpty() || bcbe.canPlaceItem(slot, stack)) {
+                if (stack.isEmpty() || bcbe.canPlaceItem(slot, stack))
+                {
                     bcbe.setItem(slot, stack);
                     player.setItemInHand(InteractionHand.MAIN_HAND, slotStack);
                     return InteractionResult.SUCCESS;
@@ -55,11 +67,15 @@ public abstract class BCFacingInteractibleBlock extends BCFacingEntityBlock {
     }
 
     /**
-     * @param state     The state to check.
-     * @param direction The direction to check.
-     * @return Whether the player can access this block's inventory from the given direction.
+     * @param state
+     *            The state to check.
+     * @param direction
+     *            The direction to check.
+     * @return Whether the player can access this block's inventory from the given
+     *         direction.
      */
-    protected boolean canAccessFromDirection(BlockState state, Direction direction) {
+    protected boolean canAccessFromDirection(BlockState state, Direction direction)
+    {
         Direction facing = state.getValue(FACING);
         return facing == direction || facing == direction.getOpposite();
     }

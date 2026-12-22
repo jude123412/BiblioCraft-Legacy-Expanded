@@ -12,54 +12,69 @@ import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class CookieJarBlockEntity extends BCMenuBlockEntity {
-    private final ContainerOpenersCounter openersCounter = new ContainerOpenersCounter() {
+public class CookieJarBlockEntity extends BCMenuBlockEntity
+{
+    private final ContainerOpenersCounter openersCounter = new ContainerOpenersCounter()
+    {
         @Override
-        protected void onOpen(Level level, BlockPos pos, BlockState state) {
+        protected void onOpen(Level level, BlockPos pos, BlockState state)
+        {
             CookieJarBlockEntity.this.updateBlockState(state, true);
         }
 
         @Override
-        protected void onClose(Level level, BlockPos pos, BlockState state) {
+        protected void onClose(Level level, BlockPos pos, BlockState state)
+        {
             CookieJarBlockEntity.this.updateBlockState(state, false);
         }
 
         @Override
-        protected void openerCountChanged(Level level, BlockPos pos, BlockState state, int count, int openCount) {
+        protected void openerCountChanged(Level level, BlockPos pos, BlockState state, int count, int openCount)
+        {
         }
 
         @Override
-        protected boolean isOwnContainer(Player player) {
-            if (player.containerMenu instanceof CookieJarMenu) {
+        protected boolean isOwnContainer(Player player)
+        {
+            if (player.containerMenu instanceof CookieJarMenu)
+            {
                 Container container = ((CookieJarMenu) player.containerMenu).getBlockEntity();
                 return container == CookieJarBlockEntity.this;
-            } else return false;
+            } else
+                return false;
         }
     };
 
-    public CookieJarBlockEntity(BlockPos pos, BlockState state) {
+    public CookieJarBlockEntity(BlockPos pos, BlockState state)
+    {
         super(BCBlockEntities.COOKIE_JAR.get(), 8, defaultName("cookie_jar"), pos, state);
     }
 
     @Override
-    protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
+    protected AbstractContainerMenu createMenu(int id, Inventory inventory)
+    {
         return new CookieJarMenu(id, inventory, this);
     }
 
-    private void updateBlockState(BlockState pState, boolean pOpen) {
+    private void updateBlockState(BlockState pState, boolean pOpen)
+    {
         level().setBlock(getBlockPos(), pState.setValue(BarrelBlock.OPEN, pOpen), 3);
     }
 
     @Override
-    public void startOpen(Player pPlayer) {
-        if (!this.remove && !pPlayer.isSpectator()) {
+    public void startOpen(Player pPlayer)
+    {
+        if (!this.remove && !pPlayer.isSpectator())
+        {
             this.openersCounter.incrementOpeners(pPlayer, level(), this.getBlockPos(), this.getBlockState());
         }
     }
 
     @Override
-    public void stopOpen(Player pPlayer) {
-        if (!this.remove && !pPlayer.isSpectator()) {
+    public void stopOpen(Player pPlayer)
+    {
+        if (!this.remove && !pPlayer.isSpectator())
+        {
             this.openersCounter.decrementOpeners(pPlayer, level(), this.getBlockPos(), this.getBlockState());
         }
     }

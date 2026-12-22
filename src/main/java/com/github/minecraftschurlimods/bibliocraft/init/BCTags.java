@@ -7,8 +7,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 
-public interface BCTags {
-    interface Blocks {
+public interface BCTags
+{
+    interface Blocks
+    {
         // @formatter:off
         TagKey<Block> BOOKCASES               = tag("bookcases");
         TagKey<Block> DISPLAY_CASES           = tag("display_cases");
@@ -36,15 +38,18 @@ public interface BCTags {
         // @formatter:on
 
         /**
-         * @param name The path of the tag.
+         * @param name
+         *            The path of the tag.
          * @return A {@link TagKey<Block>} with this mod's namespace and the given path.
          */
-        static TagKey<Block> tag(String name) {
+        static TagKey<Block> tag(String name)
+        {
             return TagKey.create(Registries.BLOCK, BCUtil.bcLoc(name));
         }
     }
 
-    interface Items {
+    interface Items
+    {
         // @formatter:off
         TagKey<Item> BOOKCASES               = tag("bookcases");
         TagKey<Item> DISPLAY_CASES           = tag("display_cases");
@@ -87,15 +92,18 @@ public interface BCTags {
         // @formatter:on
 
         /**
-         * @param name The path of the tag.
+         * @param name
+         *            The path of the tag.
          * @return A {@link TagKey<Item>} with this mod's namespace and the given path.
          */
-        static TagKey<Item> tag(String name) {
+        static TagKey<Item> tag(String name)
+        {
             return TagKey.create(Registries.ITEM, BCUtil.bcLoc(name));
         }
     }
 
-    interface Enchantments {
+    interface Enchantments
+    {
         TagKey<Enchantment> PRINTING_TABLE_CLONING_BLACKLIST = TagKey.create(Registries.ENCHANTMENT, BCUtil.bcLoc("printing_table_cloning_blacklist"));
     }
 }

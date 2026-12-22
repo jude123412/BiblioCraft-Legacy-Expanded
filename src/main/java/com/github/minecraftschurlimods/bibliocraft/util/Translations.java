@@ -7,7 +7,8 @@ import net.minecraft.network.chat.Component;
 /**
  * Utility class holding various translation keys and components.
  */
-public interface Translations {
+public interface Translations
+{
     // @formatter:off
     String TYPEWRITER_NO_PAPER_KEY                 = "block." + BibliocraftApi.MOD_ID + ".typewriter.no_paper";
     String CLOCK_ADD_TRIGGER_KEY                   = "gui."   + BibliocraftApi.MOD_ID + ".clock.add_trigger";

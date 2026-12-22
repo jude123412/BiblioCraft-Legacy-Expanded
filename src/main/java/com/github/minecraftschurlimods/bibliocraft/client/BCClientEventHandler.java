@@ -1,5 +1,6 @@
 package com.github.minecraftschurlimods.bibliocraft.client;
 
+import com.github.minecraftschurlimods.bibliocraft.api.BibliocraftApi;
 import com.github.minecraftschurlimods.bibliocraft.client.ber.ClipboardBER;
 import com.github.minecraftschurlimods.bibliocraft.client.ber.ClockBER;
 import com.github.minecraftschurlimods.bibliocraft.client.ber.CookieJarBER;
@@ -29,13 +30,12 @@ import com.github.minecraftschurlimods.bibliocraft.init.BCBlocks;
 import com.github.minecraftschurlimods.bibliocraft.init.BCEntities;
 import com.github.minecraftschurlimods.bibliocraft.init.BCItems;
 import com.github.minecraftschurlimods.bibliocraft.init.BCMenus;
-import com.github.minecraftschurlimods.bibliocraft.api.BibliocraftApi;
 import com.github.minecraftschurlimods.bibliocraft.util.BCUtil;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.ArmorStandRenderer;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
@@ -45,7 +45,8 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 @Mod.EventBusSubscriber(modid = BibliocraftApi.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-public final class BCClientEventHandler {
+public final class BCClientEventHandler
+{
     // @formatter:off
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
@@ -66,9 +67,12 @@ public final class BCClientEventHandler {
     // @formatter:on
 
     @SubscribeEvent
-    public static void registerAdditional(ModelEvent.RegisterAdditional event) {
-        for (TableBlock.Type type : TableBlock.Type.values()) {
-            for (DyeColor color : DyeColor.values()) {
+    public static void registerAdditional(ModelEvent.RegisterAdditional event)
+    {
+        for (TableBlock.Type type : TableBlock.Type.values())
+        {
+            for (DyeColor color : DyeColor.values())
+            {
                 ResourceLocation loc = BCUtil.bcLoc("block/color/" + color.getSerializedName() + "/table_cloth_" + type.getSerializedName());
                 event.register(new ModelResourceLocation(loc.getNamespace(), loc.getPath(), "inventory"));
             }
@@ -76,19 +80,23 @@ public final class BCClientEventHandler {
     }
 
     @SubscribeEvent
-    public static void bakingCompleted(ModelEvent.BakingCompleted event) {
+    public static void bakingCompleted(ModelEvent.BakingCompleted event)
+    {
         TableBER.rebuildClothModelCache();
     }
 
     @SubscribeEvent
-    public static void registerGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
-        // Forge 1.20.1 register(String, ...) treats first arg as path and prepends mod namespace
+    public static void registerGeometryLoaders(ModelEvent.RegisterGeometryLoaders event)
+    {
+        // Forge 1.20.1 register(String, ...) treats first arg as path and prepends mod
+        // namespace
         event.register(BCUtil.bcLoc("bookcase").getPath(), BookcaseModel.LOADER);
         event.register(BCUtil.bcLoc("table").getPath(), TableModel.LOADER);
     }
 
     @SubscribeEvent
-    public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+    public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event)
+    {
         event.registerLayerDefinition(ClockBER.LOCATION, ClockBER::createLayerDefinition);
     }
 
@@ -116,12 +124,15 @@ public final class BCClientEventHandler {
     // @formatter:on
 
     @SubscribeEvent
-    public static void registerColorHandlersBlock(RegisterColorHandlersEvent.Block event) {
-        event.register((state, level, pos, tintIndex) -> tintIndex == 0 && level != null && pos != null && level.getBlockEntity(pos) instanceof SwordPedestalBlockEntity spbe ? spbe.getColor().rgb() : -1, BCBlocks.SWORD_PEDESTAL.get());
+    public static void registerColorHandlersBlock(RegisterColorHandlersEvent.Block event)
+    {
+        event.register((state, level, pos, tintIndex) -> tintIndex == 0 && level != null && pos != null
+                && level.getBlockEntity(pos) instanceof SwordPedestalBlockEntity spbe ? spbe.getColor().rgb() : -1, BCBlocks.SWORD_PEDESTAL.get());
     }
 
     @SubscribeEvent
-    public static void registerColorHandlersItem(RegisterColorHandlersEvent.Item event) {
+    public static void registerColorHandlersItem(RegisterColorHandlersEvent.Item event)
+    {
         event.register((stack, tintIndex) -> tintIndex == 0 ? SwordPedestalBlock.getColorFromStack(stack) : -1, BCItems.SWORD_PEDESTAL.get());
     }
 }

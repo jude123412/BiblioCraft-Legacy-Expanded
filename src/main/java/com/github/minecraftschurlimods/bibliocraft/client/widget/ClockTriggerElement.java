@@ -18,7 +18,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-public class ClockTriggerElement extends Screen {
+public class ClockTriggerElement extends Screen
+{
     public static final int WIDTH = 160;
     public static final int HEIGHT = 20;
     private static final ResourceLocation BACKGROUND = BCUtil.bcLoc("textures/gui/clock_trigger.png");
@@ -34,7 +35,8 @@ public class ClockTriggerElement extends Screen {
     private final Button editButton;
     private final Button deleteButton;
 
-    public ClockTriggerElement(ClockTrigger trigger, ClockTriggerPanel owner, int listSize) {
+    public ClockTriggerElement(ClockTrigger trigger, ClockTriggerPanel owner, int listSize)
+    {
         super(Component.literal(String.format("%02d%s%02d", trigger.hour(), Translations.CLOCK_TIME_SEPARATOR.getString(), trigger.minute())));
         this.width = WIDTH;
         this.height = HEIGHT;
@@ -42,12 +44,15 @@ public class ClockTriggerElement extends Screen {
         this.owner = owner;
         this.listSize = listSize;
         int width = owner.hasScrollbar(listSize) ? WIDTH - 6 : WIDTH;
-        editButton = addRenderableWidget(new SpriteButton.RegularAndHighlightSprite(EDIT, EDIT_HIGHLIGHTED, width - 34, 2, 16, 16, $ -> ClientUtil.getMc().pushGuiLayer(new ClockTriggerEditScreen(owner.owner, trigger))));
-        deleteButton = addRenderableWidget(new SpriteButton.RegularAndHighlightSprite(DELETE, DELETE_HIGHLIGHTED, width - 18, 2, 16, 16, $ -> owner.owner.removeTrigger(trigger)));
+        editButton = addRenderableWidget(new SpriteButton.RegularAndHighlightSprite(EDIT, EDIT_HIGHLIGHTED, width - 34, 2, 16, 16,
+                $ -> ClientUtil.getMc().pushGuiLayer(new ClockTriggerEditScreen(owner.owner, trigger))));
+        deleteButton = addRenderableWidget(
+                new SpriteButton.RegularAndHighlightSprite(DELETE, DELETE_HIGHLIGHTED, width - 18, 2, 16, 16, $ -> owner.owner.removeTrigger(trigger)));
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    {
         boolean hasScrollbar = owner.hasScrollbar(listSize);
         graphics.blit(BACKGROUND, 0, 0, 0, hasScrollbar ? 20 : 0, hasScrollbar ? WIDTH - 6 : WIDTH, HEIGHT);
         PoseStack pose = graphics.pose();
@@ -56,11 +61,13 @@ public class ClockTriggerElement extends Screen {
         pose.translate(8, 12, 0);
         pose.scale(16, -16, 0);
         pose.translate(0.125, 0.125, 0);
-        if (trigger.redstone()) {
+        if (trigger.redstone())
+        {
             ClientUtil.renderGuiItem(REDSTONE, pose, buffer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
         pose.translate(1.0625, 0, 0);
-        if (trigger.sound()) {
+        if (trigger.sound())
+        {
             ClientUtil.renderGuiItem(NOTE_BLOCK, pose, buffer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
         pose.popPose();
@@ -68,20 +75,27 @@ public class ClockTriggerElement extends Screen {
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
-    public void renderBackground(GuiGraphics graphics) {
+    public void renderBackground(GuiGraphics graphics)
+    {
         // No background drawn for trigger element
     }
 
-    public void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
-        if (mouseY >= 2 && mouseY < 18) {
+    public void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY)
+    {
+        if (mouseY >= 2 && mouseY < 18)
+        {
             Font font = ClientUtil.getFont();
-            if (trigger.redstone() && mouseX >= 2 && mouseX < 18) {
+            if (trigger.redstone() && mouseX >= 2 && mouseX < 18)
+            {
                 graphics.renderTooltip(font, Translations.CLOCK_EMIT_REDSTONE, mouseX, mouseY);
-            } else if (trigger.sound() && mouseX >= 19 && mouseX < 37) {
+            } else if (trigger.sound() && mouseX >= 19 && mouseX < 37)
+            {
                 graphics.renderTooltip(font, Translations.CLOCK_EMIT_SOUND, mouseX, mouseY);
-            } else if (editButton.isHovered()) {
+            } else if (editButton.isHovered())
+            {
                 graphics.renderTooltip(font, Translations.CLOCK_EDIT_TRIGGER, mouseX, mouseY);
-            } else if (deleteButton.isHovered()) {
+            } else if (deleteButton.isHovered())
+            {
                 graphics.renderTooltip(font, Translations.CLOCK_DELETE_TRIGGER, mouseX, mouseY);
             }
         }

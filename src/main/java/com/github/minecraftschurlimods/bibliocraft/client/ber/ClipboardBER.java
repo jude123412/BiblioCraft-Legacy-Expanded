@@ -8,9 +8,11 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 
-public class ClipboardBER implements BlockEntityRenderer<ClipboardBlockEntity> {
+public class ClipboardBER implements BlockEntityRenderer<ClipboardBlockEntity>
+{
     @Override
-    public void render(ClipboardBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
+    public void render(ClipboardBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay)
+    {
         stack.pushPose();
         ClientUtil.setupCenteredBER(stack, blockEntity);
         stack.mulPose(Axis.XP.rotationDegrees(180));

@@ -14,23 +14,22 @@ import com.github.minecraftschurlimods.bibliocraft.content.seat.SeatBackItem;
 import com.github.minecraftschurlimods.bibliocraft.content.seat.SeatBackType;
 import com.github.minecraftschurlimods.bibliocraft.content.slottedbook.SlottedBookItem;
 import com.github.minecraftschurlimods.bibliocraft.content.stockroomcatalog.StockroomCatalogItem;
-import com.github.minecraftschurlimods.bibliocraft.content.swordpedestal.SwordPedestalBlock;
 import com.github.minecraftschurlimods.bibliocraft.content.tapemeasure.TapeMeasureItem;
 import com.github.minecraftschurlimods.bibliocraft.content.typewriter.TypewriterPageItem;
 import com.github.minecraftschurlimods.bibliocraft.util.block.ColoredWoodTypeBlockItem;
 import com.github.minecraftschurlimods.bibliocraft.util.holder.ColoredDeferredHolder;
 import com.github.minecraftschurlimods.bibliocraft.util.holder.ColoredWoodTypeDeferredHolder;
 import com.github.minecraftschurlimods.bibliocraft.util.holder.WoodTypeDeferredHolder;
+import java.util.function.Function;
+import java.util.function.Supplier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.RegistryObject;
 
-import java.util.function.Function;
-import java.util.function.Supplier;
-
-public interface BCItems {
+public interface BCItems
+{
     Item.Properties PROPERTIES = new Item.Properties();
 
     // @formatter:off
@@ -98,46 +97,63 @@ public interface BCItems {
     // @formatter:on
 
     /**
-     * Helper method to register a {@code WoodTypeDeferredHolder<Item, BlockItem>} for a {@code WoodTypeDeferredHolder<Block, ?>}.
+     * Helper method to register a {@code WoodTypeDeferredHolder<Item, BlockItem>}
+     * for a {@code WoodTypeDeferredHolder<Block, ?>}.
      *
-     * @param name  The name of the {@link WoodTypeDeferredHolder}.
-     * @param block The {@code WoodTypeDeferredHolder<Block, ?>} to use as a base.
-     * @return A {@code WoodTypeDeferredHolder<Item, BlockItem>} that represents the blocks in the given {@code WoodTypeDeferredHolder<Block, ?>}.
+     * @param name
+     *            The name of the {@link WoodTypeDeferredHolder}.
+     * @param block
+     *            The {@code WoodTypeDeferredHolder<Block, ?>} to use as a base.
+     * @return A {@code WoodTypeDeferredHolder<Item, BlockItem>} that represents the
+     *         blocks in the given {@code WoodTypeDeferredHolder<Block, ?>}.
      */
-    static WoodTypeDeferredHolder<Item, BlockItem> woodenBlock(String name, WoodTypeDeferredHolder<Block, ?> block) {
+    static WoodTypeDeferredHolder<Item, BlockItem> woodenBlock(String name, WoodTypeDeferredHolder<Block, ?> block)
+    {
         return woodenBlock(name, wood -> new BlockItem(block.get(wood), PROPERTIES));
     }
 
     /**
      * Helper method to register a {@code WoodTypeDeferredHolder<Item, BlockItem>}.
      *
-     * @param name    The name of the {@link WoodTypeDeferredHolder}.
-     * @param creator A function of {@link BibliocraftWoodType} to {@code T} to pass into the {@link WoodTypeDeferredHolder}.
-     * @return A {@code WoodTypeDeferredHolder<Item, BlockItem>} that represents the blocks in the given {@code WoodTypeDeferredHolder<Block, ?>}.
+     * @param name
+     *            The name of the {@link WoodTypeDeferredHolder}.
+     * @param creator
+     *            A function of {@link BibliocraftWoodType} to {@code T} to pass
+     *            into the {@link WoodTypeDeferredHolder}.
+     * @return A {@code WoodTypeDeferredHolder<Item, BlockItem>} that represents the
+     *         blocks in the given {@code WoodTypeDeferredHolder<Block, ?>}.
      */
-    static <T extends Item> WoodTypeDeferredHolder<Item, T> woodenBlock(String name, Function<BibliocraftWoodType, T> creator) {
+    static <T extends Item> WoodTypeDeferredHolder<Item, T> woodenBlock(String name, Function<BibliocraftWoodType, T> creator)
+    {
         return new WoodTypeDeferredHolder<>(BCRegistries.ITEMS, name, creator);
     }
 
-    static RegistryObject<BlockItem> registerSimpleBlockItem(RegistryObject<? extends Block> block) {
+    static RegistryObject<BlockItem> registerSimpleBlockItem(RegistryObject<? extends Block> block)
+    {
         return BCRegistries.ITEMS.register(block.getId().getPath(), () -> new BlockItem(block.get(), PROPERTIES));
     }
 
-    static RegistryObject<BlockItem> registerSimpleBlockItem(String name, RegistryObject<? extends Block> block, Item.Properties props) {
+    static RegistryObject<BlockItem> registerSimpleBlockItem(String name, RegistryObject<? extends Block> block, Item.Properties props)
+    {
         return BCRegistries.ITEMS.register(name, () -> new BlockItem(block.get(), props));
     }
 
-    static <T extends Item> RegistryObject<T> registerItem(String name, Supplier<T> supplier) {
+    static <T extends Item> RegistryObject<T> registerItem(String name, Supplier<T> supplier)
+    {
         return BCRegistries.ITEMS.register(name, supplier);
     }
 
-    static RegistryObject<Item> registerSimpleItem(String name) {
+    static RegistryObject<Item> registerSimpleItem(String name)
+    {
         return BCRegistries.ITEMS.register(name, () -> new Item(PROPERTIES));
     }
 
     /**
-     * Empty method, called by {@link BCRegistries#init(net.minecraftforge.eventbus.api.IEventBus)} to classload this class.
+     * Empty method, called by
+     * {@link BCRegistries#init(net.minecraftforge.eventbus.api.IEventBus)} to
+     * classload this class.
      */
-    static void init() {
+    static void init()
+    {
     }
 }

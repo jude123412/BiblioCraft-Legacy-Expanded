@@ -17,27 +17,31 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class ClipboardBlock extends BCFacingEntityBlock {
-    private static final VoxelShape NORTH_SHAPE = ShapeUtil.combine(
-            Shapes.box(0.1875, 0.125, 0.9375, 0.8125, 0.8125, 1),
+public class ClipboardBlock extends BCFacingEntityBlock
+{
+    private static final VoxelShape NORTH_SHAPE = ShapeUtil.combine(Shapes.box(0.1875, 0.125, 0.9375, 0.8125, 0.8125, 1),
             Shapes.box(0.4375, 0.8125, 0.9375, 0.5625, 0.875, 1));
     private static final VoxelShape EAST_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.CLOCKWISE_90);
     private static final VoxelShape SOUTH_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.CLOCKWISE_180);
     private static final VoxelShape WEST_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.COUNTERCLOCKWISE_90);
 
-    public ClipboardBlock(Properties properties) {
+    public ClipboardBlock(Properties properties)
+    {
         super(properties);
     }
 
     @Nullable
     @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state)
+    {
         return new ClipboardBlockEntity(pos, state);
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return switch (state.getValue(FACING)) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    {
+        return switch (state.getValue(FACING))
+        {
             default -> NORTH_SHAPE;
             case EAST -> EAST_SHAPE;
             case SOUTH -> SOUTH_SHAPE;
@@ -46,17 +50,21 @@ public class ClipboardBlock extends BCFacingEntityBlock {
     }
 
     @Override
-    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity entity, ItemStack stack) {
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity entity, ItemStack stack)
+    {
         super.setPlacedBy(level, pos, state, entity, stack);
-        if (level.getBlockEntity(pos) instanceof ClipboardBlockEntity clipboard) {
+        if (level.getBlockEntity(pos) instanceof ClipboardBlockEntity clipboard)
+        {
             clipboard.setContent(ClipboardContent.getFromStack(stack));
         }
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player)
+    {
         ItemStack stack = super.getCloneItemStack(state, target, level, pos, player);
-        if (level.getBlockEntity(pos) instanceof ClipboardBlockEntity clipboard) {
+        if (level.getBlockEntity(pos) instanceof ClipboardBlockEntity clipboard)
+        {
             ClipboardContent.setOnStack(stack, clipboard.getContent());
         }
         return stack;

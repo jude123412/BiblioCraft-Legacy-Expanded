@@ -4,6 +4,10 @@ import com.github.minecraftschurlimods.bibliocraft.content.table.TableBlock;
 import com.github.minecraftschurlimods.bibliocraft.util.BCUtil;
 import com.google.gson.JsonObject;
 import com.mojang.blaze3d.vertex.PoseStack;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockModel;
@@ -30,84 +34,99 @@ import net.minecraftforge.client.model.geometry.IUnbakedGeometry;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Function;
-
-public class TableModel extends DynamicBlockModel {
+public class TableModel extends DynamicBlockModel
+{
     public static final IGeometryLoader<Geometry> LOADER = (jsonObject, context) -> {
         Map<TableBlock.Type, BlockModel> map = new HashMap<>();
-        for (TableBlock.Type type : TableBlock.Type.values()) {
+        for (TableBlock.Type type : TableBlock.Type.values())
+        {
             map.put(type, context.deserialize(GsonHelper.getAsJsonObject(jsonObject, type.getSerializedName()), BlockModel.class));
         }
         return new Geometry(map);
     };
     private final Map<TableBlock.Type, BakedModel> baseMap;
 
-    public TableModel(boolean useAmbientOcclusion, boolean isGui3d, boolean usesBlockLight, TextureAtlasSprite particle, Map<TableBlock.Type, BakedModel> baseMap) {
+    public TableModel(boolean useAmbientOcclusion, boolean isGui3d, boolean usesBlockLight, TextureAtlasSprite particle,
+            Map<TableBlock.Type, BakedModel> baseMap)
+    {
         super(useAmbientOcclusion, isGui3d, usesBlockLight, particle);
         this.baseMap = baseMap;
     }
 
     @Override
-    public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand, ModelData extraData, @Nullable RenderType renderType) {
+    public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand, ModelData extraData,
+            @Nullable RenderType renderType)
+    {
         TableBlock.Type type = TableBlock.Type.NONE;
-        if (state != null && state.hasProperty(TableBlock.TYPE)) {
+        if (state != null && state.hasProperty(TableBlock.TYPE))
+        {
             type = state.getValue(TableBlock.TYPE);
         }
         return baseMap.get(type).getQuads(state, side, rand, extraData, renderType);
     }
 
     @Override
-    public BakedModel applyTransform(ItemDisplayContext transformType, PoseStack poseStack, boolean applyLeftHandTransform) {
+    public BakedModel applyTransform(ItemDisplayContext transformType, PoseStack poseStack, boolean applyLeftHandTransform)
+    {
         return baseMap.get(TableBlock.Type.NONE).applyTransform(transformType, poseStack, applyLeftHandTransform);
     }
 
-    public static class Geometry implements IUnbakedGeometry<Geometry> {
+    public static class Geometry implements IUnbakedGeometry<Geometry>
+    {
         private final Map<TableBlock.Type, BlockModel> baseMap;
 
-        public Geometry(Map<TableBlock.Type, BlockModel> baseMap) {
+        public Geometry(Map<TableBlock.Type, BlockModel> baseMap)
+        {
             this.baseMap = baseMap;
         }
 
         @Override
-        public BakedModel bake(IGeometryBakingContext context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ItemOverrides overrides, ResourceLocation modelId) {
+        public BakedModel bake(IGeometryBakingContext context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState,
+                ItemOverrides overrides, ResourceLocation modelId)
+        {
             ModelState simpleState = new SimpleModelState(modelState.getRotation(), modelState.isUvLocked());
             boolean useBlockLight = context.useBlockLight();
             Map<TableBlock.Type, BakedModel> newBaseMap = new HashMap<>();
             baseMap.forEach((k, v) -> newBaseMap.put(k, v.bake(baker, spriteGetter, simpleState, modelId.withSuffix("_" + k.getSerializedName()))));
-            return new TableModel(context.useAmbientOcclusion(), context.isGui3d(), useBlockLight, spriteGetter.apply(context.getMaterial("particle")), newBaseMap);
+            return new TableModel(context.useAmbientOcclusion(), context.isGui3d(), useBlockLight, spriteGetter.apply(context.getMaterial("particle")),
+                    newBaseMap);
         }
 
         @Override
-        public void resolveParents(Function<ResourceLocation, UnbakedModel> modelGetter, IGeometryBakingContext context) {
+        public void resolveParents(Function<ResourceLocation, UnbakedModel> modelGetter, IGeometryBakingContext context)
+        {
             baseMap.forEach((k, v) -> v.resolveParents(modelGetter));
         }
     }
 
     @SuppressWarnings("UnusedReturnValue")
-    public static class Builder extends CustomLoaderBuilder<BlockModelBuilder> {
+    public static class Builder extends CustomLoaderBuilder<BlockModelBuilder>
+    {
         private final Map<TableBlock.Type, JsonObject> modelMap = new HashMap<>();
         private ResourceLocation particle;
 
-        public Builder(BlockModelBuilder parent, ExistingFileHelper existingFileHelper) {
+        public Builder(BlockModelBuilder parent, ExistingFileHelper existingFileHelper)
+        {
             super(BCUtil.bcLoc("table"), parent, existingFileHelper);
         }
 
-        public Builder withModelForType(TableBlock.Type type, JsonObject model) {
+        public Builder withModelForType(TableBlock.Type type, JsonObject model)
+        {
             modelMap.put(type, model);
             return this;
         }
 
-        public Builder withParticle(ResourceLocation particle) {
+        public Builder withParticle(ResourceLocation particle)
+        {
             this.particle = particle;
             return this;
         }
 
         @Override
-        public JsonObject toJson(JsonObject json) {
-            if (particle == null) throw new IllegalStateException("Block particle was not specified!");
+        public JsonObject toJson(JsonObject json)
+        {
+            if (particle == null)
+                throw new IllegalStateException("Block particle was not specified!");
             JsonObject textures = new JsonObject();
             textures.addProperty("particle", particle.toString());
             json.add("textures", textures);

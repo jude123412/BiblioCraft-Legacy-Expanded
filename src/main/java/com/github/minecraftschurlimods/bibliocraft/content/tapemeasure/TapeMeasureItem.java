@@ -10,24 +10,31 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 
-public class TapeMeasureItem extends Item {
-    public TapeMeasureItem(Properties properties) {
+public class TapeMeasureItem extends Item
+{
+    public TapeMeasureItem(Properties properties)
+    {
         super(properties);
     }
 
     @Override
-    public InteractionResult useOn(UseOnContext context) {
+    public InteractionResult useOn(UseOnContext context)
+    {
         Player player = context.getPlayer();
-        if (player == null) return super.useOn(context);
+        if (player == null)
+            return super.useOn(context);
         ItemStack stack = context.getItemInHand();
         BlockPos pos = context.getClickedPos();
         StoredPosition stored = StoredPosition.getFromStack(stack);
-        if (stored.position() != BlockPos.ZERO) {
+        if (stored.position() != BlockPos.ZERO)
+        {
             BlockPos distance = pos.subtract(stored.position());
-            player.displayClientMessage(Component.translatable(Translations.TAPE_MEASURE_DISTANCE_KEY, distance.distManhattan(BlockPos.ZERO), Math.abs(distance.getX()), Math.abs(distance.getY()), Math.abs(distance.getZ())), true);
+            player.displayClientMessage(Component.translatable(Translations.TAPE_MEASURE_DISTANCE_KEY, distance.distManhattan(BlockPos.ZERO),
+                    Math.abs(distance.getX()), Math.abs(distance.getY()), Math.abs(distance.getZ())), true);
             StoredPosition.removeFromStack(stack);
             player.playSound(BCSoundEvents.TAPE_MEASURE_CLOSE.get(), 1, 1);
-        } else {
+        } else
+        {
             StoredPosition.setOnStack(stack, new StoredPosition(pos));
             player.playSound(BCSoundEvents.TAPE_MEASURE_OPEN.get(), 1, 1);
         }

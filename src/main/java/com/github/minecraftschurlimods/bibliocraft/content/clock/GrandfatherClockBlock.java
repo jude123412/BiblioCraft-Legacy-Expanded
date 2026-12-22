@@ -35,93 +35,107 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class GrandfatherClockBlock extends AbstractClockBlock {
-    private static final VoxelShape X_SHAPE_TOP = ShapeUtil.combine(
-            Shapes.box(0.3125, 0, 0.25, 0.6875, 0.875, 0.75),
-            Shapes.box(0.3125, 0.875, 0.25, 0.375, 0.9375, 0.3125),
-            Shapes.box(0.3125, 0.875, 0.4375, 0.375, 0.9375, 0.5625),
-            Shapes.box(0.3125, 0.875, 0.6875, 0.375, 0.9375, 0.75),
-            Shapes.box(0.625, 0.875, 0.25, 0.6875, 0.9375, 0.3125),
-            Shapes.box(0.625, 0.875, 0.4375, 0.6875, 0.9375, 0.5625),
-            Shapes.box(0.625, 0.875, 0.6875, 0.6875, 0.9375, 0.75));
+public class GrandfatherClockBlock extends AbstractClockBlock
+{
+    private static final VoxelShape X_SHAPE_TOP = ShapeUtil.combine(Shapes.box(0.3125, 0, 0.25, 0.6875, 0.875, 0.75),
+            Shapes.box(0.3125, 0.875, 0.25, 0.375, 0.9375, 0.3125), Shapes.box(0.3125, 0.875, 0.4375, 0.375, 0.9375, 0.5625),
+            Shapes.box(0.3125, 0.875, 0.6875, 0.375, 0.9375, 0.75), Shapes.box(0.625, 0.875, 0.25, 0.6875, 0.9375, 0.3125),
+            Shapes.box(0.625, 0.875, 0.4375, 0.6875, 0.9375, 0.5625), Shapes.box(0.625, 0.875, 0.6875, 0.6875, 0.9375, 0.75));
     private static final VoxelShape Z_SHAPE_TOP = ShapeUtil.rotate(X_SHAPE_TOP, Rotation.CLOCKWISE_90);
-    private static final VoxelShape X_SHAPE_BOTTOM = ShapeUtil.combine(
-            Shapes.box(0.3125, 0.0625, 0.25, 0.6875, 1, 0.75),
-            Shapes.box(0.3125, 0, 0.25, 0.4375, 0.0625, 0.375),
-            Shapes.box(0.3125, 0, 0.625, 0.4375, 0.0625, 0.75),
-            Shapes.box(0.5625, 0, 0.25, 0.6875, 0.0625, 0.375),
-            Shapes.box(0.5625, 0, 0.625, 0.6875, 0.0625, 0.75));
+    private static final VoxelShape X_SHAPE_BOTTOM = ShapeUtil.combine(Shapes.box(0.3125, 0.0625, 0.25, 0.6875, 1, 0.75),
+            Shapes.box(0.3125, 0, 0.25, 0.4375, 0.0625, 0.375), Shapes.box(0.3125, 0, 0.625, 0.4375, 0.0625, 0.75),
+            Shapes.box(0.5625, 0, 0.25, 0.6875, 0.0625, 0.375), Shapes.box(0.5625, 0, 0.625, 0.6875, 0.0625, 0.75));
     private static final VoxelShape Z_SHAPE_BOTTOM = ShapeUtil.rotate(X_SHAPE_BOTTOM, Rotation.CLOCKWISE_90);
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
 
-    public GrandfatherClockBlock(Properties properties) {
+    public GrandfatherClockBlock(Properties properties)
+    {
         super(properties);
         registerDefaultState(getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false).setValue(HALF, DoubleBlockHalf.LOWER));
     }
 
     @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
+    {
         super.createBlockStateDefinition(builder);
         builder.add(HALF);
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        if (state.getValue(HALF) == DoubleBlockHalf.UPPER) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    {
+        if (state.getValue(HALF) == DoubleBlockHalf.UPPER)
+        {
             return state.getValue(FACING).getAxis() == Direction.Axis.X ? X_SHAPE_TOP : Z_SHAPE_TOP;
-        } else {
+        } else
+        {
             return state.getValue(FACING).getAxis() == Direction.Axis.X ? X_SHAPE_BOTTOM : Z_SHAPE_BOTTOM;
         }
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
+    public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos)
+    {
         DoubleBlockHalf half = state.getValue(HALF);
-        if (facing.getAxis() == Direction.Axis.Y && half == DoubleBlockHalf.LOWER == (facing == Direction.UP) && (!facingState.is(this) || facingState.getValue(HALF) == half))
+        if (facing.getAxis() == Direction.Axis.Y && half == DoubleBlockHalf.LOWER == (facing == Direction.UP)
+                && (!facingState.is(this) || facingState.getValue(HALF) == half))
             return Blocks.AIR.defaultBlockState();
-        return half == DoubleBlockHalf.LOWER && facing == Direction.DOWN && !state.canSurvive(level, currentPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(state, facing, facingState, level, currentPos, facingPos);
+        return half == DoubleBlockHalf.LOWER && facing == Direction.DOWN && !state.canSurvive(level, currentPos)
+                ? Blocks.AIR.defaultBlockState()
+                : super.updateShape(state, facing, facingState, level, currentPos, facingPos);
     }
 
     @Override
     @Nullable
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
+    public BlockState getStateForPlacement(BlockPlaceContext context)
+    {
         BlockPos pos = context.getClickedPos();
         Level level = context.getLevel();
         return pos.getY() < level.getMaxBuildHeight() - 1 && level.getBlockState(pos.above()).canBeReplaced(context)
-                ? BCUtil.nonNull(super.getStateForPlacement(context))
-                .setValue(FACING, context.getHorizontalDirection().getOpposite())
-                .setValue(HALF, DoubleBlockHalf.LOWER)
+                ? BCUtil.nonNull(super.getStateForPlacement(context)).setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(HALF,
+                        DoubleBlockHalf.LOWER)
                 : null;
     }
 
     @Override
-    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        if (state.getValue(HALF) != DoubleBlockHalf.UPPER) return super.canSurvive(state, level, pos);
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
+    {
+        if (state.getValue(HALF) != DoubleBlockHalf.UPPER)
+            return super.canSurvive(state, level, pos);
         BlockState blockstate = level.getBlockState(pos.below());
-        if (state.getBlock() != this) return super.canSurvive(state, level, pos);
+        if (state.getBlock() != this)
+            return super.canSurvive(state, level, pos);
         return blockstate.is(this) && blockstate.getValue(HALF) == DoubleBlockHalf.LOWER;
     }
 
     @Override
-    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity entity, ItemStack stack) {
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity entity, ItemStack stack)
+    {
         BlockPos above = pos.above();
         level.setBlock(above, DoublePlantBlock.copyWaterloggedFrom(level, above, state.setValue(HALF, DoubleBlockHalf.UPPER)), Block.UPDATE_ALL);
     }
 
     @Override
-    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (!level.isClientSide) {
-            if (player.isCreative()) {
-                //Copy of protected method DoublePlantBlock#preventDropFromBottomPart
-                if (state.getValue(HALF) == DoubleBlockHalf.UPPER) {
+    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player)
+    {
+        if (!level.isClientSide)
+        {
+            if (player.isCreative())
+            {
+                // Copy of protected method DoublePlantBlock#preventDropFromBottomPart
+                if (state.getValue(HALF) == DoubleBlockHalf.UPPER)
+                {
                     BlockPos newPos = pos.below();
                     BlockState newState = level.getBlockState(newPos);
-                    if (newState.is(state.getBlock()) && newState.getValue(HALF) == DoubleBlockHalf.LOWER) {
-                        level.setBlock(newPos, newState.getFluidState().is(Fluids.WATER) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_ALL);
+                    if (newState.is(state.getBlock()) && newState.getValue(HALF) == DoubleBlockHalf.LOWER)
+                    {
+                        level.setBlock(newPos, newState.getFluidState().is(Fluids.WATER) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(),
+                                Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_ALL);
                         level.levelEvent(player, LevelEvent.PARTICLES_DESTROY_BLOCK, newPos, Block.getId(newState));
                     }
                 }
-            } else {
+            } else
+            {
                 dropResources(state, level, pos, null, player, player.getMainHandItem());
             }
         }
@@ -129,34 +143,42 @@ public class GrandfatherClockBlock extends AbstractClockBlock {
     }
 
     @Override
-    public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity be, ItemStack stack) {
+    public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity be, ItemStack stack)
+    {
         super.playerDestroy(level, player, pos, Blocks.AIR.defaultBlockState(), be, stack);
     }
 
     @SuppressWarnings("deprecation")
     @Override
-    public long getSeed(BlockState state, BlockPos pos) {
+    public long getSeed(BlockState state, BlockPos pos)
+    {
         return Mth.getSeed(pos.getX(), pos.below(state.getValue(HALF) == DoubleBlockHalf.LOWER ? 0 : 1).getY(), pos.getZ());
     }
 
     @Override
     @Nullable
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state)
+    {
         return state.getValue(HALF) == DoubleBlockHalf.UPPER ? new ClockBlockEntity(pos, state) : null;
     }
 
     @Override
     @Nullable
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType)
+    {
         return state.getValue(HALF) == DoubleBlockHalf.UPPER ? super.getTicker(level, state, blockEntityType) : null;
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (state.getValue(HALF) == DoubleBlockHalf.LOWER) {
-            if (level.getBlockState(pos.above()).getBlock() instanceof GrandfatherClockBlock) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)
+    {
+        if (state.getValue(HALF) == DoubleBlockHalf.LOWER)
+        {
+            if (level.getBlockState(pos.above()).getBlock() instanceof GrandfatherClockBlock)
+            {
                 pos = pos.above();
-            } else return InteractionResult.PASS;
+            } else
+                return InteractionResult.PASS;
         }
         return super.use(state, level, pos, player, hand, hit);
     }

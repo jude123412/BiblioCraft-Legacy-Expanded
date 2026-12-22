@@ -1,5 +1,6 @@
 package com.github.minecraftschurlimods.bibliocraft.client.screen;
 
+import com.github.minecraftschurlimods.bibliocraft.BCEventHandler;
 import com.github.minecraftschurlimods.bibliocraft.client.widget.ExperienceBarButton;
 import com.github.minecraftschurlimods.bibliocraft.content.printingtable.PrintingTableBlockEntity;
 import com.github.minecraftschurlimods.bibliocraft.content.printingtable.PrintingTableInputPacket;
@@ -15,9 +16,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
-import com.github.minecraftschurlimods.bibliocraft.BCEventHandler;
 
-public class PrintingTableScreen extends BCScreenWithToggleableSlots<PrintingTableMenu> {
+public class PrintingTableScreen extends BCScreenWithToggleableSlots<PrintingTableMenu>
+{
     private static final ResourceLocation BACKGROUND = BCUtil.bcLoc("textures/gui/printing_table.png");
     private static final ResourceLocation EXPERIENCE_BAR_BACKGROUND = BCUtil.bcLoc("textures/gui/sprites/experience_bar_background.png");
     private static final ResourceLocation EXPERIENCE_BAR_PROGRESS = BCUtil.bcLoc("textures/gui/sprites/experience_bar_progress.png");
@@ -25,17 +26,20 @@ public class PrintingTableScreen extends BCScreenWithToggleableSlots<PrintingTab
     private Button modeButton;
     private Button experienceBarButton;
 
-    public PrintingTableScreen(PrintingTableMenu menu, Inventory inventory, Component title) {
+    public PrintingTableScreen(PrintingTableMenu menu, Inventory inventory, Component title)
+    {
         super(menu, inventory, title, BACKGROUND);
     }
 
     @Override
-    protected void init() {
+    protected void init()
+    {
         leftPos = (width - 192) / 2;
         topPos = (height - 192) / 2;
         PrintingTableBlockEntity blockEntity = menu.getBlockEntity();
         modeButton = addRenderableWidget(Button.builder(Component.empty(), $ -> {
-            blockEntity.setMode(switch (blockEntity.getMode()) {
+            blockEntity.setMode(switch (blockEntity.getMode())
+            {
                 case BIND -> PrintingTableMode.CLONE;
                 case CLONE -> PrintingTableMode.MERGE;
                 case MERGE -> PrintingTableMode.BIND;
@@ -45,34 +49,36 @@ public class PrintingTableScreen extends BCScreenWithToggleableSlots<PrintingTab
             BCEventHandler.getChannel().sendToServer(new PrintingTableInputPacket(blockEntity.getBlockPos(), blockEntity.getMode()));
         }).bounds(leftPos + 81, topPos + 6, 82, 20).build());
         setModeButtonMessage();
-        experienceBarButton = addRenderableWidget(new ExperienceBarButton(Translations.PRINTING_TABLE_ADD_EXPERIENCE, leftPos + 81, topPos + 65, 82, 5, EXPERIENCE_BAR_BACKGROUND, EXPERIENCE_BAR_PROGRESS,
-                () -> BCUtil.getLevelForExperience(blockEntity.getExperience()),
-                () -> {
-                    if (blockEntity.getExperienceCost() <= 0) return 0f;
-                    if (blockEntity.isExperienceFull()) return 1f;
+        experienceBarButton = addRenderableWidget(new ExperienceBarButton(Translations.PRINTING_TABLE_ADD_EXPERIENCE, leftPos + 81, topPos + 65, 82, 5,
+                EXPERIENCE_BAR_BACKGROUND, EXPERIENCE_BAR_PROGRESS, () -> BCUtil.getLevelForExperience(blockEntity.getExperience()), () -> {
+                    if (blockEntity.getExperienceCost() <= 0)
+                        return 0f;
+                    if (blockEntity.isExperienceFull())
+                        return 1f;
                     int experience = blockEntity.getExperience();
                     int level = BCUtil.getLevelForExperience(experience);
                     float experienceForLevel = BCUtil.getExperienceForLevel(level);
                     float experienceForNextLevel = BCUtil.getExperienceForLevel(level + 1);
                     return Mth.clamp((experience - experienceForLevel) / (experienceForNextLevel - experienceForLevel), 0, 1);
-                },
-                $ -> {
-                    if (blockEntity.isExperienceFull()) return;
+                }, $ -> {
+                    if (blockEntity.isExperienceFull())
+                        return;
                     int experienceCost = blockEntity.getExperienceCost();
                     LocalPlayer player = ClientUtil.getPlayer();
                     int experienceToGive = player.isCreative() ? experienceCost : Math.min(player.totalExperience, experienceCost);
-                    if (experienceToGive > 0) {
+                    if (experienceToGive > 0)
+                    {
                         blockEntity.addExperience(experienceToGive);
                         player.giveExperiencePoints(-experienceToGive);
                         BCEventHandler.getChannel().sendToServer(new PrintingTableInputPacket(blockEntity.getBlockPos(), experienceToGive));
                     }
-                }
-        ));
+                }));
         experienceBarButton.visible = blockEntity.getMode() == PrintingTableMode.CLONE;
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTicks, int x, int y) {
+    protected void renderBg(GuiGraphics graphics, float partialTicks, int x, int y)
+    {
         super.renderBg(graphics, partialTicks, x, y);
         float progress = menu.getBlockEntity().getProgress();
         int width = progress == 1f ? 0 : Mth.ceil(progress * 24);
@@ -80,15 +86,19 @@ public class PrintingTableScreen extends BCScreenWithToggleableSlots<PrintingTab
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks)
+    {
         super.render(graphics, mouseX, mouseY, partialTicks);
         int experienceCost = menu.getBlockEntity().getLevelCost();
-        if (experienceCost > 0) {
+        if (experienceCost > 0)
+        {
             ClientUtil.renderXpText(experienceCost + "", graphics, leftPos + 122, topPos + 39);
         }
     }
 
-    private void setModeButtonMessage() {
-        modeButton.setMessage(Component.translatable(Translations.PRINTING_TABLE_MODE_KEY, Component.translatable(menu.getBlockEntity().getMode().getTranslationKey())));
+    private void setModeButtonMessage()
+    {
+        modeButton.setMessage(
+                Component.translatable(Translations.PRINTING_TABLE_MODE_KEY, Component.translatable(menu.getBlockEntity().getMode().getTranslationKey())));
     }
 }

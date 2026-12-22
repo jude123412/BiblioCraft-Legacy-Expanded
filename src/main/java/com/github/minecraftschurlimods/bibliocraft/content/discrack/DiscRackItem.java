@@ -8,14 +8,17 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-public class DiscRackItem extends BlockItem {
-    public DiscRackItem(Properties properties) {
+public class DiscRackItem extends BlockItem
+{
+    public DiscRackItem(Properties properties)
+    {
         super(BCBlocks.DISC_RACK.get(), properties);
     }
 
     @Override
     @Nullable
-    protected BlockState getPlacementState(BlockPlaceContext context) {
+    protected BlockState getPlacementState(BlockPlaceContext context)
+    {
         Block block = context.getClickedFace() == Direction.UP ? BCBlocks.DISC_RACK.get() : BCBlocks.WALL_DISC_RACK.get();
         BlockState state = block.defaultBlockState().setValue(DiscRackBlock.FACING, context.getHorizontalDirection().getOpposite());
         return canPlace(context, state) ? state : null;

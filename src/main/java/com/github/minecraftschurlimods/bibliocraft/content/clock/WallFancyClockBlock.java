@@ -15,32 +15,33 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class WallFancyClockBlock extends AbstractClockBlock {
-    private static final VoxelShape NORTH_SHAPE = ShapeUtil.combine(
-            Shapes.box(0.25, 0.0625, 0.625, 0.75, 0.875, 1),
-            Shapes.box(0.25, 0.875, 0.625, 0.3125, 0.9375, 0.6875),
-            Shapes.box(0.4375, 0.875, 0.625, 0.5625, 0.9375, 0.6875),
-            Shapes.box(0.6875, 0.875, 0.625, 0.75, 0.9375, 0.6875),
-            Shapes.box(0.25, 0.875, 0.9375, 0.3125, 0.9375, 1),
-            Shapes.box(0.4375, 0.875, 0.9375, 0.5625, 0.9375, 1),
-            Shapes.box(0.6875, 0.875, 0.9375, 0.75, 0.9375, 1));
+public class WallFancyClockBlock extends AbstractClockBlock
+{
+    private static final VoxelShape NORTH_SHAPE = ShapeUtil.combine(Shapes.box(0.25, 0.0625, 0.625, 0.75, 0.875, 1),
+            Shapes.box(0.25, 0.875, 0.625, 0.3125, 0.9375, 0.6875), Shapes.box(0.4375, 0.875, 0.625, 0.5625, 0.9375, 0.6875),
+            Shapes.box(0.6875, 0.875, 0.625, 0.75, 0.9375, 0.6875), Shapes.box(0.25, 0.875, 0.9375, 0.3125, 0.9375, 1),
+            Shapes.box(0.4375, 0.875, 0.9375, 0.5625, 0.9375, 1), Shapes.box(0.6875, 0.875, 0.9375, 0.75, 0.9375, 1));
     private static final VoxelShape EAST_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.CLOCKWISE_90);
     private static final VoxelShape SOUTH_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.CLOCKWISE_180);
     private static final VoxelShape WEST_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.COUNTERCLOCKWISE_90);
     private final BibliocraftWoodType woodType;
 
-    public WallFancyClockBlock(Properties properties) {
+    public WallFancyClockBlock(Properties properties)
+    {
         this(properties, null);
     }
 
-    public WallFancyClockBlock(Properties properties, @Nullable BibliocraftWoodType woodType) {
+    public WallFancyClockBlock(Properties properties, @Nullable BibliocraftWoodType woodType)
+    {
         super(properties);
         this.woodType = woodType;
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return switch (state.getValue(FACING)) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    {
+        return switch (state.getValue(FACING))
+        {
             default -> NORTH_SHAPE;
             case EAST -> EAST_SHAPE;
             case SOUTH -> SOUTH_SHAPE;
@@ -49,7 +50,8 @@ public class WallFancyClockBlock extends AbstractClockBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player)
+    {
         return woodType != null ? new ItemStack(BCItems.FANCY_CLOCK.get(woodType)) : super.getCloneItemStack(state, target, level, pos, player);
     }
 }

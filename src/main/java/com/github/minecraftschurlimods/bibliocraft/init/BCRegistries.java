@@ -14,7 +14,8 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
-public interface BCRegistries {
+public interface BCRegistries
+{
     // @formatter:off
     DeferredRegister<net.minecraft.world.level.block.Block> BLOCKS             = DeferredRegister.create(ForgeRegistries.BLOCKS, BibliocraftApi.MOD_ID);
     DeferredRegister<net.minecraft.world.item.Item>         ITEMS              = DeferredRegister.create(ForgeRegistries.ITEMS, BibliocraftApi.MOD_ID);
@@ -29,9 +30,11 @@ public interface BCRegistries {
     // @formatter:on
 
     /**
-     * Central registration method. Classloads the registration classes and registers the registries to the mod bus.
+     * Central registration method. Classloads the registration classes and
+     * registers the registries to the mod bus.
      */
-    static void init(IEventBus bus) {
+    static void init(IEventBus bus)
+    {
         BCBlocks.init();
         BCItems.init();
         BCCreativeTabs.init();

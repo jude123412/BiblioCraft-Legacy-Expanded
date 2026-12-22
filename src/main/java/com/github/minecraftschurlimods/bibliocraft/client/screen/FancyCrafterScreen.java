@@ -6,10 +6,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-public class FancyCrafterScreen extends BCScreenWithToggleableSlots<FancyCrafterMenu> {
+public class FancyCrafterScreen extends BCScreenWithToggleableSlots<FancyCrafterMenu>
+{
     private static final ResourceLocation BACKGROUND = BCUtil.bcLoc("textures/gui/fancy_crafter.png");
 
-    public FancyCrafterScreen(FancyCrafterMenu menu, Inventory inventory, Component title) {
+    public FancyCrafterScreen(FancyCrafterMenu menu, Inventory inventory, Component title)
+    {
         super(menu, inventory, title, BACKGROUND);
         imageHeight = 192;
         inventoryLabelY = 99;

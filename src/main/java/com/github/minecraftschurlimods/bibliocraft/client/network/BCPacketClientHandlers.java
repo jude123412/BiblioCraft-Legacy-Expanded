@@ -12,25 +12,35 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
- * Client-only handlers for packets; loaded only when {@link com.github.minecraftschurlimods.bibliocraft.util.network.PacketClientDispatcher} runs on the client.
+ * Client-only handlers for packets; loaded only when
+ * {@link com.github.minecraftschurlimods.bibliocraft.util.network.PacketClientDispatcher}
+ * runs on the client.
  */
-public final class BCPacketClientHandlers {
-    private BCPacketClientHandlers() {}
+public final class BCPacketClientHandlers
+{
+    private BCPacketClientHandlers()
+    {
+    }
 
-    public static void stockroomCatalogList(StockroomCatalogListPacket msg) {
+    public static void stockroomCatalogList(StockroomCatalogListPacket msg)
+    {
         ClientUtil.setStockroomCatalogList(msg);
     }
 
-    public static void clockSync(ClockSyncPacket msg) {
+    public static void clockSync(ClockSyncPacket msg)
+    {
         Level level = Minecraft.getInstance().level;
-        if (level == null || !level.hasChunkAt(msg.pos())) return;
+        if (level == null || !level.hasChunkAt(msg.pos()))
+            return;
         BlockEntity blockEntity = level.getBlockEntity(msg.pos());
-        if (blockEntity instanceof ClockBlockEntity clock) {
+        if (blockEntity instanceof ClockBlockEntity clock)
+        {
             clock.setFromPacket(msg);
         }
     }
 
-    public static void openBookInLectern(ItemStack stack, Player player, BlockPos pos) {
+    public static void openBookInLectern(ItemStack stack, Player player, BlockPos pos)
+    {
         ClientUtil.openScreenForLectern(stack, player, pos);
     }
 }

@@ -7,19 +7,25 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
-public class PrintingTableMenu extends BCMenu<PrintingTableBlockEntity> {
-    public PrintingTableMenu(int id, Inventory inventory, PrintingTableBlockEntity blockEntity) {
+public class PrintingTableMenu extends BCMenu<PrintingTableBlockEntity>
+{
+    public PrintingTableMenu(int id, Inventory inventory, PrintingTableBlockEntity blockEntity)
+    {
         super(BCMenus.PRINTING_TABLE.get(), id, inventory, blockEntity);
     }
 
-    public PrintingTableMenu(int id, Inventory inventory, FriendlyByteBuf buf) {
+    public PrintingTableMenu(int id, Inventory inventory, FriendlyByteBuf buf)
+    {
         super(BCMenus.PRINTING_TABLE.get(), id, inventory, buf);
     }
 
     @Override
-    protected void addSlots(Inventory inventory) {
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
+    protected void addSlots(Inventory inventory)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
                 addSlot(new BCMenu.BCSlot(blockEntity, j + i * 3, 17 + j * 18, 17 + i * 18));
             }
         }

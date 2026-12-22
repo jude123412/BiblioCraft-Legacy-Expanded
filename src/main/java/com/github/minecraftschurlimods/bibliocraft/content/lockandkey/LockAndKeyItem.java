@@ -14,29 +14,38 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-public class LockAndKeyItem extends Item {
-    public LockAndKeyItem(Properties properties) {
+public class LockAndKeyItem extends Item
+{
+    public LockAndKeyItem(Properties properties)
+    {
         super(properties);
     }
 
     @Override
-    public InteractionResult useOn(UseOnContext context) {
-        if (!context.isSecondaryUseActive()) return super.useOn(context);
+    public InteractionResult useOn(UseOnContext context)
+    {
+        if (!context.isSecondaryUseActive())
+            return super.useOn(context);
         BlockEntity blockEntity = context.getLevel().getBlockEntity(context.getClickedPos());
         Player player = context.getPlayer();
-        if (blockEntity == null || player == null) return super.useOn(context);
+        if (blockEntity == null || player == null)
+            return super.useOn(context);
         ItemStack stack = context.getItemInHand();
         LockAndKeyBehavior<BlockEntity> behavior = BibliocraftApi.getLockAndKeyBehaviors().get(blockEntity);
-        if (behavior == null) return super.useOn(context);
+        if (behavior == null)
+            return super.useOn(context);
         Component name = behavior.getDisplayName(blockEntity);
-        if (hasNoCustomName(player, stack, name)) return InteractionResult.FAIL;
+        if (hasNoCustomName(player, stack, name))
+            return InteractionResult.FAIL;
         LockCode lock = behavior.getLockKey(blockEntity);
-        if (lock == LockCode.NO_LOCK) {
+        if (lock == LockCode.NO_LOCK)
+        {
             behavior.setLockKey(blockEntity, newLockCode(stack));
             blockEntity.setChanged();
             player.displayClientMessage(Component.translatable(Translations.LOCK_AND_KEY_LOCKED_KEY, name), true);
             return InteractionResult.SUCCESS;
-        } else if (lock.unlocksWith(stack)) {
+        } else if (lock.unlocksWith(stack))
+        {
             behavior.setLockKey(blockEntity, LockCode.NO_LOCK);
             blockEntity.setChanged();
             player.displayClientMessage(Component.translatable(Translations.LOCK_AND_KEY_UNLOCKED_KEY, name), true);
@@ -45,12 +54,15 @@ public class LockAndKeyItem extends Item {
         return super.useOn(context);
     }
 
-    private LockCode newLockCode(ItemStack stack) {
+    private LockCode newLockCode(ItemStack stack)
+    {
         return new LockCode(stack.hasCustomHoverName() ? stack.getHoverName().getString() : "");
     }
 
-    private boolean hasNoCustomName(Player player, ItemStack stack, Component displayName) {
-        if (stack.hasCustomHoverName()) return false;
+    private boolean hasNoCustomName(Player player, ItemStack stack, Component displayName)
+    {
+        if (stack.hasCustomHoverName())
+            return false;
         player.displayClientMessage(Component.translatable(Translations.LOCK_AND_KEY_NO_CUSTOM_NAME_KEY, displayName), true);
         player.playNotifySound(SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 1.0F, 1.0F);
         return true;

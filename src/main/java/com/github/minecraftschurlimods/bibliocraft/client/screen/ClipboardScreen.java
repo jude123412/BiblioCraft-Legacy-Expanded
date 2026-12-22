@@ -1,10 +1,13 @@
 package com.github.minecraftschurlimods.bibliocraft.client.screen;
 
+import com.github.minecraftschurlimods.bibliocraft.BCEventHandler;
 import com.github.minecraftschurlimods.bibliocraft.client.widget.SpriteButton;
 import com.github.minecraftschurlimods.bibliocraft.content.clipboard.CheckboxState;
 import com.github.minecraftschurlimods.bibliocraft.content.clipboard.ClipboardContent;
 import com.github.minecraftschurlimods.bibliocraft.content.clipboard.ClipboardSyncPacket;
 import com.github.minecraftschurlimods.bibliocraft.util.BCUtil;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -15,14 +18,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import com.github.minecraftschurlimods.bibliocraft.BCEventHandler;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.ArrayList;
-import java.util.List;
-
-public class ClipboardScreen extends Screen {
+public class ClipboardScreen extends Screen
+{
     private static final ResourceLocation BACKGROUND = BCUtil.bcLoc("textures/gui/clipboard.png");
     private final ItemStack stack;
     private final InteractionHand hand;
@@ -33,7 +33,8 @@ public class ClipboardScreen extends Screen {
     private PageButton forwardButton;
     private PageButton backButton;
 
-    public ClipboardScreen(ItemStack stack, InteractionHand hand) {
+    public ClipboardScreen(ItemStack stack, InteractionHand hand)
+    {
         super(stack.getHoverName());
         this.stack = stack;
         this.hand = hand;
@@ -41,21 +42,24 @@ public class ClipboardScreen extends Screen {
     }
 
     @Override
-    public void onClose() {
+    public void onClose()
+    {
         super.onClose();
         ClipboardContent.setOnStack(stack, data);
         BCEventHandler.getChannel().sendToServer(new ClipboardSyncPacket(data, hand));
     }
 
     @Override
-    protected void init() {
+    protected void init()
+    {
         int x = (width - 192) / 2;
         titleBox = addRenderableWidget(new EditBox(getMinecraft().font, x + 57, 14, 72, 8, Component.empty()));
         titleBox.setTextColor(0);
         titleBox.setBordered(false);
         setEditBoxTextShadow(titleBox);
         titleBox.setResponder(e -> data = data.setTitle(e));
-        for (int i = 0; i < ClipboardContent.MAX_LINES; i++) {
+        for (int i = 0; i < ClipboardContent.MAX_LINES; i++)
+        {
             final int j = i; // I love Java
             checkboxes[i] = addRenderableWidget(new CheckboxButton(x + 30, 15 * i + 26, e -> {
                 List<ClipboardContent.Page> pages = new ArrayList<>(data.pages());
@@ -91,24 +95,29 @@ public class ClipboardScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    {
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics) {
+    public void renderBackground(GuiGraphics graphics)
+    {
         super.renderBackground(graphics);
         graphics.blit(BACKGROUND, (width - 192) / 2, 2, 0, 0, 192, 192);
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollAmount) {
-        if (scrollAmount < 0 && forwardButton.visible) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollAmount)
+    {
+        if (scrollAmount < 0 && forwardButton.visible)
+        {
             forwardButton.onPress();
             return true;
         }
-        if (scrollAmount > 0 && backButton.visible) {
+        if (scrollAmount > 0 && backButton.visible)
+        {
             backButton.onPress();
             return true;
         }
@@ -116,14 +125,19 @@ public class ClipboardScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (super.keyPressed(keyCode, scanCode, modifiers)) return true;
-        return switch (keyCode) {
-            case GLFW.GLFW_KEY_PAGE_UP -> {
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers)
+    {
+        if (super.keyPressed(keyCode, scanCode, modifiers))
+            return true;
+        return switch (keyCode)
+        {
+            case GLFW.GLFW_KEY_PAGE_UP ->
+            {
                 backButton.onPress();
                 yield true;
             }
-            case GLFW.GLFW_KEY_PAGE_DOWN -> {
+            case GLFW.GLFW_KEY_PAGE_DOWN ->
+            {
                 forwardButton.onPress();
                 yield true;
             }
@@ -131,51 +145,68 @@ public class ClipboardScreen extends Screen {
         };
     }
 
-    private void updateContents() {
+    private void updateContents()
+    {
         backButton.visible = data.active() > 0;
         titleBox.setValue(data.title());
         ClipboardContent.Page page = data.pages().get(data.active());
-        for (int i = 0; i < checkboxes.length; i++) {
+        for (int i = 0; i < checkboxes.length; i++)
+        {
             checkboxes[i].setState(page.checkboxes().get(i));
             lines[i].setValue(page.lines().get(i));
         }
     }
 
-    /** 1.20.1: EditBox.setTextShadow not available; use reflection to set shadow field. */
-    private static void setEditBoxTextShadow(EditBox editBox) {
-        try {
+    /**
+     * 1.20.1: EditBox.setTextShadow not available; use reflection to set shadow
+     * field.
+     */
+    private static void setEditBoxTextShadow(EditBox editBox)
+    {
+        try
+        {
             java.lang.reflect.Field shadow = editBox.getClass().getDeclaredField("f_94117_");
             shadow.setAccessible(true);
             shadow.setBoolean(editBox, false);
-        } catch (Exception e) {
-            try {
+        } catch (Exception e)
+        {
+            try
+            {
                 java.lang.reflect.Field shadow = editBox.getClass().getDeclaredField("shadow");
                 shadow.setAccessible(true);
                 shadow.setBoolean(editBox, false);
-            } catch (Exception ignored) { /* obf name may vary */ }
+            } catch (Exception ignored)
+            {
+                /* obf name may vary */ }
         }
     }
 
-    private static class CheckboxButton extends SpriteButton {
+    private static class CheckboxButton extends SpriteButton
+    {
         private static final ResourceLocation CHECK_TEXTURE = BCUtil.bcLoc("textures/gui/sprites/check.png");
         private static final ResourceLocation X_TEXTURE = BCUtil.bcLoc("textures/gui/sprites/x.png");
         private CheckboxState state = CheckboxState.EMPTY;
 
-        public CheckboxButton(int x, int y, OnPress onPress) {
+        public CheckboxButton(int x, int y, OnPress onPress)
+        {
             super(x, y, 14, 14, onPress);
         }
 
-        public CheckboxState getState() {
+        public CheckboxState getState()
+        {
             return state;
         }
 
-        public void setState(CheckboxState state) {
+        public void setState(CheckboxState state)
+        {
             this.state = state;
         }
 
         @Override
-        public void onClick(double mouseX, double mouseY) {
-            state = switch (state) {
+        public void onClick(double mouseX, double mouseY)
+        {
+            state = switch (state)
+            {
                 case EMPTY -> CheckboxState.CHECK;
                 case CHECK -> CheckboxState.X;
                 case X -> CheckboxState.EMPTY;
@@ -185,8 +216,10 @@ public class ClipboardScreen extends Screen {
 
         @Override
         @Nullable
-        protected ResourceLocation getSprite() {
-            return switch (state) {
+        protected ResourceLocation getSprite()
+        {
+            return switch (state)
+            {
                 case EMPTY -> null;
                 case CHECK -> CHECK_TEXTURE;
                 case X -> X_TEXTURE;

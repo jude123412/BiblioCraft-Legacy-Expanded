@@ -11,12 +11,12 @@ import com.github.minecraftschurlimods.bibliocraft.content.printingtable.Printin
 import com.github.minecraftschurlimods.bibliocraft.content.shelf.ShelfMenu;
 import com.github.minecraftschurlimods.bibliocraft.content.slottedbook.SlottedBookMenu;
 import com.github.minecraftschurlimods.bibliocraft.content.toolrack.ToolRackMenu;
+import java.util.function.Supplier;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 
-import java.util.function.Supplier;
-
-public interface BCMenus {
+public interface BCMenus
+{
     // @formatter:off
     Supplier<MenuType<BookcaseMenu>>        BOOKCASE          = BCRegistries.MENUS.register("bookcase",          () -> IForgeMenuType.create(BookcaseMenu::new));
     Supplier<MenuType<CookieJarMenu>>       COOKIE_JAR        = BCRegistries.MENUS.register("cookie_jar",        () -> IForgeMenuType.create(CookieJarMenu::new));
@@ -32,8 +32,11 @@ public interface BCMenus {
     // @formatter:on
 
     /**
-     * Empty method, called by {@link BCRegistries#init(net.minecraftforge.eventbus.api.IEventBus)} to classload this class.
+     * Empty method, called by
+     * {@link BCRegistries#init(net.minecraftforge.eventbus.api.IEventBus)} to
+     * classload this class.
      */
-    static void init() {
+    static void init()
+    {
     }
 }

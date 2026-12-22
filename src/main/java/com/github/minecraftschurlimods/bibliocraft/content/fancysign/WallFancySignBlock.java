@@ -19,30 +19,32 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class WallFancySignBlock extends AbstractFancySignBlock {
-    private static final VoxelShape NORTH_SHAPE = ShapeUtil.combine(
-            Shapes.box(0.9375, 0.1875, 0.875, 1, 0.8125, 1),
-            Shapes.box(0, 0.1875, 0.875, 0.0625, 0.8125, 1),
-            Shapes.box(0.0625, 0.75, 0.875, 0.9375, 0.8125, 1),
-            Shapes.box(0.0625, 0.1875, 0.875, 0.9375, 0.25, 1),
-            Shapes.box(0.0625, 0.25, 0.90625, 0.9375, 0.75, 1));
+public class WallFancySignBlock extends AbstractFancySignBlock
+{
+    private static final VoxelShape NORTH_SHAPE = ShapeUtil.combine(Shapes.box(0.9375, 0.1875, 0.875, 1, 0.8125, 1),
+            Shapes.box(0, 0.1875, 0.875, 0.0625, 0.8125, 1), Shapes.box(0.0625, 0.75, 0.875, 0.9375, 0.8125, 1),
+            Shapes.box(0.0625, 0.1875, 0.875, 0.9375, 0.25, 1), Shapes.box(0.0625, 0.25, 0.90625, 0.9375, 0.75, 1));
     private static final VoxelShape EAST_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.CLOCKWISE_90);
     private static final VoxelShape SOUTH_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.CLOCKWISE_180);
     private static final VoxelShape WEST_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.COUNTERCLOCKWISE_90);
     private final BibliocraftWoodType woodType;
 
-    public WallFancySignBlock(Properties properties) {
+    public WallFancySignBlock(Properties properties)
+    {
         this(properties, null);
     }
 
-    public WallFancySignBlock(Properties properties, @Nullable BibliocraftWoodType woodType) {
+    public WallFancySignBlock(Properties properties, @Nullable BibliocraftWoodType woodType)
+    {
         super(properties);
         this.woodType = woodType;
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return switch (state.getValue(FACING)) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    {
+        return switch (state.getValue(FACING))
+        {
             default -> NORTH_SHAPE;
             case EAST -> EAST_SHAPE;
             case SOUTH -> SOUTH_SHAPE;
@@ -51,14 +53,18 @@ public class WallFancySignBlock extends AbstractFancySignBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player)
+    {
         return woodType != null ? new ItemStack(BCItems.FANCY_SIGN.get(woodType)) : super.getCloneItemStack(state, target, level, pos, player);
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
-        if (state.getValue(WAXED) || player.isSecondaryUseActive()) return super.use(state, level, pos, player, hand, hit);
-        if (level.isClientSide()) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit)
+    {
+        if (state.getValue(WAXED) || player.isSecondaryUseActive())
+            return super.use(state, level, pos, player, hand, hit);
+        if (level.isClientSide())
+        {
             ClientUtil.openFancySignScreen(pos, false);
         }
         return InteractionResult.SUCCESS;

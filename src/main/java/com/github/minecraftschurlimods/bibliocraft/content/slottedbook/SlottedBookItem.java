@@ -9,21 +9,28 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public class SlottedBookItem extends Item {
-    public SlottedBookItem(Properties properties) {
+public class SlottedBookItem extends Item
+{
+    public SlottedBookItem(Properties properties)
+    {
         super(properties);
     }
 
     @Override
-    public boolean isFoil(ItemStack stack) {
+    public boolean isFoil(ItemStack stack)
+    {
         return true;
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
-        if (level.isClientSide()) return InteractionResultHolder.success(player.getItemInHand(usedHand));
-        if (player instanceof ServerPlayer sp) {
-            net.minecraftforge.network.NetworkHooks.openScreen(sp, new SimpleMenuProvider((id, inv, p) -> new SlottedBookMenu(id, inv, usedHand), getDescription()), buf -> buf.writeEnum(usedHand));
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand)
+    {
+        if (level.isClientSide())
+            return InteractionResultHolder.success(player.getItemInHand(usedHand));
+        if (player instanceof ServerPlayer sp)
+        {
+            net.minecraftforge.network.NetworkHooks.openScreen(sp,
+                    new SimpleMenuProvider((id, inv, p) -> new SlottedBookMenu(id, inv, usedHand), getDescription()), buf -> buf.writeEnum(usedHand));
         }
         return InteractionResultHolder.consume(player.getItemInHand(usedHand));
     }

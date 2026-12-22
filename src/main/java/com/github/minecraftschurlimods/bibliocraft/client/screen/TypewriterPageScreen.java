@@ -11,38 +11,43 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
-public class TypewriterPageScreen extends Screen {
+public class TypewriterPageScreen extends Screen
+{
     private static final ResourceLocation BACKGROUND = BCUtil.bcLoc("textures/gui/typewriter_page.png");
     private final TypewriterPage page;
     private int leftPos;
     private int topPos;
 
-    public TypewriterPageScreen(ItemStack stack) {
+    public TypewriterPageScreen(ItemStack stack)
+    {
         super(stack.getHoverName());
         page = TypewriterPage.getFromStack(stack);
     }
 
     @Override
-    protected void init() {
+    protected void init()
+    {
         leftPos = (width - TypewriterScreen.IMAGE_WIDTH) / 2;
         topPos = (height - TypewriterScreen.IMAGE_HEIGHT) / 2;
-        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, $ -> onClose())
-                .bounds(width / 2 - 100, topPos + TypewriterScreen.IMAGE_HEIGHT + 4, 200, 20)
-                .build());
+        addRenderableWidget(
+                Button.builder(CommonComponents.GUI_DONE, $ -> onClose()).bounds(width / 2 - 100, topPos + TypewriterScreen.IMAGE_HEIGHT + 4, 200, 20).build());
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    {
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         Font font = ClientUtil.getFont();
-        for (int i = 0; i < page.lines().size(); i++) {
+        for (int i = 0; i < page.lines().size(); i++)
+        {
             graphics.drawString(font, page.lines().get(i), leftPos + 2, topPos + 2 + i * 10, 0, false);
         }
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics) {
+    public void renderBackground(GuiGraphics graphics)
+    {
         super.renderBackground(graphics);
         graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, TypewriterScreen.IMAGE_WIDTH, TypewriterScreen.IMAGE_HEIGHT);
     }

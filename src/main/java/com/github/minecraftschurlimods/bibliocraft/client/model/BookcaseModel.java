@@ -4,6 +4,9 @@ import com.github.minecraftschurlimods.bibliocraft.content.bookcase.BookcaseBloc
 import com.github.minecraftschurlimods.bibliocraft.util.ClientUtil;
 import com.google.gson.JsonArray;
 import com.mojang.blaze3d.vertex.PoseStack;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
 import net.minecraft.Util;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -29,23 +32,23 @@ import net.minecraftforge.client.model.geometry.IGeometryLoader;
 import net.minecraftforge.client.model.geometry.IUnbakedGeometry;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Function;
-
-public class BookcaseModel extends DynamicBlockModel {
+public class BookcaseModel extends DynamicBlockModel
+{
     private static final RandomSource RANDOM = RandomSource.create(Util.getNanos());
     public static final IGeometryLoader<BookcaseGeometry> LOADER = (jsonObject, context) -> {
         jsonObject.remove("loader");
         BlockModel base = context.deserialize(jsonObject, BlockModel.class);
         BlockModel[] books = new BlockModel[16];
-        if (ClientUtil.isPride()) {
+        if (ClientUtil.isPride())
+        {
             JsonArray prideBooks = jsonObject.getAsJsonArray("pride_books");
-            if (!prideBooks.isEmpty()) {
+            if (!prideBooks.isEmpty())
+            {
                 jsonObject = prideBooks.get(RANDOM.nextInt(prideBooks.size())).getAsJsonObject();
             }
         }
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < 16; i++)
+        {
             books[i] = context.deserialize(GsonHelper.getAsJsonObject(jsonObject, "book_" + i), BlockModel.class);
         }
         return new BookcaseGeometry(base, books);
@@ -53,55 +56,69 @@ public class BookcaseModel extends DynamicBlockModel {
     private final BakedModel base;
     private final BakedModel[] books;
 
-    public BookcaseModel(boolean useAmbientOcclusion, boolean isGui3d, boolean usesBlockLight, TextureAtlasSprite particle, BakedModel base, BakedModel[] books) {
+    public BookcaseModel(boolean useAmbientOcclusion, boolean isGui3d, boolean usesBlockLight, TextureAtlasSprite particle, BakedModel base, BakedModel[] books)
+    {
         super(useAmbientOcclusion, isGui3d, usesBlockLight, particle);
         this.base = base;
         this.books = books;
     }
 
     @Override
-    public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand, ModelData extraData, @Nullable RenderType renderType) {
+    public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand, ModelData extraData,
+            @Nullable RenderType renderType)
+    {
         List<BakedQuad> quads = new ArrayList<>(base.getQuads(state, side, rand, extraData, renderType));
-        for (int i = 0; i < books.length; i++) {
+        for (int i = 0; i < books.length; i++)
+        {
             Boolean book = extraData.get(BookcaseBlockEntity.MODEL_PROPERTIES.get(i));
-            if (book == null || !book) continue;
+            if (book == null || !book)
+                continue;
             quads.addAll(books[i].getQuads(state, side, rand, extraData, renderType));
         }
         return quads;
     }
 
     @Override
-    public BakedModel applyTransform(ItemDisplayContext transformType, PoseStack poseStack, boolean applyLeftHandTransform) {
+    public BakedModel applyTransform(ItemDisplayContext transformType, PoseStack poseStack, boolean applyLeftHandTransform)
+    {
         return base.applyTransform(transformType, poseStack, applyLeftHandTransform);
     }
 
-    public static class BookcaseGeometry implements IUnbakedGeometry<BookcaseGeometry> {
+    public static class BookcaseGeometry implements IUnbakedGeometry<BookcaseGeometry>
+    {
         private final BlockModel base;
         private final BlockModel[] books;
 
-        public BookcaseGeometry(BlockModel base, BlockModel[] books) {
+        public BookcaseGeometry(BlockModel base, BlockModel[] books)
+        {
             this.base = base;
             this.books = books;
         }
 
         @SuppressWarnings("deprecation")
         @Override
-        public BakedModel bake(IGeometryBakingContext context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ItemOverrides overrides, ResourceLocation modelId) {
+        public BakedModel bake(IGeometryBakingContext context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState,
+                ItemOverrides overrides, ResourceLocation modelId)
+        {
             BakedModel base = new ElementsModel(this.base.getElements()).bake(context, baker, spriteGetter, modelState, overrides, modelId);
             BakedModel[] books = new BakedModel[16];
             ModelState bookState = new SimpleModelState(modelState.getRotation(), modelState.isUvLocked());
             boolean useBlockLight = context.useBlockLight();
-            for (int j = 0; j < books.length; j++) {
+            for (int j = 0; j < books.length; j++)
+            {
                 ResourceLocation bookId = modelId.withSuffix("_book_" + j);
                 books[j] = this.books[j].bake(baker, spriteGetter, bookState, bookId);
             }
-            return new BookcaseModel(context.useAmbientOcclusion(), context.isGui3d(), useBlockLight, spriteGetter.apply(context.getMaterial("particle")), base, books);
+            return new BookcaseModel(context.useAmbientOcclusion(), context.isGui3d(), useBlockLight, spriteGetter.apply(context.getMaterial("particle")), base,
+                    books);
         }
 
         @Override
-        public void resolveParents(Function<ResourceLocation, UnbakedModel> modelGetter, IGeometryBakingContext context) {
+        public void resolveParents(Function<ResourceLocation, UnbakedModel> modelGetter, IGeometryBakingContext context)
+        {
             base.resolveParents(modelGetter);
-            for (BlockModel book : books) {
+            for (BlockModel book : books)
+            {
                 book.resolveParents(modelGetter);
             }
         }

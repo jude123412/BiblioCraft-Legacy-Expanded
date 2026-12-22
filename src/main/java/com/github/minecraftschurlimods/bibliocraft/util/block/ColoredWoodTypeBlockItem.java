@@ -6,21 +6,25 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 
-public class ColoredWoodTypeBlockItem extends BlockItem {
+public class ColoredWoodTypeBlockItem extends BlockItem
+{
     protected final BibliocraftWoodType woodType;
     protected final DyeColor color;
 
-    public ColoredWoodTypeBlockItem(ColoredWoodTypeDeferredHolder<Block, ? extends Block> holder, BibliocraftWoodType woodType, DyeColor color) {
+    public ColoredWoodTypeBlockItem(ColoredWoodTypeDeferredHolder<Block, ? extends Block> holder, BibliocraftWoodType woodType, DyeColor color)
+    {
         super(holder.get(woodType, color), new Properties());
         this.woodType = woodType;
         this.color = color;
     }
 
-    public BibliocraftWoodType getWoodType() {
+    public BibliocraftWoodType getWoodType()
+    {
         return woodType;
     }
 
-    public DyeColor getColor() {
+    public DyeColor getColor()
+    {
         return color;
     }
 }

@@ -1,5 +1,6 @@
 package com.github.minecraftschurlimods.bibliocraft.client.screen;
 
+import com.github.minecraftschurlimods.bibliocraft.BCEventHandler;
 import com.github.minecraftschurlimods.bibliocraft.client.widget.ClockTriggerPanel;
 import com.github.minecraftschurlimods.bibliocraft.content.clock.ClockBlockEntity;
 import com.github.minecraftschurlimods.bibliocraft.content.clock.ClockSyncPacket;
@@ -7,6 +8,8 @@ import com.github.minecraftschurlimods.bibliocraft.content.clock.ClockTrigger;
 import com.github.minecraftschurlimods.bibliocraft.util.BCUtil;
 import com.github.minecraftschurlimods.bibliocraft.util.ClientUtil;
 import com.github.minecraftschurlimods.bibliocraft.util.Translations;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Checkbox;
@@ -15,12 +18,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import com.github.minecraftschurlimods.bibliocraft.BCEventHandler;
 
-import java.util.ArrayList;
-import java.util.List;
-
-public class ClockScreen extends Screen {
+public class ClockScreen extends Screen
+{
     private static final ResourceLocation BACKGROUND = BCUtil.bcLoc("textures/gui/clock.png");
     private static final int IMAGE_WIDTH = 176;
     private static final int IMAGE_HEIGHT = 166;
@@ -32,7 +32,8 @@ public class ClockScreen extends Screen {
     private Checkbox tickSound;
     private ClockTriggerPanel triggerPanel;
 
-    public ClockScreen(BlockPos pos) {
+    public ClockScreen(BlockPos pos)
+    {
         super(Translations.CLOCK_TITLE);
         this.pos = pos;
         clock = (ClockBlockEntity) BCUtil.nonNull(ClientUtil.getLevel().getBlockEntity(pos));
@@ -40,27 +41,27 @@ public class ClockScreen extends Screen {
     }
 
     @Override
-    protected void init() {
+    protected void init()
+    {
         leftPos = (width - IMAGE_WIDTH) / 2;
         topPos = (height - IMAGE_HEIGHT) / 2;
         tickSound = addRenderableWidget(new Checkbox(leftPos + 7, topPos + 6, 20, 20, Component.empty(), clock.getTickSound()));
         triggerPanel = addRenderableWidget(new ClockTriggerPanel(leftPos + 8, topPos + 36, 160, 122, triggers, this));
         addRenderableWidget(Button.builder(Translations.CLOCK_ADD_TRIGGER, $ -> ClientUtil.getMc().pushGuiLayer(new ClockTriggerEditScreen(this, null)))
-                .bounds(width / 2 - 100, topPos + 170, 98, 20)
-                .build());
-        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, $ -> onClose())
-                .bounds(width / 2 + 2, topPos + 170, 98, 20)
-                .build());
+                .bounds(width / 2 - 100, topPos + 170, 98, 20).build());
+        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, $ -> onClose()).bounds(width / 2 + 2, topPos + 170, 98, 20).build());
     }
 
     @Override
-    public void onClose() {
+    public void onClose()
+    {
         BCEventHandler.getChannel().sendToServer(new ClockSyncPacket(pos, tickSound.selected(), triggers));
         super.onClose();
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+    {
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.drawString(ClientUtil.getFont(), Translations.CLOCK_TICK, leftPos + 28, topPos + 11, 0x404040, false);
@@ -69,18 +70,21 @@ public class ClockScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics) {
+    public void renderBackground(GuiGraphics graphics)
+    {
         super.renderBackground(graphics);
         graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
     }
 
-    public void addTrigger(ClockTrigger trigger) {
+    public void addTrigger(ClockTrigger trigger)
+    {
         triggers.add(trigger);
         triggers.sort(ClockTrigger::compareTo);
         triggerPanel.rebuildElements(triggers);
     }
 
-    public void removeTrigger(ClockTrigger trigger) {
+    public void removeTrigger(ClockTrigger trigger)
+    {
         triggers.remove(trigger);
         triggers.sort(ClockTrigger::compareTo);
         triggerPanel.rebuildElements(triggers);

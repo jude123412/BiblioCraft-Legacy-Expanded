@@ -3,6 +3,7 @@ package com.github.minecraftschurlimods.bibliocraft.content.label;
 import com.github.minecraftschurlimods.bibliocraft.util.BCUtil;
 import com.github.minecraftschurlimods.bibliocraft.util.ShapeUtil;
 import com.github.minecraftschurlimods.bibliocraft.util.block.BCFacingEntityBlock;
+import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -18,32 +19,32 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.stream.IntStream;
-
-public class LabelBlock extends BCFacingEntityBlock {
-    private static final VoxelShape NORTH_SHAPE = ShapeUtil.combine(
-            Shapes.box(0.1875, 0.0625, 0.96875, 0.8125, 0.4375, 1),
-            Shapes.box(0.78125, 0.0625, 0.9375, 0.8125, 0.4375, 0.96875),
-            Shapes.box(0.1875, 0.0625, 0.9375, 0.21875, 0.4375, 0.96875),
-            Shapes.box(0.21875, 0.0625, 0.9375, 0.78125, 0.09375, 0.96875),
-            Shapes.box(0.21875, 0.40625, 0.9375, 0.78125, 0.4375, 0.96875));
+public class LabelBlock extends BCFacingEntityBlock
+{
+    private static final VoxelShape NORTH_SHAPE = ShapeUtil.combine(Shapes.box(0.1875, 0.0625, 0.96875, 0.8125, 0.4375, 1),
+            Shapes.box(0.78125, 0.0625, 0.9375, 0.8125, 0.4375, 0.96875), Shapes.box(0.1875, 0.0625, 0.9375, 0.21875, 0.4375, 0.96875),
+            Shapes.box(0.21875, 0.0625, 0.9375, 0.78125, 0.09375, 0.96875), Shapes.box(0.21875, 0.40625, 0.9375, 0.78125, 0.4375, 0.96875));
     private static final VoxelShape EAST_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.CLOCKWISE_90);
     private static final VoxelShape SOUTH_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.CLOCKWISE_180);
     private static final VoxelShape WEST_SHAPE = ShapeUtil.rotate(NORTH_SHAPE, Rotation.COUNTERCLOCKWISE_90);
 
-    public LabelBlock(Properties properties) {
+    public LabelBlock(Properties properties)
+    {
         super(properties);
     }
 
     @Override
     @Nullable
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state)
+    {
         return new LabelBlockEntity(pos, state);
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return switch (state.getValue(FACING)) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context)
+    {
+        return switch (state.getValue(FACING))
+        {
             default -> NORTH_SHAPE;
             case EAST -> EAST_SHAPE;
             case SOUTH -> SOUTH_SHAPE;
@@ -52,21 +53,24 @@ public class LabelBlock extends BCFacingEntityBlock {
     }
 
     @Override
-    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
+    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos)
+    {
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (blockEntity instanceof LabelBlockEntity label) return Math.min(15, IntStream.range(0, 3)
-                .map(e -> label.getItem(e).getItem() instanceof BlockItem blockItem
-                        ? blockItem.getBlock() instanceof LabelBlock
-                        ? 0
-                        : blockItem.getBlock().defaultBlockState().getLightEmission(level, pos)
-                        : 0)
-                .sum());
+        if (blockEntity instanceof LabelBlockEntity label)
+            return Math.min(15,
+                    IntStream.range(0, 3)
+                            .map(e -> label.getItem(e).getItem() instanceof BlockItem blockItem
+                                    ? blockItem.getBlock() instanceof LabelBlock ? 0 : blockItem.getBlock().defaultBlockState().getLightEmission(level, pos)
+                                    : 0)
+                            .sum());
         return super.getLightEmission(state, level, pos);
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
-        if (!player.isSecondaryUseActive()) {
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit)
+    {
+        if (!player.isSecondaryUseActive())
+        {
             BlockPos newPos = pos.offset(state.getValue(FACING).getOpposite().getNormal());
             BlockState other = level.getBlockState(newPos);
             return other.getBlock().use(other, level, newPos, player, hand, hit.withPosition(newPos));

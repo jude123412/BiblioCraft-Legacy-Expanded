@@ -3,7 +3,8 @@ package com.github.minecraftschurlimods.bibliocraft.init;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.registries.RegistryObject;
 
-public interface BCSoundEvents {
+public interface BCSoundEvents
+{
     // @formatter:off
     RegistryObject<SoundEvent> CLOCK_CHIME          = BCRegistries.SOUND_EVENTS.register("clock_chime",          () -> SoundEvent.createVariableRangeEvent(com.github.minecraftschurlimods.bibliocraft.util.BCUtil.bcLoc("clock_chime")));
     RegistryObject<SoundEvent> CLOCK_TICK           = BCRegistries.SOUND_EVENTS.register("clock_tick",           () -> SoundEvent.createVariableRangeEvent(com.github.minecraftschurlimods.bibliocraft.util.BCUtil.bcLoc("clock_tick")));
@@ -20,7 +21,12 @@ public interface BCSoundEvents {
     RegistryObject<SoundEvent> TYPEWRITER_TYPING    = BCRegistries.SOUND_EVENTS.register("typewriter_typing",    () -> SoundEvent.createVariableRangeEvent(com.github.minecraftschurlimods.bibliocraft.util.BCUtil.bcLoc("typewriter_typing")));
     // @formatter:on
 
-    /** Empty method, called by {@link BCRegistries#init(net.minecraftforge.eventbus.api.IEventBus)} to classload this class. */
-    static void init() {
+    /**
+     * Empty method, called by
+     * {@link BCRegistries#init(net.minecraftforge.eventbus.api.IEventBus)} to
+     * classload this class.
+     */
+    static void init()
+    {
     }
 }

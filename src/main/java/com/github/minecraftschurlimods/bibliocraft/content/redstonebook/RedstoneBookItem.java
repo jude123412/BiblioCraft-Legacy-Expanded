@@ -8,19 +8,24 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public class RedstoneBookItem extends Item {
-    public RedstoneBookItem(Properties properties) {
+public class RedstoneBookItem extends Item
+{
+    public RedstoneBookItem(Properties properties)
+    {
         super(properties);
     }
 
     @Override
-    public boolean isFoil(ItemStack stack) {
+    public boolean isFoil(ItemStack stack)
+    {
         return true;
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        if (level.isClientSide()) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand)
+    {
+        if (level.isClientSide())
+        {
             ClientUtil.openRedstoneBookScreen();
         }
         return super.use(level, player, hand);

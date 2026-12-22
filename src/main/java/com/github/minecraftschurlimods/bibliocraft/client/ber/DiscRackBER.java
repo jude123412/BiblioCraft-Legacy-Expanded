@@ -10,20 +10,26 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-public class DiscRackBER implements BlockEntityRenderer<DiscRackBlockEntity> {
+public class DiscRackBER implements BlockEntityRenderer<DiscRackBlockEntity>
+{
     @Override
-    public void render(DiscRackBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay) {
-        for (int i = 0; i < blockEntity.getContainerSize(); i++) {
+    public void render(DiscRackBlockEntity blockEntity, float partialTick, PoseStack stack, MultiBufferSource buffer, int light, int overlay)
+    {
+        for (int i = 0; i < blockEntity.getContainerSize(); i++)
+        {
             stack.pushPose();
-            if (blockEntity.getBlockState().getBlock() instanceof WallDiscRackBlock) {
+            if (blockEntity.getBlockState().getBlock() instanceof WallDiscRackBlock)
+            {
                 stack.translate(0.5, 0.5, 0.5);
                 Direction facing = blockEntity.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
                 stack.mulPose(Axis.YP.rotationDegrees(facing.getAxis() == Direction.Axis.X ? 90 : 0));
-                if (facing.getAxisDirection() == Direction.AxisDirection.NEGATIVE) {
+                if (facing.getAxisDirection() == Direction.AxisDirection.NEGATIVE)
+                {
                     stack.mulPose(Axis.YP.rotationDegrees(180));
                 }
                 stack.mulPose(Axis.XP.rotationDegrees(90));
-            } else {
+            } else
+            {
                 ClientUtil.setupCenteredBER(stack, blockEntity);
             }
             stack.translate(0, -0.25f, (i - 4) / 16f);
