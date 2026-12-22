@@ -4,7 +4,7 @@
   "group": "bibliocraft:typewriter",
   "key": {
     "B": {
-      "tag": "forge:storage_blocks/iron"
+      "tag": "forge:sheets/iron"
     },
     "C": {
       "item": "minecraft:pink_terracotta"
@@ -13,7 +13,7 @@
       "tag": "forge:dyes/black"
     },
     "I": {
-      "tag": "forge:ingots/iron"
+      "tag": "forge:rods/iron"
     },
     "P": {
       "item": "minecraft:paper"

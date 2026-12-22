@@ -10,7 +10,7 @@
       "item": "minecraft:glass_pane"
     },
     "I": {
-      "tag": "forge:ingots/iron"
+      "tag": "forge:rods/iron"
     }
   },
   "pattern": [
