@@ -3,6 +3,8 @@ package com.github.minecraftschurlimods.bibliocraft.util.block;
 import com.github.minecraftschurlimods.bibliocraft.util.BCUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -65,6 +67,7 @@ public abstract class BCFacingInteractibleBlock extends BCFacingEntityBlock
                     {
                         player.setItemInHand(InteractionHand.MAIN_HAND, slotStack.copy());
                         bcbe.setItem(slot, ItemStack.EMPTY);
+                        level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.2F, 1.2F);
                         return InteractionResult.SUCCESS;
                     }
 
@@ -78,6 +81,7 @@ public abstract class BCFacingInteractibleBlock extends BCFacingEntityBlock
                     {
                         bcbe.setItem(slot, stack.copy());
                         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                        level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.2F, 0.8F);
                         return InteractionResult.SUCCESS;
                     }
 
@@ -97,6 +101,7 @@ public abstract class BCFacingInteractibleBlock extends BCFacingEntityBlock
                             stack.grow(amount);
                             slotStack.shrink(amount);
                             bcbe.setChanged();
+                            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.2F, 1.2F);
                             return InteractionResult.SUCCESS;
                         }
                     } else if (bcbe.canPlaceItem(slot, stack))
@@ -109,6 +114,7 @@ public abstract class BCFacingInteractibleBlock extends BCFacingEntityBlock
                             slotStack.grow(amount);
                             stack.shrink(amount);
                             bcbe.setChanged();
+                            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.2F, 0.8F);
                             return InteractionResult.SUCCESS;
                         }
                     }
