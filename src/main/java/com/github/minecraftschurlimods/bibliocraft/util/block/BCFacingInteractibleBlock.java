@@ -41,8 +41,6 @@ public abstract class BCFacingInteractibleBlock extends BCFacingEntityBlock
     {
         if (hand != InteractionHand.MAIN_HAND)
             return InteractionResult.PASS;
-        if (player.isSecondaryUseActive())
-            return InteractionResult.PASS;
         if (!canAccessFromDirection(state, hit.getDirection()))
             return super.use(state, level, pos, player, hand, hit);
         int slot = lookingAtSlot(state, hit);
@@ -52,13 +50,75 @@ public abstract class BCFacingInteractibleBlock extends BCFacingEntityBlock
             if (blockEntity instanceof BCBlockEntity bcbe)
             {
                 ItemStack stack = player.getItemInHand(InteractionHand.MAIN_HAND);
+
                 if (bcbe.getLockKey() != null && !BaseContainerBlockEntity.canUnlock(player, bcbe.getLockKey(), BCUtil.getNameAtPos(level, pos)))
                     return InteractionResult.CONSUME;
+
                 ItemStack slotStack = bcbe.getItem(slot);
-                if (stack.isEmpty() || bcbe.canPlaceItem(slot, stack))
+
+                // Empty hand: only take slot contents when sneaking
+                if (stack.isEmpty())
                 {
-                    bcbe.setItem(slot, stack);
-                    player.setItemInHand(InteractionHand.MAIN_HAND, slotStack);
+                    if (player.isShiftKeyDown() && !slotStack.isEmpty())
+                    {
+                        player.setItemInHand(InteractionHand.MAIN_HAND, slotStack.copy());
+                        bcbe.setItem(slot, ItemStack.EMPTY);
+                        return InteractionResult.SUCCESS;
+                    }
+
+                    return InteractionResult.PASS;
+                }
+
+                // Empty slot: insert held stack unless sneaking
+                if (slotStack.isEmpty())
+                {
+                    if (!player.isShiftKeyDown() && bcbe.canPlaceItem(slot, stack))
+                    {
+                        bcbe.setItem(slot, stack.copy());
+                        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                        return InteractionResult.SUCCESS;
+                    }
+
+                    return InteractionResult.PASS;
+                }
+
+                // Matching items: transfer between stacks
+                if (ItemStack.isSameItemSameTags(stack, slotStack))
+                {
+                    if (player.isShiftKeyDown())
+                    {
+                        // Shift + right-click: refill player's hand from slot
+                        int amount = Math.min(stack.getMaxStackSize() - stack.getCount(), slotStack.getCount());
+
+                        if (amount > 0)
+                        {
+                            stack.grow(amount);
+                            slotStack.shrink(amount);
+                            bcbe.setChanged();
+                            return InteractionResult.SUCCESS;
+                        }
+                    } else if (bcbe.canPlaceItem(slot, stack))
+                    {
+                        // Right-click: insert items from hand into slot
+                        int amount = Math.min(slotStack.getMaxStackSize() - slotStack.getCount(), stack.getCount());
+
+                        if (amount > 0)
+                        {
+                            slotStack.grow(amount);
+                            stack.shrink(amount);
+                            bcbe.setChanged();
+                            return InteractionResult.SUCCESS;
+                        }
+                    }
+
+                    return InteractionResult.CONSUME;
+                }
+
+                // Different items: swap stacks unless sneaking
+                if (!player.isShiftKeyDown() && bcbe.canPlaceItem(slot, stack))
+                {
+                    bcbe.setItem(slot, stack.copy());
+                    player.setItemInHand(InteractionHand.MAIN_HAND, slotStack.copy());
                     return InteractionResult.SUCCESS;
                 }
             }
@@ -74,7 +134,7 @@ public abstract class BCFacingInteractibleBlock extends BCFacingEntityBlock
      * @return Whether the player can access this block's inventory from the given
      *         direction.
      */
-    protected boolean canAccessFromDirection(BlockState state, Direction direction)
+    public boolean canAccessFromDirection(BlockState state, Direction direction)
     {
         Direction facing = state.getValue(FACING);
         return facing == direction || facing == direction.getOpposite();

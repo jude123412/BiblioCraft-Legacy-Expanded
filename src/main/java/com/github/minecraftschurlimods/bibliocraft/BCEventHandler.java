@@ -20,6 +20,7 @@ import com.github.minecraftschurlimods.bibliocraft.content.typewriter.Typewriter
 import com.github.minecraftschurlimods.bibliocraft.init.BCEntities;
 import com.github.minecraftschurlimods.bibliocraft.util.BCUtil;
 import com.github.minecraftschurlimods.bibliocraft.util.block.BCBlockEntity;
+import com.github.minecraftschurlimods.bibliocraft.util.block.BCFacingInteractibleBlock;
 import com.github.minecraftschurlimods.bibliocraft.util.lectern.LecternUtil;
 import com.github.minecraftschurlimods.bibliocraft.util.lectern.OpenBookInLecternPacket;
 import com.github.minecraftschurlimods.bibliocraft.util.lectern.TakeLecternBookPacket;
@@ -36,9 +37,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.data.BlockFamilies;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.LockCode;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -46,11 +49,14 @@ import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -202,12 +208,35 @@ public final class BCEventHandler
     {
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
+
         if (level.getBlockEntity(pos) instanceof LecternBlockEntity lectern
                 && LecternUtil.handleLecternUse(level, pos, level.getBlockState(pos), lectern, event.getEntity(), event.getHand()))
         {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
+            return;
         }
+
+        Player player = event.getEntity();
+
+        if (event.getHand() != InteractionHand.MAIN_HAND || !player.isShiftKeyDown())
+            return;
+
+        BlockState state = level.getBlockState(pos);
+
+        if (!(state.getBlock() instanceof BCFacingInteractibleBlock block))
+            return;
+
+        BlockHitResult hit = event.getHitVec();
+
+        if (!block.canAccessFromDirection(state, hit.getDirection()))
+            return;
+
+        if (block.lookingAtSlot(state, hit) == -1)
+            return;
+
+        event.setUseBlock(Event.Result.ALLOW);
+        event.setUseItem(Event.Result.DENY);
     }
 
     /**

@@ -88,7 +88,7 @@ public class SwordPedestalBlock extends BCFacingInteractibleBlock
     }
 
     @Override
-    protected boolean canAccessFromDirection(BlockState state, Direction direction)
+    public boolean canAccessFromDirection(BlockState state, Direction direction)
     {
         return direction != Direction.DOWN;
     }

@@ -77,7 +77,7 @@ public class ToolRackBlock extends BCFacingInteractibleBlock
     }
 
     @Override
-    protected boolean canAccessFromDirection(BlockState state, Direction direction)
+    public boolean canAccessFromDirection(BlockState state, Direction direction)
     {
         return state.getValue(FACING) == direction;
     }

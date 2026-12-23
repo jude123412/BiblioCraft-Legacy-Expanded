@@ -199,7 +199,7 @@ public class FancyArmorStandBlock extends BCFacingInteractibleBlock
     }
 
     @Override
-    protected boolean canAccessFromDirection(BlockState state, Direction direction)
+    public boolean canAccessFromDirection(BlockState state, Direction direction)
     {
         return direction.getAxis() != Direction.Axis.Y;
     }

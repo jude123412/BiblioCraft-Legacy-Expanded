@@ -21,7 +21,7 @@ public class DisplayCaseBlock extends AbstractDisplayCaseBlock
     }
 
     @Override
-    protected boolean canAccessFromDirection(BlockState state, Direction direction)
+    public boolean canAccessFromDirection(BlockState state, Direction direction)
     {
         return direction == Direction.UP;
     }
