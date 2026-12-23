@@ -41,6 +41,8 @@ public abstract class BCFacingInteractibleBlock extends BCFacingEntityBlock
     {
         if (hand != InteractionHand.MAIN_HAND)
             return InteractionResult.PASS;
+        if (level.isClientSide())
+            return InteractionResult.SUCCESS;
         if (!canAccessFromDirection(state, hit.getDirection()))
             return super.use(state, level, pos, player, hand, hit);
         int slot = lookingAtSlot(state, hit);
