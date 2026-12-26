@@ -1,25 +1,19 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "bibliocraft:fancy_lantern",
-  "key": {
-    "C": {
+  "ingredients": [
+    {
+      "item": "bibliocraft:iron_lantern_core"
+    },
+    {
       "item": "minecraft:lime_candle"
     },
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "I": {
-      "tag": "forge:rods/iron"
+    {
+      "item": "tfc:lamp_glass"
     }
-  },
-  "pattern": [
-    "GIG",
-    "ICI",
-    "GIG"
   ],
   "result": {
     "item": "bibliocraft:lime_fancy_iron_lantern"
-  },
-  "show_notification": true
+  }
 }

@@ -24,6 +24,10 @@ public class BCItemModelProvider extends ItemModelProvider {
         basicItem(BCItems.STOCKROOM_CATALOG.get());
         basicItem(BCItems.TAPE_MEASURE.get());
         basicItem(BCItems.TAPE_REEL.get());
+        basicItem(BCItems.GOLD_LAMP_ARM.get());
+        basicItem(BCItems.IRON_LAMP_ARM.get());
+        basicItem(BCItems.GOLD_LANTERN_CORE.get());
+        basicItem(BCItems.IRON_LANTERN_CORE.get());
         basicItem(BCItems.TYPEWRITER_PAGE.get());
         // @formatter:off
         withExistingParent("fancy_gold_lamp",         modLoc("block/fancy_gold_lamp_standing"));

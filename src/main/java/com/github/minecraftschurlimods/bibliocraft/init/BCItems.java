@@ -85,6 +85,10 @@ public interface BCItems
     RegistryObject<TapeMeasureItem>      TAPE_MEASURE           = registerItem("tape_measure", () -> new TapeMeasureItem(PROPERTIES));
     RegistryObject<Item>                 TAPE_REEL              = registerSimpleItem("tape_reel");
     RegistryObject<TypewriterPageItem>   TYPEWRITER_PAGE        = BCRegistries.ITEMS.register("typewriter_page", () -> new TypewriterPageItem(new Item.Properties().stacksTo(1)));
+    RegistryObject<Item>                 GOLD_LAMP_ARM              = registerSimpleItem("gold_lamp_arm");
+    RegistryObject<Item>                 IRON_LAMP_ARM              = registerSimpleItem("iron_lamp_arm");
+    RegistryObject<Item>                 GOLD_LANTERN_CORE              = registerSimpleItem("gold_lantern_core");
+    RegistryObject<Item>                 IRON_LANTERN_CORE             = registerSimpleItem("iron_lantern_core");
     //TODO Hand Drill
     //TODO Screw Gun
     //TODO Monocle

@@ -1,25 +1,19 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "bibliocraft:fancy_lantern",
-  "key": {
-    "C": {
+  "ingredients": [
+    {
+      "item": "bibliocraft:gold_lantern_core"
+    },
+    {
       "item": "minecraft:green_candle"
     },
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "I": {
-      "tag": "forge:rods/gold"
+    {
+      "item": "tfc:lamp_glass"
     }
-  },
-  "pattern": [
-    "GIG",
-    "ICI",
-    "GIG"
   ],
   "result": {
     "item": "bibliocraft:green_fancy_gold_lantern"
-  },
-  "show_notification": true
+  }
 }

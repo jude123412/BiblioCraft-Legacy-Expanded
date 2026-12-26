@@ -1,28 +1,19 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "group": "bibliocraft:fancy_lamp",
-  "key": {
-    "C": {
-      "tag": "c:dyed/purple"
+  "ingredients": [
+    {
+      "item": "bibliocraft:iron_lamp_arm"
     },
-    "G": {
+    {
       "item": "minecraft:glowstone"
     },
-    "I": {
-      "tag": "forge:rods/iron"
-    },
-    "N": {
-      "tag": "forge:nuggets/iron"
+    {
+      "tag": "c:dyed/purple"
     }
-  },
-  "pattern": [
-    "CGC",
-    " I ",
-    "NIN"
   ],
   "result": {
     "item": "bibliocraft:purple_fancy_iron_lamp"
-  },
-  "show_notification": true
+  }
 }
